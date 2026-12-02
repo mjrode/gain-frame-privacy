@@ -97,9 +97,15 @@ those three turned out to need no code, which is recorded below so neither is re
 `track()` call, which has no per-event routing, and GA4 shows all five blog CTA events
 unbroken across November 25 (`assigned` 633/616/679/594/717/721/515 through Dec 1). The
 website sends everything; PostHog alone stopped recording `assigned`, `continued_reading` and
-`dismissed`. Action is in PostHog project settings (ingestion restriction, dropped-event rule
-or quota); the read-only credential gets 403 on `ingestion_warnings/`. **Nothing is blocked:
-GA4 holds the full denominator.** Read blog CTA assignment from GA4 for the gap.
+`dismissed`. **Cause found Dec 2:** the project's own transformation
+`GainFrame volume policy (drop routine iOS diagnostics)`
+(`01a1ecd3-5b58-0000-566f-2c23441adbe6`, enabled, updated 2026-11-25T02:52:45Z) drops 20 event
+names, five of them blog CTA events, under a "no reader in code, skills, saved insights or
+cohorts" sweep. That test missed `blog_cta_experiment_assigned`, which is the experiment's
+registered denominator and is read by a contract rather than a saved insight. Not quota
+limiting, and not the Nov 25 release. Fix is to remove the name from that drop list;
+~696 events/day for the denominator alone. **Nothing was lost: GA4 holds the full
+denominator for the gap.**
 
 **The offset was withdrawn too.** `body_visualizer_bridge_viewed` at 1.68 events per person is
 by design, four surfaces each already deduplicated (`main_cta` 1.14, `walkthrough` 1.04,

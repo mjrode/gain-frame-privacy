@@ -99,13 +99,38 @@ no per-event gating in `lib/analytics.ts`. `blog_cta_experiment_viewed` is emitt
 `markMateriallyViewed`, which itself requires non-null `assignment` and `rollout`, so those
 gates are demonstrably satisfied in production whenever `viewed` arrives.
 
-**Where to act.** This is a PostHog ingestion matter: an event-ingestion restriction, a
-quota-driven drop, or a dropped-event rule on project 357433. The read-only personal API
-credential returns HTTP 403 for `ingestion_warnings/`, so it cannot be confirmed or changed
-from here. Check PostHog project settings for ingestion restrictions and the billing quota.
-Note that measured website volume is about **37,248 events a day (~1.12M a month)** against a
-1M tier, so a quota-driven drop is plausible and the site is sending the dropped events either
-way.
+**Cause found 2026-12-02: a transformation in this project drops them on purpose.**
+`GainFrame volume policy (drop routine iOS diagnostics)`, hog function
+`01a1ecd3-5b58-0000-566f-2c23441adbe6`, created 2026-11-18 and last updated
+**2026-11-25T02:52:45Z**, is enabled and drops 20 event names. Five are blog CTA events:
+
+- `blog_cta_experiment_assigned`
+- `blog_cta_experiment_continued_reading`
+- `blog_cta_experiment_dismissed`
+- `blog_sticky_cta_viewed`
+- `blog_sticky_cta_dismissed`
+
+Its own comment records the reasoning: "2026-11-24 unused-event cut: no reader in code,
+skills, saved insights or cohorts, or an exact duplicate of another event." That reasoning
+does not hold for `blog_cta_experiment_assigned`, which is the registered denominator of the
+blog CTA experiment (see `blog-cta-experiment.md`: "unique `blog_cta_experiment_clicked`
+visitors divided by unique `blog_cta_experiment_assigned` visitors"). It is read by the
+experiment contract rather than by a saved insight, so an insight-and-cohort sweep will not
+see it.
+
+This is not quota limiting. Quota limiting drops every event for the product; here two
+siblings from the same `track()` call kept arriving at full volume throughout.
+
+**To restore:** remove the event name from that transformation's drop list. Only
+`blog_cta_experiment_assigned` is load-bearing, at about 696 events a day (~20,900 a month,
+roughly 1.9% of measured volume). `blog_cta_experiment_continued_reading` (288/day) is the
+reading guardrail and `blog_cta_experiment_dismissed` (69/day) is a control-only diagnostic;
+`blog_sticky_cta_viewed` exists to keep pre-experiment dashboards comparable. Restoring all
+five costs roughly 31,600 events a month.
+
+**Before dropping any event in future, check the experiment contracts in this file and in
+`blog-cta-experiment.md`, not only saved insights and cohorts.** An experiment denominator
+has no dashboard of its own until someone reads it.
 
 **Reading rule.** For November 25 onward, take blog CTA assignment, continued-reading and
 dismissal counts from **GA4**, not PostHog. The denominator is intact for the whole period, so
