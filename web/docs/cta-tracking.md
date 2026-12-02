@@ -50,6 +50,24 @@ the custom product page are unaffected.
 `experiment_forced=true`, never replace a saved assignment, and must be excluded from every
 read.
 
+**Assignment was not deduped at release (fixed 2026-12-02).** `BodyVisualizerCta` renders
+behind `mode === "height_weight" && bmi !== null`, so leaving height/weight mode or clearing
+an input unmounts it and resets the `inlineEnrolled` ref that was the only guard on the
+assignment event. In the first seven hours the page took 403 page views and sent 974
+`visualizer_inline_cta_assigned`, against 200 `visualizer_inline_cta_viewed` — about 4.9
+assignments per eligible page view. This is the same remount defect the November 17 release
+fixed for `tool_cta_assigned`, which it recorded at "about 4.5 per page view on
+`/tools/body-visualizer/`"; a once-per-mount ref does not survive a component that unmounts.
+The assignment event now takes a `claimOncePerPageView` claim, as the exposure event already
+did. Verified in the browser: three clear-and-refill cycles inside one page view sent zero
+assignments, and a new page-view id sent exactly one.
+
+**Nothing in the decision data needs restating.** The arm comes from storage, so no visitor
+changed sides, and the pre-registered read counts unique assigned visitors, not events. The
+first-day split was `control` 93 and `inline` 96 people. Only raw event counts are inflated
+before the fix, so never read `visualizer_inline_cta_assigned` as a count across
+2026-12-02.
+
 **Privacy.** No event carries BMI, height or weight. `visualizer_inline_cta_assigned` and
 `visualizer_inline_cta_viewed` send only the assignment properties, `tool` and `platform`,
 matching the August 29 rule that the visualizer's instrumentation excludes health-sensitive

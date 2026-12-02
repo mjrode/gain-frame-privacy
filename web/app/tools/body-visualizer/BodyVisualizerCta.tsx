@@ -108,6 +108,13 @@ export function BodyVisualizerCta({ state, bmi }: { state: CtaState; bmi: number
     inlineEnrolled.current = true;
     const drawn = getVisualizerInlineAssignment();
     setInline(drawn);
+    // The card unmounts whenever the tool leaves height/weight mode or the BMI
+    // clears, which resets the ref above and re-runs this effect. The variant
+    // is stored, so the arm holds, but the event fired about 4.9 times per page
+    // view until 2026-12-02. The page-view claim is what actually keeps
+    // enrolment to one event, the same guard the exposure event below uses.
+    const key = `visualizer_inline_cta_assigned:${drawn.variant}:${drawn.forced}`;
+    if (!claimOncePerPageView(key)) return;
     track("visualizer_inline_cta_assigned", {
       ...assignedCtaProperties(visualizerInlineExperiment(drawn)),
       tool: "body_visualizer",
