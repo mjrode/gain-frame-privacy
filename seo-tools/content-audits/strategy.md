@@ -26,6 +26,55 @@ checkpoint, November 9 content again on December 10, and the January calendar on
 December 17. The chart's November measurement handoff merits another read, with 71 tool
 result sessions and three exact via-tool native arrivals at landing level.
 
+## December 2, 2026: F1 and F2 withdrawn, F3 shipped
+
+[Execution receipt](2026-12-02-execution.md) · [contract](../../web/docs/cta-tracking.md).
+Owner approved `F1 plus offset`, then `Fix desktop CTA`, then `F3 visualizer test`. Two of
+those three turned out to need no code, which is recorded below so neither is re-proposed.
+
+**F1 withdrawn: the blog CTA gap is PostHog-side.** GA4 and PostHog are fed by the same
+`track()` call, which has no per-event routing, and GA4 shows all five blog CTA events
+unbroken across November 25 (`assigned` 633/616/679/594/717/721/515 through Dec 1). The
+website sends everything; PostHog alone stopped recording `assigned`, `continued_reading` and
+`dismissed`. Action is in PostHog project settings (ingestion restriction, dropped-event rule
+or quota); the read-only credential gets 403 on `ingestion_warnings/`. **Nothing is blocked:
+GA4 holds the full denominator.** Read blog CTA assignment from GA4 for the gap.
+
+**The offset was withdrawn too.** `body_visualizer_bridge_viewed` at 1.68 events per person is
+by design, four surfaces each already deduplicated (`main_cta` 1.14, `walkthrough` 1.04,
+`result_cta` 1.01, `video` 1.02). Cutting it would delete signal, not waste. Measured volume
+is ~37,248 events/day (~1.12M/month) against a 1M tier; the only genuine waste found is
+`$exception` at 262/day from 376 people (4.19 each), whose payload carries no type or message.
+
+**F2 withdrawn: the desktop CTA defect was not real.** The sticky CTA renders on three cohort
+articles at 1024x768, 1440x900 and **1280x720**, the last being the October 27 aspect ratio,
+so that repair is confirmed working in production. The false reading came from querying
+`[data-experiment-variant]` (absent when `assignment` is null) plus a `scrollTo` issued before
+layout finished. Probe `[data-blog-cta-slug]` after an explicit wait.
+
+**F3 shipped.** New experiment `visualizer_inline_result_v1`, phase
+`inline_v1_stable_assignment`, 50/50 on `/tools/body-visualizer/`: `control` keeps today's
+card, `inline` moves the ask into the result panel opening with the visitor's own BMI. The
+offer is held constant, both arms reach the same App Store page under the same campaign and
+placement, and **both carry the new experiment tag** so a Store click is comparable (the click
+tracker reads the nearest `[data-experiment-id]`, so tagging one arm only would have left
+control reporting `analysis_rollout_v2`). Android is never assigned; a forced screen preview
+opts out; no event carries BMI, height or weight.
+
+Rationale: the estimator's identical change went 12.87% to 40.00% and the rollout has
+reproduced it at 43.11%, and the visualizer carries 44,830 search clicks per 28 days against
+the estimator's 4,213. **This is a placement test, not a retry of `app_screens_v3`**, which
+changed the offer four ways and lost on every arm. Never pool the two phases.
+
+Read rule: 14 days and 1,600 assigned per arm, p < .05 and at least 20% relative lift, forced
+rows and cross-arm identities excluded, exposure and native arrivals reported separately,
+iOS and desktop split before any device claim. At ~375 eligible visitors a day the date gate
+binds first. **Unverified:** the inline card below 640px with an iOS user agent, because the
+browser pane forces an Android UA under 768px; worth a real iPhone check early.
+
+Checkpoints: Improve vs Future **December 4**, both Nov 25 rollouts at 14 days **December 9**,
+November 9 cohort **December 10**, January calendar **December 17**, F3 at 14 days from **2026-12-02 04:30:30 UTC**, so **December 16**.
+
 ## December 1, 2026: the November 25 release delivered; blog CTA telemetry is dead
 
 [Full audit: rollout verification, a live regression, settled October 27 cohort, six
