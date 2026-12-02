@@ -2,6 +2,94 @@
 
 > Maintained by the `seo-content-cycle` skill. **Read first, update last.**
 
+## December 1, 2026: Keep the estimator rollout and verify desktop QR
+
+[Full review](2026-12-01.md). Final Google data through November 29: 76,471 clicks
+(+27.3%), disclosed nonbrand +36.7%, tools +37.7%, and blogs −0.9%. Body Visualizer
+supplied 14,516 clicks, 88.5% of net growth. The standardized gallery gained 605 clicks.
+
+After six full days, the estimator inline rollout drew 162/374 mature iOS clickers
+with zero observed crossover. The prior test stopped at 202–227 per arm against
+400 planned. Exact direct native arrivals on the estimator went 13 to 22. Body
+Visualizer Store clickers rose 562 to 621, while matched native direct arrivals fell
+33 to 26. Apple Web Referrer was 90 to 89 across all websites.
+
+Proposed: **F1** verify desktop physical-iPhone QR on Body Visualizer and the estimator
+and fix the first reproducible failure. **F2** refresh the existing scanning roundup's
+scan-vs-tape-vs-photo comparison and preserve title and URL. **F3** add the tagged
+estimate link to the existing ChatGPT body-fat guide, the sole Store-click source
+across 20 recent search posts. Hold DEXA head-term edits given mixed booking and
+clinical intent. No new content is proposed. All 54 inspected URLs were indexed.
+
+Watch complete rollout windows through December 1 and 8, the December 4 shared CTA
+checkpoint, November 9 content again on December 10, and the January calendar on
+December 17. The chart's November measurement handoff merits another read, with 71 tool
+result sessions and three exact via-tool native arrivals at landing level.
+
+## December 1, 2026: the November 25 release delivered; blog CTA telemetry is dead
+
+[Full audit: rollout verification, a live regression, settled October 27 cohort, six
+fixes](2026-12-01.md). **Review mode; nothing approved yet.** Data through November 29.
+
+**Both shipped rollouts worked.** The estimator's `inline_result_rollout_v1` converts
+197/457 assigned iOS visitors (**43.11%**), above the randomized arm's 38.50% and 3.3× the
+old control's 13.00%. Tool-path Store-click rate went 8.49% to **15.41%** (z = 6.95) on flat
+traffic, with daily clickers moving from a 12-to-23 range to a 28-to-35 range and no overlap.
+Native arrivals rose 1.79 to 2.86 a day, a floor since recent clicks have had less time to
+resolve. The Body Visualizer went 5.89% to **7.42%** tool-wide (+1.53 points), and the
+randomized effect predicted **+1.53 points** once diluted across the full tool path, which is
+strong corroboration though Thanksgiving and a 24% traffic drop sit in the post window. Both
+retired phases are dead (one stale-tab stray each).
+
+**A live regression outranks everything else.** `blog_cta_experiment_assigned` has recorded
+**zero events since November 25**, down from 671 a day, and `_continued_reading` (~280/day)
+and `_dismissed` (~75/day) went to zero with it, while `_viewed` (~400/day) and `_clicked`
+continue unchanged. Ruled out: code change (`BlogArticleCta.tsx` and `lib/blog-cta.ts` clean
+and unchanged since Oct 27; the blog page clean since Oct 29), build loss (all five event
+strings, all cohort slugs and every rollout marker present in the live bundle), JS exception
+(clean console), and `eedc5c61` (one JSON file, after the last event). The experiment still
+assigns: a 375px viewport renders `data-experiment-variant="sticky_control"`. **The cause is
+not isolated.** It coincides with the Nov 25 02:34 UTC release but nothing in that diff touches
+the path. The blog experiment has had no denominator for seven days, so the November 18
+placement figures cannot be extended past November 24. A second defect: a cohort article at
+desktop width renders no CTA at all scrolled to 1,612px, and this is not the original Oct 27
+width-percentage bug, whose height-based fix is present in the bundle.
+
+**Settled: the roundup-batch strategy does not pay.** The October 27 cohort finished its full
+28 days (Oct 28 to Nov 24) at **170 clicks / 15,376 impressions, CTR 1.11%**, with three of
+twelve posts at zero clicks. With the Nov 24 finding that 20 recent posts produced 3 Store
+clicks, that question is answered on settled data. **No posts proposed, second run running.**
+
+**Blog is now negative while everything else compounds.** Clicks 76,471 vs 60,072 (+27.3%),
+nonbrand 40,850 vs 29,884, tools +37.5%, gallery +58.0%, **blog −0.8%** on +8.5% impressions.
+The Nov 28-29 site position jump (5.9 to 7.0) is tools, not blog: tool position went 6.1 to 9.3
+while tool clicks rose, so it is query expansion into lower positions, not a slip. Recheck once.
+
+**Decay separated.** Only two roundup declines are worth repairing:
+`ai-body-editor-apps-vs-real-analysis` (lost `best body ai` @ 5.6, `best ai body editor` @ 2.3
+and `best ai for body editing` @ 2.4 outright; `ai body editor` 1,600 vol transactional fell
+16.3 to 21.8) and `best-body-scanning-measurement-apps` (`body scan app` 720 vol **+22%
+yearly**, KD 14, slipped 6.7 to 7.9 with impressions down 29%). The other four are on keywords
+DataForSEO **cannot size** (`best body ai`, `best body transformation apps`,
+`inbody alternatives`, `best body fat scanner apps` all return no data) or carry 20 to 170
+searches. Stats pages remain frozen (−18% to −41% yearly).
+
+**Concentration risk worsening.** The visualizer supplied 88.5% of the net click gain and sits
+on a term down 55% yearly, with `body visualizer 3d` down 64% quarterly.
+
+**Proposed, pending selection.** F1 restore blog CTA assignment telemetry plus a regression
+check. F2 make the desktop blog CTA render. F3 test the inline-result ask on the Body
+Visualizer under a new phase, the one thing the four-way never tested and the estimator's
+proven pattern, on 10× the traffic. F4 retarget `/blog/dexa-scan-cost/` (12,100 vol, KD 4,
++49% yearly, settled at position 31.2 with 757 impressions and **zero** clicks). F5 recover the
+AI-body-editor page. F6 diagnose the scanning roundup. F4-F6 each need a live SERP brief first.
+
+**Withdrawn:** last run's F6 orphan fix. All seven orphans are founder-lane, so orphan status
+costs them nothing.
+
+Checkpoints: Improve vs Future **December 4**, November 9 cohort **December 10**, both Nov 25
+rollouts at 14 days **December 9**, January calendar **December 17**.
+
 ## November 24, 2026: F1-F3 shipped — two tests closed, estimator winner rolled out
 
 **Latest decision:** the owner approved `Ship F1-F3` after the November 24 review.
