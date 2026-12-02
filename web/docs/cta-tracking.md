@@ -2,6 +2,58 @@
 
 Release: `15ef1dc9`, live **2026-10-06 13:16:11 UTC**, Worker version `a13c8ee5-e9eb-4dc6-a29e-72f9b83ea518`. See [execution receipt](../../seo-tools/content-audits/2026-10-06-execution.md).
 
+## December 2, 2026: the blog CTA gap is PostHog-side, not a website defect
+
+Diagnosis closed. **The website is sending all five blog CTA events correctly. PostHog
+stopped recording three of them.** No code change was needed and none was made.
+
+GA4 and PostHog receive every event from the same `track()` call, which has no per-event
+routing, sampling or allowlist: it calls `window.gtag` and `window.posthog.capture`
+unconditionally. GA4 therefore settles the question.
+
+GA4 `eventCount`, website events, November 18 to December 1:
+
+| Date | assigned | continued_reading | dismissed | viewed | clicked |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nov 22 | 668 | 280 | 73 | 370 | 11 |
+| Nov 23 | 644 | 277 | 58 | 373 | 13 |
+| Nov 24 | 679 | 286 | 92 | 397 | 8 |
+| Nov 25 | 633 | 250 | 75 | 347 | 10 |
+| Nov 29 | 717 | 293 | 68 | 387 | 9 |
+| Nov 30 | 721 | 268 | 69 | 390 | 14 |
+| Dec 1 | 515 | 205 | 58 | 286 | 9 |
+
+Unbroken across the November 25 boundary. PostHog's own `event_definitions` for the same
+project report `last_seen_at` of **2026-11-25T02:39:12Z** for
+`blog_cta_experiment_assigned`, 01:58:11Z for `_continued_reading` and 00:28:28Z for
+`_dismissed`, while `_viewed` and `_clicked` are current.
+
+Ruled out on the website side: `components/BlogArticleCta.tsx` and `lib/blog-cta.ts` clean and
+unchanged since 2026-10-27; `app/blog/[slug]/page.tsx` clean since 2026-10-29; all five event
+strings, all cohort slugs and every rollout marker present in the live bundle; clean console;
+no per-event gating in `lib/analytics.ts`. `blog_cta_experiment_viewed` is emitted only by
+`markMateriallyViewed`, which itself requires non-null `assignment` and `rollout`, so those
+gates are demonstrably satisfied in production whenever `viewed` arrives.
+
+**Where to act.** This is a PostHog ingestion matter: an event-ingestion restriction, a
+quota-driven drop, or a dropped-event rule on project 357433. The read-only personal API
+credential returns HTTP 403 for `ingestion_warnings/`, so it cannot be confirmed or changed
+from here. Check PostHog project settings for ingestion restrictions and the billing quota.
+Note that measured website volume is about **37,248 events a day (~1.12M a month)** against a
+1M tier, so a quota-driven drop is plausible and the site is sending the dropped events either
+way.
+
+**Reading rule.** For November 25 onward, take blog CTA assignment, continued-reading and
+dismissal counts from **GA4**, not PostHog. The denominator is intact for the whole period, so
+no blog CTA decision is actually blocked. PostHog remains correct for `viewed` and `clicked`.
+Whenever a PostHog event series drops to exactly zero while sibling events from the same
+`track()` call continue, check GA4 for the same event name before looking for a website bug.
+
+**Do not "fix" `body_visualizer_bridge_viewed`.** Its 1.68 events per person is by design: four
+distinct surfaces, each already deduplicated to about one per person per tab session
+(`main_cta` 1.14, `walkthrough` 1.04, `result_cta` 1.01, `video` 1.02). Collapsing it would
+delete the ability to tell which bridge surface was seen, and would not be waste reduction.
+
 ## November 24, 2026: two tests closed, the winning estimator arm shipped
 
 Owner approval: `Ship F1-F3`, November 24, after the
