@@ -266,18 +266,32 @@ Every figure in that table is an estimate built on the assumption that a ported 
 the rate its donor page already achieves. That assumption is reasonable but untested on the
 receiving pages — treat the ranking as firmer than the absolute numbers.
 
-**1. Port the Analysis CTA to the three under-performing tools.** The live winner on
-`/tools/body-visualizer` (7.38%) is not the three static strings in
-`web/lib/body-visualizer-cta-experiment.ts` — checked on the page, it interpolates the
-visitor's own computed number:
+**1. Port the Analysis CTA to the three under-performing tools.** The surface that earned
+`/tools/body-visualizer` its 7.38% through Nov 29 is the card inside the visualizer
+workspace:
+
+> **See your body breakdown.**
+> Body fat + muscle in the app.
+> **[ Analyze my photo → ]**
+
+**Correction, logged Dec 2 after reading the page in a local build.** An earlier draft of
+this section quoted a richer, BMI-interpolated version:
 
 > **Your BMI is 23.5. See what it leaves out.**
 > BMI uses height and weight only. GainFrame reads a photo for body fat and muscle, area by area.
 > **[ Analyze my photo → ]**  ·  *Free on iPhone · Full analysis with Pro*
 
-That is the pattern worth copying, not just the button label: **name the number the visitor
-just got, say what it misses, offer the thing that fills the gap.** Three tools get real
-traffic and have no equivalent:
+That copy is real, but it is the `inline` arm of `visualizer_inline_result_v1`, which
+started **Dec 2** and has no data yet. It was not live during the Nov 2–29 window and did
+not earn 7.38%. Both arms are now confirmed by flipping the stored assignment in a local
+build. Treat the BMI version as an untested challenger, not as evidence.
+
+The pattern worth copying is still **name the number the visitor just got, say what it
+misses, offer the thing that fills the gap** — but note that the proven card does only the
+weak form of this (it names the subject, not the visitor's own figure). The strong,
+personalised form is exactly what `visualizer_inline_result_v1` is testing, so its result
+is worth waiting for before rolling the strong form anywhere expensive. Three tools get
+real traffic and have no equivalent:
 
 | Tool | Visitors | Store-click rate now | Gap to 7.18% | Extra clickers / 28d if closed |
 |---|---|---|---|---|
@@ -309,7 +323,7 @@ is the *frame*, which is the finding below.
 | Frame | Example | Rate |
 |---|---|---|
 | *You are blocked right now* | physique-rater limit gate — "That's today's free rating. Unlimited in the app." | **8.47%** |
-| *Your number is incomplete* | body-visualizer — "Your BMI is 23.5. See what it leaves out." | **7.18%** |
+| *Your number is incomplete* | body-visualizer — "See your body breakdown. Body fat + muscle in the app." | **7.18%** |
 | *Do this again, more often* | physique-rater result — "{score} is a snapshot. Score every check-in." | **5.22%** |
 
 Telling someone the answer they just got is **incomplete** beats telling them to **repeat**

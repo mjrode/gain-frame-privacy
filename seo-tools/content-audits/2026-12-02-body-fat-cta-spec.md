@@ -18,7 +18,7 @@ Ranked, from this site's own data over the same window:
 | Frame | Live example | Rate |
 |---|---|---|
 | You are blocked right now | physique-rater limit gate | 188/2,781 = **6.76%** (8.47% on that tool) |
-| Your number is incomplete | body-visualizer — "Your BMI is 23.5. See what it leaves out." | **7.18%** |
+| Your number is incomplete | body-visualizer — "See your body breakdown. Body fat + muscle in the app." | **7.18%** |
 | Do this again, more often | physique-rater result — "{score} is a snapshot. Score every check-in." | 5.22% |
 
 A `/body-fat/` reader has no number of their own yet, so the gap is one step back: the
@@ -122,3 +122,36 @@ under-performing tools is worth ~+350. This one earns its place because it is a 
 change across 14 pages, it is cheap, and it is the cleanest available test of whether the
 in-body pattern works away from the tools. Treat it as an experiment that happens to pay for
 itself, not as the growth lever.
+
+## As built (Dec 2)
+
+Shipped in `web/app/body-fat/[slug]/BodyFatInlineCta.tsx`, rendered from
+`web/app/body-fat/[slug]/page.tsx` at the specced position on all 14 pages. Verified in a
+local production build: the anchor resolves to the AppsFlyer OneLink carrying
+`af_ad=bodyfat_inline_v1`, `ct=web-bodyfat-inline`, `af_ios_store_cpp=3f5f18c6-…` (the
+approved page) and `af_siteid=/body-fat/<slug>/`.
+
+Two deviations from the copy table above, both deliberate:
+
+1. **No desktop-specific body copy.** The spec listed a separate desktop sentence. Dropped:
+   `PlatformDownloadLink` sends desktop to the same App Store page it sends iOS to, and the
+   7.18% card carries one body for every platform. One variant is easier to judge.
+2. **The fine print is platform-aware.** As specced, Android read "Try the free web tool"
+   under "Free on iPhone · Full analysis with Pro" — a button and a caption that contradict
+   each other, seen on the first screenshot. Android now reads "Free in your browser · Full
+   analysis in the app"; every other platform, including the pre-hydration render, keeps the
+   iPhone line.
+
+**On the frame this copies.** Corrected the same day: the 7.18% surface is the plainer
+"See your body breakdown. / Body fat + muscle in the app." The BMI-interpolated version is
+the `inline` arm of `visualizer_inline_result_v1`, started Dec 2, with no data. This card
+borrows the challenger's shape, not a proven one. That does not change the expected value
+— it was anchored to the blog card's ~0.8%, never to 7.18% — but it does mean this card and
+`visualizer_inline_result_v1` are testing the same idea on two surfaces at once. If both
+land, the personalised frame is real; if the visualizer arm loses and this one wins, the
+win is in having any in-body card at all.
+
+**Known defect, not fixed here.** `PlatformDownloadLink`'s Android branch always routes to
+`/tools/body-fat-from-photo/`, so `VisualizerInlineCta`'s `androidLabel` of "Email me the
+iPhone link" promises an email capture Android users do not get. Pre-existing and on a
+surface this change was told to leave alone. Worth a separate fix.

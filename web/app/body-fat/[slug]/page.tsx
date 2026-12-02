@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BlogNav from "@/components/BlogNav";
 import BlogFonts from "@/components/BlogFonts";
 import BlogScrollReveal from "@/components/BlogScrollReveal";
+import BodyFatInlineCta from "./BodyFatInlineCta";
 import { SITE } from "@/lib/site";
 import {
   BF_AGES,
@@ -29,6 +30,17 @@ const galleryStyles = `
 .bf-pager a { text-decoration: none; font-weight: 700; }
 .bf-cta-list { list-style: none; padding: 0; }
 .bf-cta-list li { padding: 10px 0; border-top: 1px solid var(--post-line); }
+.bf-inline-ask { margin: 34px 0; padding: 22px 24px; border: 1px solid var(--post-line); border-radius: 16px; background: var(--post-paper-bright); }
+.bf-inline-ask-eyebrow { margin: 0; color: var(--post-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.bf-inline-ask-headline { margin: 8px 0 0; font-size: 1.32rem; font-weight: 760; line-height: 1.2; text-wrap: balance; }
+.bf-inline-ask-body { margin: 10px 0 0; color: var(--post-muted); font-size: 0.95rem; line-height: 1.55; }
+.bf-inline-ask-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; margin-top: 16px; padding: 11px 20px; border-radius: 12px; background: #dcff45; color: var(--post-graphite); font-size: 0.95rem; font-weight: 750; text-decoration: none; }
+.bf-inline-ask-button:hover { background: #cff42e; }
+.bf-inline-ask-note { margin: 10px 0 0; color: var(--post-muted); font-size: 0.78rem; }
+@media (max-width: 560px) {
+  .bf-inline-ask { padding: 18px; }
+  .bf-inline-ask-button { width: 100%; }
+}
 `;
 
 export async function generateStaticParams() {
@@ -194,6 +206,8 @@ export default async function BodyFatGalleryPage({
 
             <h2>Where {page.percent}% sits on the scale</h2>
             <p>{page.rangeContext}</p>
+
+            <BodyFatInlineCta percent={page.percent} />
 
             <h2>How to check your own body fat percentage</h2>
             <ul className="bf-cta-list">

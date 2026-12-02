@@ -16,6 +16,8 @@ const DOWNLOAD_CTA_NAMES: Record<string, string> = {
   link: "Inline text link (not a card)",
   store_badge: "App Store badge",
   floating_pill: "Floating download pill",
+  bodyfat_inline_v1:
+    "Body-fat reference in-body card — panel inside the /body-fat/ article",
   nav_download: "Navigation download button",
   hero_download: "Homepage hero download button",
   hero_primary: "Hero download button",
