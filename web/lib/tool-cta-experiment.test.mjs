@@ -27,6 +27,7 @@ test("tool CTA assignment reuses a stored variant", () => {
     clearToolCtaAssignmentMemory();
     const storage = new Map([[TOOL_CTA_EXPERIMENT_STORAGE_KEY, variant]]);
     const assignment = getToolCtaAssignment(
+      undefined,
       {
         getItem: (key) => storage.get(key) ?? null,
         setItem: (key, value) => storage.set(key, value),
@@ -34,7 +35,7 @@ test("tool CTA assignment reuses a stored variant", () => {
       "",
       () => variant === "improve" ? 0.9 : 0.1,
       );
-    assert.deepEqual(assignment, { variant, forced: false });
+    assert.deepEqual(assignment, { variant, forced: false, resolved: false });
   }
 });
 
@@ -46,13 +47,13 @@ test("retired Track assignments migrate to an active variant and survive reload"
       getItem: (key) => storage.get(key) ?? null,
       setItem: (key, value) => storage.set(key, value),
     };
-    const assignment = getToolCtaAssignment(adapter, "", () => random);
-    assert.deepEqual(assignment, { variant, forced: false });
+    const assignment = getToolCtaAssignment(undefined, adapter, "", () => random);
+    assert.deepEqual(assignment, { variant, forced: false, resolved: false });
     assert.equal(storage.get(TOOL_CTA_EXPERIMENT_STORAGE_KEY), variant);
 
     clearToolCtaAssignmentMemory();
     assert.deepEqual(
-      getToolCtaAssignment(adapter, "", () => 1 - random),
+      getToolCtaAssignment(undefined, adapter, "", () => 1 - random),
       assignment,
     );
   }
@@ -60,14 +61,19 @@ test("retired Track assignments migrate to an active variant and survive reload"
 
 test("a retired Track QA override cannot render the retired variant", () => {
   const assignment = getToolCtaAssignment(
-    null, "?gf_cta_variant=track", () => 0.9, false,
+    undefined, null, "?gf_cta_variant=track", () => 0.9, false,
   );
-  assert.deepEqual(assignment, { variant: "future", forced: false });
+  assert.deepEqual(assignment, {
+    variant: "future",
+    forced: false,
+    resolved: false,
+  });
 });
 
 test("QA override is marked forced and does not replace stable assignment", () => {
   const storage = new Map([[TOOL_CTA_EXPERIMENT_STORAGE_KEY, "improve"]]);
   const assignment = getToolCtaAssignment(
+    undefined,
     {
       getItem: (key) => storage.get(key) ?? null,
       setItem: (key, value) => storage.set(key, value),
@@ -75,7 +81,11 @@ test("QA override is marked forced and does not replace stable assignment", () =
     "?gf_cta_variant=future",
     () => 0.1,
   );
-  assert.deepEqual(assignment, { variant: "future", forced: true });
+  assert.deepEqual(assignment, {
+    variant: "future",
+    forced: true,
+    resolved: false,
+  });
   assert.equal(storage.get(TOOL_CTA_EXPERIMENT_STORAGE_KEY), "improve");
 });
 
@@ -85,11 +95,11 @@ test("a saved choice replaces a temporary storage fallback across pages", () => 
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value),
   };
-  assert.equal(getToolCtaAssignment(null, "", () => 0.1).variant, "improve");
-  assert.equal(getToolCtaAssignment(storage, "", () => 0.1).variant, "future");
+  assert.equal(getToolCtaAssignment(undefined, null, "", () => 0.1).variant, "improve");
+  assert.equal(getToolCtaAssignment(undefined, storage, "", () => 0.1).variant, "future");
   assert.equal(values.get(TOOL_CTA_EXPERIMENT_STORAGE_KEY), "future");
   clearToolCtaAssignmentMemory();
-  assert.equal(getToolCtaAssignment(storage, "", () => 0.1).variant, "future");
+  assert.equal(getToolCtaAssignment(undefined, storage, "", () => 0.1).variant, "future");
 });
 
 test("new visitors persist their assignment immediately and reuse it on reload", () => {
@@ -98,16 +108,16 @@ test("new visitors persist their assignment immediately and reuse it on reload",
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value),
   };
-  const first = getToolCtaAssignment(storage, "", () => 0.1);
+  const first = getToolCtaAssignment(undefined, storage, "", () => 0.1);
   assert.equal(values.get(TOOL_CTA_EXPERIMENT_STORAGE_KEY), first.variant);
   clearToolCtaAssignmentMemory();
-  assert.deepEqual(getToolCtaAssignment(storage, "", () => 0.9), first);
+  assert.deepEqual(getToolCtaAssignment(undefined, storage, "", () => 0.9), first);
 });
 
 test("blocked browser storage keeps a stable page choice without throwing", () => {
   const storage = {getItem() {throw new Error("blocked");}, setItem() {throw new Error("blocked");}};
-  const first = getToolCtaAssignment(storage, "", () => 0.1);
-  assert.deepEqual(getToolCtaAssignment(storage, "", () => 0.9), first);
+  const first = getToolCtaAssignment(undefined, storage, "", () => 0.1);
+  assert.deepEqual(getToolCtaAssignment(undefined, storage, "", () => 0.9), first);
 });
 
 test("every major result card uses the same complete message-angle experiment", () => {
@@ -176,6 +186,6 @@ test("clean phase ignores assignments from the contaminated phase", () => {
   const values = new Map([["gainframe:experiment:tool_result_cta_v1", "future"]]);
   const storage = {getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value)};
   assert.notEqual(TOOL_CTA_EXPERIMENT_STORAGE_KEY, "gainframe:experiment:tool_result_cta_v1");
-  assert.equal(getToolCtaAssignment(storage, "", () => 0.1).variant, "improve");
+  assert.equal(getToolCtaAssignment(undefined, storage, "", () => 0.1).variant, "improve");
   assert.equal(values.get("gainframe:experiment:tool_result_cta_v1"), "future");
 });

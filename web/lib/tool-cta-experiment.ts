@@ -1,4 +1,6 @@
 
+import type { ToolFunnelId } from "./tool-funnel.ts";
+
 export const TOOL_CTA_EXPERIMENT_ID = "tool_result_cta_v1";
 export const TOOL_CTA_EXPERIMENT_PHASE = "improve_vs_future_v4_stable_assignment";
 export const TOOL_CTA_EXPERIMENT_STORAGE_KEY =
@@ -6,6 +8,45 @@ export const TOOL_CTA_EXPERIMENT_STORAGE_KEY =
 
 export const TOOL_CTA_VARIANTS = ["improve", "future"] as const;
 export type ToolCtaVariant = (typeof TOOL_CTA_VARIANTS)[number];
+
+/**
+ * Tools whose winning message angle is settled. They render that angle to
+ * everyone and leave the experiment.
+ *
+ * The sitewide Improve-vs-Future split reads as a tie — 108/1,875 = 5.76% vs
+ * 108/1,921 = 5.62% on iOS over the 30 days to Dec 2, 2026, p=0.85 — because
+ * one fixed angle was held across 11 tools whose visitors want different
+ * things. Three of them crossed p<0.05 and disagreed about the winner:
+ *
+ *   physique_rater      Improve 84/906 = 9.27%  vs Future 61/919 = 6.64%   p=0.0375
+ *   body_shape_compare  Future 24/204 = 11.76%  vs Improve 9/169 = 5.33%   p=0.0293
+ *   ab_analyzer         Future 13/63 = 20.63%   vs Improve 4/64 = 6.25%    p=0.0173
+ *
+ * A resolved tool must stop emitting `experiment_id`/`experiment_phase`/
+ * `experiment_variant`, because pinning it to one arm would feed 100% of its
+ * traffic to that arm and corrupt the comparison for the tools still running.
+ * It emits `cta_angle` with `cta_angle_resolved: true` instead, so the copy
+ * stays attributable without entering the A/B.
+ *
+ * The phase string is deliberately NOT bumped. Every remaining tool needs more
+ * data, not an assignment reset, and removing these three leaves each other
+ * tool's own history intact.
+ *
+ * See seo-tools/content-audits/2026-12-02-tool-cta-experiment-readout.md.
+ */
+export const RESOLVED_TOOL_CTA_ANGLES: Partial<
+  Record<ToolFunnelId, ToolCtaVariant>
+> = {
+  physique_rater: "improve",
+  body_shape_compare: "future",
+  ab_analyzer: "future",
+};
+
+export function resolvedToolCtaAngle(
+  tool: ToolFunnelId,
+): ToolCtaVariant | null {
+  return RESOLVED_TOOL_CTA_ANGLES[tool] ?? null;
+}
 
 export type ToolConversionExperimentCopy = {
   eyebrow: string;
@@ -323,6 +364,8 @@ export function buildToolResultCtaExperiment(
 export type ToolCtaAssignment = {
   variant: ToolCtaVariant;
   forced: boolean;
+  /** A settled winner from RESOLVED_TOOL_CTA_ANGLES, not a live arm. */
+  resolved: boolean;
 };
 
 let inMemoryToolCtaVariant: ToolCtaVariant | null = null;
@@ -345,8 +388,15 @@ export function toolCtaVariantForRandom(value: number): ToolCtaVariant {
 }
 
 /** Restore the current phase's saved assignment before choosing a new variant.
- * QA overrides are marked forced and never replace the saved visitor choice. */
+ * QA overrides are marked forced and never replace the saved visitor choice.
+ *
+ * A tool listed in RESOLVED_TOOL_CTA_ANGLES short-circuits to its winner and
+ * deliberately does not touch storage: a settled tool must not decide the
+ * visitor's arm for the tools still running, which would bias their split
+ * toward whichever settled tool the visitor happened to land on first. QA
+ * overrides still win, so either angle stays previewable. */
 export function getToolCtaAssignment(
+  tool?: ToolFunnelId,
   storage: Pick<Storage, "getItem" | "setItem"> | null | undefined = undefined,
   search = typeof window === "undefined" ? "" : window.location.search,
   random = Math.random,
@@ -354,10 +404,15 @@ export function getToolCtaAssignment(
   try {
     const forced = new URLSearchParams(search).get("gf_cta_variant");
     if (isToolCtaVariant(forced)) {
-      return { variant: forced, forced: true };
+      return { variant: forced, forced: true, resolved: false };
     }
   } catch {
     // A malformed query string should never block the result CTA.
+  }
+
+  const settled = tool ? resolvedToolCtaAngle(tool) : null;
+  if (settled) {
+    return { variant: settled, forced: false, resolved: true };
   }
 
   let resolvedStorage = storage ?? null;
@@ -382,5 +437,5 @@ export function getToolCtaAssignment(
   } catch {
     // Keep the same page choice when persistence is unavailable.
   }
-  return { variant: inMemoryToolCtaVariant, forced: false };
+  return { variant: inMemoryToolCtaVariant, forced: false, resolved: false };
 }

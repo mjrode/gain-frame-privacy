@@ -197,6 +197,10 @@ export default function ToolConversionCard({
   const experimentEligible = Boolean(
     !assignedExperiment && experiment && !isAndroid && assignment,
   );
+  // A settled tool renders its winning angle but leaves the A/B: it must not
+  // emit experiment_id/phase/variant, or its one-sided traffic would corrupt
+  // the split for the tools still running. See RESOLVED_TOOL_CTA_ANGLES.
+  const settledAngle = Boolean(experimentEligible && assignment?.resolved);
   const hidden =
     (hideOnAndroid && isAndroid) || !activated || (isSticky && dismissed);
   const variantCopy =
@@ -225,13 +229,15 @@ export default function ToolConversionCard({
     !isAndroid && assignedExperiment
       ? assignedCtaProperties(assignedExperiment)
       : experimentEligible && experiment && assignment
-        ? {
-            experiment_id: experiment.id,
-            experiment_phase: TOOL_CTA_EXPERIMENT_PHASE,
-            experiment_variant: assignment.variant,
-            experiment_forced: assignment.forced,
-            cta_angle: assignment.variant,
-          }
+        ? settledAngle
+          ? { cta_angle: assignment.variant, cta_angle_resolved: true }
+          : {
+              experiment_id: experiment.id,
+              experiment_phase: TOOL_CTA_EXPERIMENT_PHASE,
+              experiment_variant: assignment.variant,
+              experiment_forced: assignment.forced,
+              cta_angle: assignment.variant,
+            }
         : {};
 
   useEffect(() => {
@@ -244,11 +250,13 @@ export default function ToolConversionCard({
       setAssignment(null);
       return;
     }
-    setAssignment(getToolCtaAssignment());
-  }, [assignedExperiment?.id, experiment?.id, isAndroid, platform]);
+    setAssignment(getToolCtaAssignment(tool));
+  }, [assignedExperiment?.id, experiment?.id, isAndroid, platform, tool]);
 
   useEffect(() => {
     if (!activated || !activeExperiment || platform === "unknown") return;
+    // Nothing is being assigned on a settled tool, so there is no exposure.
+    if (settledAngle) return;
     const key = `${tool}:${placement}:${activeExperiment.id}:${activeExperiment.phase}:${activeExperiment.variant}:${activeExperiment.forced}`;
     if (assignedRef.current === key) return;
     assignedRef.current = key;
@@ -268,6 +276,7 @@ export default function ToolConversionCard({
     activeExperiment?.forced,
     placement,
     platform,
+    settledAngle,
     tool,
   ]);
 
@@ -355,9 +364,12 @@ export default function ToolConversionCard({
       ref={cardRef}
       className={`tcc-card${isSticky ? " tcc-card--sticky" : ""}`}
       data-platform={platform}
-      data-experiment-id={activeExperiment?.id}
-      data-experiment-phase={activeExperiment?.phase}
-      data-experiment-variant={activeExperiment?.variant}
+      data-experiment-id={settledAngle ? undefined : activeExperiment?.id}
+      data-experiment-phase={settledAngle ? undefined : activeExperiment?.phase}
+      data-experiment-variant={
+        settledAngle ? undefined : activeExperiment?.variant
+      }
+      data-cta-angle-resolved={settledAngle ? "true" : undefined}
       data-experiment-forced={activeExperiment?.forced ? "true" : undefined}
       data-button-placement-phase={assignedExperiment?.buttonPlacement?.phase}
       data-button-placement={assignedExperiment?.buttonPlacement?.variant}

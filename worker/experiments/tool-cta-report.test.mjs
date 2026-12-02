@@ -2,12 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  SETTLED_TOOL_ANGLES,
   TOOL_CTA_EXPERIMENT_PHASE,
   formatToolCtaReport,
   sendToolCtaDailyReport,
   summarizeToolCtaRows,
 } from "./tool-cta-report.ts";
 import {
+  RESOLVED_TOOL_CTA_ANGLES,
   TOOL_CTA_EXPERIMENT_PHASE as WEB_TOOL_CTA_EXPERIMENT_PHASE,
 } from "../../web/lib/tool-cta-experiment.ts";
 
@@ -32,6 +34,9 @@ test("CTA report fills a missing active variant with zeroes", () => {
 test("CTA report reads the same new phase emitted by the website", () => {
   assert.equal(TOOL_CTA_EXPERIMENT_PHASE, WEB_TOOL_CTA_EXPERIMENT_PHASE);
   assert.equal(TOOL_CTA_EXPERIMENT_PHASE, "improve_vs_future_v4_stable_assignment");
+  // The settled list is duplicated here because the worker cannot import the
+  // website's tool-funnel types. Drift would mislabel the Slack report.
+  assert.deepEqual(SETTLED_TOOL_ANGLES, RESOLVED_TOOL_CTA_ANGLES);
 });
 
 test("CTA Slack message labels the directional leader without declaring a winner", () => {
@@ -83,7 +88,8 @@ test("scheduled report queries PostHog and posts one Slack message", async () =>
     );
     assert.deepEqual(result, { sent: true });
     const posthogCalls = calls.filter((call) => call.url.includes("posthog.com"));
-    assert.equal(posthogCalls.length, 2);
+    // daily pooled, weekly pooled, weekly per-tool
+    assert.equal(posthogCalls.length, 3);
     for (const call of posthogCalls) {
       assert.match(String(call.init.body), /improve_vs_future_v4_stable_assignment/);
       assert.doesNotMatch(String(call.init.body), /expanded_result_cards_v2/);
