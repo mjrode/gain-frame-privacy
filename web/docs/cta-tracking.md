@@ -121,15 +121,21 @@ see it.
 This is not quota limiting. Quota limiting drops every event for the product; here two
 siblings from the same `track()` call kept arriving at full volume throughout.
 
-**To restore:** remove the event name from that transformation's drop list.
+**Restored 2026-12-02T04:59:52Z, owner approved.** All five names were removed from the
+transformation's drop list and from its `filters.events`, which is now 15 entries. The hog
+drop line became `if (name == 'web_tool_completed') {`. The other fifteen rules are unchanged
+and verified present: `Application Backgrounded`, `weekly_summary_refreshed`,
+`operation_lifecycle`, `artifact_lifecycle`, `ai_media_upload_attempt`,
+`gemini_request_attempt`, `survey_gated`, `perf_span`, `web_tool_completed`,
+`onboarding_pose_setup_phase`, `day_verdict_shown`, `coach_dashboard_entry_shown`,
+`leaderboard_placement_state`, `healthkit_recovery_read` and `$feature_flag_called`. The
+`return null` count is unchanged at 10 and the transformation stays enabled. The pre-change
+definition is backed up in this session's scratchpad as `transformation_backup_2026-12-02.json`.
 
-**Billing checked 2026-12-02, and restoring all five is affordable.** The GainFrame
-organization has an active subscription with a usage limit of **2,672,576** events and a
-projected period usage of **1,112,145** (billing period 2026-11-26 to 2026-12-26), so it sits
-at 42% of the limit with 1.56M events of headroom. The first 1M is free within the plan and
-the overage tier is $0.00005 an event, which is the $5.61 currently projected.
-
-Measured from GA4, which still receives all five:
+**Billing checked before the change, and it is comfortable.** The GainFrame organization has
+an active subscription with a usage limit of **2,672,576** events against projected period
+usage of **1,112,145** (period 2026-11-26 to 2026-12-26), so 42% of the limit with 1.56M
+events of headroom. Measured from GA4, which received all five throughout:
 
 | Event | Per day | Per month |
 | --- | ---: | ---: |
@@ -140,14 +146,17 @@ Measured from GA4, which still receives all five:
 | `blog_sticky_cta_dismissed` | 68 | 2,053 |
 | **All five** | **1,239** | **37,170** |
 
-Restoring all five takes projected usage to 1,149,315, still **43% of the limit**, and raises
-the monthly overage from $5.61 to $7.47: a marginal **$1.86 a month**. Restoring only the
-denominator costs about $0.97 a month. The headroom is 42 times the size of the restore.
+That takes projected usage to 1,149,315, still **43% of the limit**, and the monthly overage
+from $5.61 to $7.47: **$1.86 a month**. The headroom is 42 times the restore.
 
 **This is not a 1M hard cliff.** An earlier note in this file framed roughly 1.12M monthly
 events as being over a 1M free tier. The free tier is the first pricing tier inside a paid
-plan, not a wall; events past it are billed at $0.00005 and nothing is dropped until the
-2,672,576 limit.
+plan, not a wall; events past it bill at $0.00005 and nothing is dropped until 2,672,576.
+
+**Reading the gap.** November 25 to December 2 has no PostHog rows for these five. Take
+assignment, continued-reading and dismissal counts for that window from **GA4**, which has
+them in full. PostHog is authoritative again from the restore timestamp above, so do not
+compare PostHog counts across 2026-12-02T04:59:52Z.
 
 **Before dropping any event in future, check the experiment contracts in this file and in
 `blog-cta-experiment.md`, not only saved insights and cohorts.** An experiment denominator
