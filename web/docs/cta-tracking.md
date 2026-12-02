@@ -121,12 +121,33 @@ see it.
 This is not quota limiting. Quota limiting drops every event for the product; here two
 siblings from the same `track()` call kept arriving at full volume throughout.
 
-**To restore:** remove the event name from that transformation's drop list. Only
-`blog_cta_experiment_assigned` is load-bearing, at about 696 events a day (~20,900 a month,
-roughly 1.9% of measured volume). `blog_cta_experiment_continued_reading` (288/day) is the
-reading guardrail and `blog_cta_experiment_dismissed` (69/day) is a control-only diagnostic;
-`blog_sticky_cta_viewed` exists to keep pre-experiment dashboards comparable. Restoring all
-five costs roughly 31,600 events a month.
+**To restore:** remove the event name from that transformation's drop list.
+
+**Billing checked 2026-12-02, and restoring all five is affordable.** The GainFrame
+organization has an active subscription with a usage limit of **2,672,576** events and a
+projected period usage of **1,112,145** (billing period 2026-11-26 to 2026-12-26), so it sits
+at 42% of the limit with 1.56M events of headroom. The first 1M is free within the plan and
+the overage tier is $0.00005 an event, which is the $5.61 currently projected.
+
+Measured from GA4, which still receives all five:
+
+| Event | Per day | Per month |
+| --- | ---: | ---: |
+| `blog_cta_experiment_assigned` | 646 | 19,367 |
+| `blog_cta_experiment_continued_reading` | 251 | 7,517 |
+| `blog_sticky_cta_viewed` | 206 | 6,180 |
+| `blog_cta_experiment_dismissed` | 68 | 2,053 |
+| `blog_sticky_cta_dismissed` | 68 | 2,053 |
+| **All five** | **1,239** | **37,170** |
+
+Restoring all five takes projected usage to 1,149,315, still **43% of the limit**, and raises
+the monthly overage from $5.61 to $7.47: a marginal **$1.86 a month**. Restoring only the
+denominator costs about $0.97 a month. The headroom is 42 times the size of the restore.
+
+**This is not a 1M hard cliff.** An earlier note in this file framed roughly 1.12M monthly
+events as being over a 1M free tier. The free tier is the first pricing tier inside a paid
+plan, not a wall; events past it are billed at $0.00005 and nothing is dropped until the
+2,672,576 limit.
 
 **Before dropping any event in future, check the experiment contracts in this file and in
 `blog-cta-experiment.md`, not only saved insights and cohorts.** An experiment denominator
