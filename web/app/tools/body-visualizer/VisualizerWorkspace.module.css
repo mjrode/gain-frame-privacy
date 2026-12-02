@@ -751,3 +751,51 @@
   padding-top: 0;
 }
 .screenOffer[data-button-first] .screenFigure { grid-area: image; }
+
+/* visualizer_inline_result_v1, `inline` arm: the ask inside the result panel. */
+.inlineAsk {
+  grid-area: app;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #e5e7dc;
+}
+.inlineAskHeadline {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 760;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.inlineAskBody {
+  margin: 5px 0 0;
+  color: #5b6152;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+}
+.inlineAskButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--acid);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.inlineAskButton:hover { background: #cff42e; }
+.inlineAskNote {
+  margin: 6px 0 0;
+  color: #767c6c;
+  font-size: 0.625rem;
+}
+@media (max-width: 640px) {
+  .inlineAskButton { width: 100%; }
+}

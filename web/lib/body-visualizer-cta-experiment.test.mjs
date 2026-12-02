@@ -195,3 +195,84 @@ test("eligible iOS result visitors all receive the winning inline arm", async (t
   assert.equal(props.experiment_forced, false);
   assert.equal(props.cta_style, "inline_result");
 });
+
+test("the inline-result test assigns stably and keeps forced previews out of storage", async (t) => {
+  const {
+    VISUALIZER_INLINE_PHASE,
+    VISUALIZER_INLINE_STORAGE_KEY,
+    VISUALIZER_INLINE_VARIANTS,
+    clearVisualizerInlineAssignmentMemory,
+    getVisualizerInlineAssignment,
+    visualizerInlineExperiment,
+    visualizerInlineVariantForRandom,
+  } = await import("./visualizer-inline-cta-experiment.ts");
+
+  const before = globalThis.window;
+  t.after(() => {
+    clearVisualizerInlineAssignmentMemory();
+    if (before === undefined) delete globalThis.window;
+    else globalThis.window = before;
+  });
+  globalThis.window = undefined;
+
+  // The draw splits the two arms evenly and never escapes the arm list.
+  assert.equal(visualizerInlineVariantForRandom(0), "control");
+  assert.equal(visualizerInlineVariantForRandom(0.49), "control");
+  assert.equal(visualizerInlineVariantForRandom(0.5), "inline");
+  assert.equal(visualizerInlineVariantForRandom(0.999999), "inline");
+  for (const value of [-1, 2, Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.ok(VISUALIZER_INLINE_VARIANTS.includes(visualizerInlineVariantForRandom(value)));
+  }
+
+  // A saved arm wins over a fresh draw, so a returning visitor cannot cross arms.
+  clearVisualizerInlineAssignmentMemory();
+  const saved = new Map([[VISUALIZER_INLINE_STORAGE_KEY, "inline"]]);
+  const storage = {
+    getItem: (k) => saved.get(k),
+    setItem: (k, v) => saved.set(k, v),
+  };
+  assert.deepEqual(
+    getVisualizerInlineAssignment(storage, "", () => 0),
+    { variant: "inline", forced: false },
+  );
+
+  // A forced preview is marked forced and leaves the saved arm untouched.
+  for (const variant of VISUALIZER_INLINE_VARIANTS) {
+    assert.deepEqual(
+      getVisualizerInlineAssignment(storage, `?vis_inline=${variant}`, () => 0),
+      { variant, forced: true },
+    );
+  }
+  assert.equal(saved.get(VISUALIZER_INLINE_STORAGE_KEY), "inline");
+  assert.deepEqual(
+    getVisualizerInlineAssignment(storage, "?vis_inline=unknown", () => 0),
+    { variant: "inline", forced: false },
+  );
+
+  // An absent arm is drawn once and persisted immediately.
+  clearVisualizerInlineAssignmentMemory();
+  const fresh = new Map();
+  getVisualizerInlineAssignment(
+    { getItem: (k) => fresh.get(k), setItem: (k, v) => fresh.set(k, v) },
+    "",
+    () => 0.75,
+  );
+  assert.equal(fresh.get(VISUALIZER_INLINE_STORAGE_KEY), "inline");
+
+  // Both arms report the same new phase and one shared offer angle, so a Store
+  // click is comparable between them; only the style distinguishes placement.
+  const styles = new Set();
+  for (const variant of VISUALIZER_INLINE_VARIANTS) {
+    const props = assignedCtaProperties(
+      visualizerInlineExperiment({ variant, forced: false }),
+    );
+    assert.equal(props.experiment_id, "visualizer_inline_result_v1");
+    assert.equal(props.experiment_phase, VISUALIZER_INLINE_PHASE);
+    assert.equal(props.experiment_phase, "inline_v1_stable_assignment");
+    assert.notEqual(props.experiment_phase, "app_screens_v3");
+    assert.equal(props.experiment_variant, variant);
+    assert.equal(props.cta_angle, "analysis");
+    styles.add(props.cta_style);
+  }
+  assert.deepEqual([...styles].sort(), ["bridge_card", "inline_result"]);
+});

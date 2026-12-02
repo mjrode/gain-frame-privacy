@@ -22,6 +22,12 @@ import {
   type BodyVisualizerCtaAssignment,
   type BodyVisualizerCtaVariant,
 } from "@/lib/body-visualizer-cta-experiment";
+import {
+  getVisualizerInlineAssignment,
+  visualizerInlineExperiment,
+  type VisualizerInlineAssignment,
+} from "@/lib/visualizer-inline-cta-experiment";
+import VisualizerInlineCta from "./VisualizerInlineCta";
 import styles from "./VisualizerWorkspace.module.css";
 
 export function useBodyVisualizerCta() {
@@ -86,9 +92,43 @@ const SCREEN_OFFERS = {
   },
 } as const;
 
-export function BodyVisualizerCta({ state }: { state: CtaState }) {
+export function BodyVisualizerCta({ state, bmi }: { state: CtaState; bmi: number }) {
   const actionRef = useRef<HTMLDivElement>(null);
+  const askRef = useRef<HTMLDivElement>(null);
+  const [inline, setInline] = useState<VisualizerInlineAssignment | null>(null);
+  const inlineEnrolled = useRef(false);
   const experiment = state.example;
+
+  // Assign once, where the ask is about to render, so the denominator holds
+  // only visitors who could see it. Android keeps its email capture and is
+  // never assigned; a forced screen preview opts out entirely.
+  useEffect(() => {
+    if (inlineEnrolled.current || experiment) return;
+    if (state.platform !== "ios" && state.platform !== "desktop") return;
+    inlineEnrolled.current = true;
+    const drawn = getVisualizerInlineAssignment();
+    setInline(drawn);
+    track("visualizer_inline_cta_assigned", {
+      ...assignedCtaProperties(visualizerInlineExperiment(drawn)),
+      tool: "body_visualizer",
+      platform: state.platform,
+    });
+  }, [state.platform, experiment]);
+
+  // Exposure diagnostic, measured identically in both arms.
+  useEffect(() => {
+    const node = askRef.current ?? actionRef.current;
+    if (!inline || !node) return;
+    return observeBridgeVisibility(node, () => {
+      const key = `visualizer_inline_cta_viewed:${inline.variant}:${inline.forced}`;
+      if (!claimOncePerPageView(key)) return;
+      track("visualizer_inline_cta_viewed", {
+        ...assignedCtaProperties(visualizerInlineExperiment(inline)),
+        tool: "body_visualizer",
+        platform: state.platform,
+      });
+    });
+  }, [inline, state.platform, state.assignment]);
   useEffect(() => {
     const placement = experiment?.buttonPlacement;
     const button = actionRef.current?.querySelector<HTMLAnchorElement>("a.tcc-primary");
@@ -109,6 +149,23 @@ export function BodyVisualizerCta({ state }: { state: CtaState }) {
   ) {
     return <div className={styles.ctaPlaceholder} aria-hidden="true" />;
   }
+  // `inline` arm: the ask moves into the result panel and the card steps aside.
+  if (inline?.variant === "inline" && !experiment) {
+    const inlineExperiment = visualizerInlineExperiment(inline);
+    return (
+      <div
+        ref={askRef}
+        data-experiment-id={inlineExperiment.id}
+        data-experiment-phase={inlineExperiment.phase}
+        data-experiment-variant={inlineExperiment.variant}
+        data-experiment-forced={inlineExperiment.forced ? "true" : "false"}
+        data-cta-angle={inlineExperiment.angle}
+      >
+        <VisualizerInlineCta bmi={bmi} />
+      </div>
+    );
+  }
+
   const assignment = state.platform === "android" ? null : state.assignment;
   const variant = assignment?.variant ?? "direct";
   // Android keeps its existing email capture instead of an unavailable app CTA.
@@ -149,10 +206,13 @@ export function BodyVisualizerCta({ state }: { state: CtaState }) {
               : assignment ? bodyVisualizerCtaPlacement(variant) : "atlas_v6_android"
           }
           assignedExperiment={
-            state.example ?? (bridgeOffer && assignment
-              ? bodyVisualizerBridgeExperiment(assignment.forced)
-              : assignment ? bodyVisualizerAssignedExperiment(assignment)
-              : undefined)
+            state.example ??
+            (inline
+              ? visualizerInlineExperiment(inline)
+              : bridgeOffer && assignment
+                ? bodyVisualizerBridgeExperiment(assignment.forced)
+                : assignment ? bodyVisualizerAssignedExperiment(assignment)
+                : undefined)
           }
           sticky={false}
           afterActions={buttonFirst ? offerFigure : undefined}

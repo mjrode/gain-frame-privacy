@@ -510,7 +510,7 @@ export default function BodyVisualizerClient() {
           </div>
 
           {mode === "height_weight" && bmi !== null && (
-            <BodyVisualizerCta state={ctaState} />
+            <BodyVisualizerCta state={ctaState} bmi={bmi} />
           )}
         </div>
 

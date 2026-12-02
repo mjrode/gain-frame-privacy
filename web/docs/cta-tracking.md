@@ -2,6 +2,70 @@
 
 Release: `15ef1dc9`, live **2026-10-06 13:16:11 UTC**, Worker version `a13c8ee5-e9eb-4dc6-a29e-72f9b83ea518`. See [execution receipt](../../seo-tools/content-audits/2026-10-06-execution.md).
 
+## December 2, 2026: Body Visualizer inline-result test (`visualizer_inline_result_v1`)
+
+Owner approval: `F3 visualizer test`, 2026-12-02. Release timestamp recorded in the
+[execution receipt](../../seo-tools/content-audits/2026-12-02-execution.md).
+
+**Question.** On the photo estimator, moving the ask into the result card and opening with the
+visitor's own number beat a separate bridge card below the result, 40.00% against 12.87% on
+assigned iOS visitors, and 40.18% against 17.69% among visitors recorded seeing a bridge at
+all. The Body Visualizer carries roughly ten times the estimator's search traffic (44,830
+clicks in the 28 days to November 29 against 4,213). Does the same placement change work there?
+
+**What this is not.** The closed `app_screens_v3` four-way tested four different **offers**
+(Deep Dive screenshot, front-and-side estimate, Future You preview) and every one lost to the
+existing card. This test holds the offer constant and changes **placement and framing only**.
+Do not read it as a retry of that test, and never pool the two phases.
+
+**Arms** (phase `inline_v1_stable_assignment`, 50/50, saved in `localStorage` at first
+assignment, the September 11 stable-assignment pattern):
+
+| Arm | What the visitor sees | `cta_angle` / `cta_style` |
+| --- | --- | --- |
+| `control` | Today's conversion card below the figure, unchanged | analysis / bridge_card |
+| `inline` | The ask inside the result panel: "Your BMI is 24.3. See what it leaves out." → **Analyze my photo**. The card steps aside | analysis / inline_result |
+
+**Eligibility.** iOS and desktop, at the point the ask renders, which is
+`mode === "height_weight"` with a computed BMI. Android keeps its email capture and is never
+assigned. A forced `?visualizer_result_example=` screen preview opts out of this test entirely,
+so the retired four-way's previews stay clean.
+
+**Same destination in both arms.** Both send the visitor to `ANALYSIS_APP_STORE_PAGE` under
+campaign `web-body-visualizer`. Only the `experiment_*` properties differ from before: the
+card now reports `visualizer_inline_result_v1` in place of the deterministic
+`analysis_rollout_v2` tag. The outbound placement (`atlas_v6_analysis_rollout_v2_analysis`)
+and campaign attribution are set separately and are **unchanged**, so download attribution and
+the custom product page are unaffected.
+
+**Events.**
+
+| Event | When |
+| --- | --- |
+| `visualizer_inline_cta_assigned` | Once per page, where the ask is about to render, before any exposure |
+| `visualizer_inline_cta_viewed` | 40% of the ask visible, measured identically in both arms, once per page view |
+| `web_download_clicked`, `outbound_app_store_click` | Carry the assignment: in `control` through the card's own `assignedExperiment`, in `inline` through the `data-experiment-*` wrapper |
+
+`?vis_inline=control` and `?vis_inline=inline` force an arm on iOS or desktop. Both are
+`experiment_forced=true`, never replace a saved assignment, and must be excluded from every
+read.
+
+**Privacy.** No event carries BMI, height or weight. `visualizer_inline_cta_assigned` and
+`visualizer_inline_cta_viewed` send only the assignment properties, `tool` and `platform`,
+matching the August 29 rule that the visualizer's instrumentation excludes health-sensitive
+inputs. The BMI appears only in on-screen copy, where the visitor supplied it.
+
+**Pre-registered read.** Primary outcome: share of assigned, non-forced visitors with a
+`visualizer_inline_result_v1` `web_download_clicked` after assignment. Read only after at
+least 14 days and 1,600 assigned visitors per arm, the same bar the September 15 visualizer
+test used. Compare `inline` with `control` at p < .05 and at least a 20% relative lift. Report
+exposure per assigned visitor as a diagnostic and native arrivals separately: **a click lift is
+not an install or revenue lift.** Split iOS and desktop before drawing a device conclusion,
+since placement sensitivity may differ; the pooled read is primary.
+
+At roughly 375 eligible visitors a day the 1,600-per-arm bar needs about nine days, so the
+14-day gate is expected to bind first.
+
 ## December 2, 2026: the blog CTA gap is PostHog-side, not a website defect
 
 Diagnosis closed. **The website is sending all five blog CTA events correctly. PostHog

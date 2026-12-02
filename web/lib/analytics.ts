@@ -90,6 +90,8 @@ export type AnalyticsEvent =
   | "body_visualizer_bridge_viewed"
   | "body_visualizer_bridge_cta_clicked"
   | "body_visualizer_button_viewed"
+  | "visualizer_inline_cta_assigned"
+  | "visualizer_inline_cta_viewed"
   // Body Fat from Photo app-analysis preview (separate from the live CTA experiment)
   | "body_fat_bridge_viewed"
   | "body_fat_bridge_cta_clicked"
