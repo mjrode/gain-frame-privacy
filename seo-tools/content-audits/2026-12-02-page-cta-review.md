@@ -312,11 +312,17 @@ The first action here is instrumentation, not copy: either exempt that event fro
 transformation or emit a CTA-impression event, then re-measure. The same `activation` check
 applies to `/tools/ai-body-transformation` before trusting its +115.
 
-*`/tools/physique-rater` does not run a "generic" CTA.* It runs the `tool_result_cta_v1`
-experiment and already names the visitor's score:
-`"{score} is a snapshot. Score every check-in in GainFrame."` Its CTA is rendered
-immediately, so 5.22% is a true per-visitor rate and the gap to 7.18% is real. What differs
-is the *frame*, which is the finding below.
+*`/tools/physique-rater` — this row is withdrawn. See
+`2026-12-02-tool-cta-experiment-readout.md`.* Two errors. First, the quoted copy
+(`"{score} is a snapshot. Score every check-in in GainFrame."`) is the **fallback**
+headline in `RaterClient.tsx`; `ToolConversionCard` resolves
+`variantCopy?.headline ?? headline`, so it renders only for visitors with no experiment
+assignment — Android, which converts 0 of 1,885. iOS and desktop see the
+`tool_result_cta_v1` copy instead. Second, 5.22% divides by all 4,788 page visitors,
+1,885 of whom are Android and cannot produce an App Store click. Measured against people
+who saw the card, the physique-rater result CTA does 145/1,825 = **7.95%** on iOS, and
+**9.27%** on its winning arm — at or above the 7.18% it was supposed to be chasing.
+**There is no gap to close and no rewrite to ship.**
 
 **What separates the frames.** Three CTAs on this site, ranked, all naming a number:
 
@@ -324,14 +330,20 @@ is the *frame*, which is the finding below.
 |---|---|---|
 | *You are blocked right now* | physique-rater limit gate — "That's today's free rating. Unlimited in the app." | **8.47%** |
 | *Your number is incomplete* | body-visualizer — "See your body breakdown. Body fat + muscle in the app." | **7.18%** |
-| *Do this again, more often* | physique-rater result — "{score} is a snapshot. Score every check-in." | **5.22%** |
+| *Do this again, more often* | ~~physique-rater result~~ — withdrawn; that copy is the Android-only fallback (0/1,885) | ~~5.22%~~ |
 
-Telling someone the answer they just got is **incomplete** beats telling them to **repeat**
-it, and being **blocked** beats both. So the physique-rater rewrite is not "name the score"
-— it already does — it is to move from a tracking pitch to a gap pitch: what the score
-cannot see without a photo-based muscle read. That is a copy change inside an existing
-experiment slot, so it ships as a new variant of `tool_result_cta_v1`, not a silent edit;
-the daily Slack report on that experiment is watching the current phase.
+Being **blocked** still beats being told your number is **incomplete** — the limit gates are
+the top surfaces on the site and that holds up. But the third rung was an artifact, so the
+ladder now rests on two rungs and should not be used to justify a rewrite.
+
+The physique-rater copy change is **cancelled**. The real finding on that page is that the
+`tool_result_cta_v1` experiment reads as a sitewide tie (108/1,875 = 5.76% Improve vs
+108/1,921 = 5.62% Future, p=0.85) while three individual tools have crossed p<0.05 **and
+disagree on the winner** — physique-rater wants Improve (+2.63pp, p=0.0375),
+body-shape-compare (+6.44pp, p=0.0293) and ab-analyzer (+14.38pp, p=0.0173) want Future.
+One fixed angle across 11 tools averages those away. Resolve the experiment per tool and
+teach `worker/experiments/tool-cta-report.ts` to print the per-tool split; full numbers in
+`2026-12-02-tool-cta-experiment-readout.md`.
 
 **2. The article-to-tool wall.** Of 24,141 people who viewed a `/blog/*` or `/body-fat/*`
 page, only **1,584 (6.6%)** ever reached a `/tools/*` page; 22,557 never did. Grouped:
