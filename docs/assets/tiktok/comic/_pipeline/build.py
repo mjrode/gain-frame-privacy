@@ -153,6 +153,44 @@ def mascot_prompt(scene, badge=False):
     )
 
 
+def split_prompt(top_scene, bottom_scene):
+    """Draw two text-free stacked scenes for a deterministic split-panel slide."""
+    return (
+        "A single 4:5 portrait cartoon illustration (1080x1350) split into TWO equal stacked horizontal panels "
+        "on a PURE WHITE (#FFFFFF) background. Do not draw the divider; it will be added later.\n\n"
+        f"{CHAR}\n\n"
+        "TOP PANEL: Leave the top 20% of this panel empty pure white for overlay text. "
+        f"Below that empty area, draw: {top_scene}\n\n"
+        "BOTTOM PANEL: Leave the top 20% of this panel empty pure white for overlay text. "
+        f"Below that empty area, draw: {bottom_scene}\n\n"
+        f"{SCENE_REF_CAVEAT}\n\n"
+        "Each panel must contain a complete, separate scene. Keep every character fully inside its own panel. "
+        "Nothing may cross the horizontal midpoint. Keep all props below the character heads and leave pure white "
+        "clearance around every bracket head.\n\n"
+        f"{NO_SCENERY}\n\n"
+        f"{NO_TEXT}\n\n"
+        "Clean flat cartoon style, thick outlines, pure bright white background."
+    )
+
+
+def hero_prompt(scene):
+    """Draw a text-free anatomy/exercise reference scene for Hero Reference posts."""
+    return (
+        "A single 4:5 portrait instructional cartoon illustration (1080x1350) on a PURE WHITE (#FFFFFF) "
+        "background.\n\n"
+        f"{CHAR}\n\n"
+        f"Scene: {scene}\n\n"
+        f"{SCENE_REF_CAVEAT}\n\n"
+        "LAYOUT: keep the top 38% EMPTY pure white for deterministic title text. Place the complete instructional "
+        "diagram and exercise demonstration in the bottom 58%. If an anatomy silhouette is requested, it is a "
+        "separate simple gray clinical torso or limb diagram with the target muscle highlighted bright red. The "
+        "GainFrame Guy remains the only mascot character. Keep all props and anatomy diagrams away from the head.\n\n"
+        f"{NO_SCENERY}\n\n"
+        f"{NO_TEXT}\n\n"
+        "Clean flat instructional cartoon style, thick outlines, pure bright white background."
+    )
+
+
 def plug_prompt(screen_name):
     return (
         "A clean cartoon promotional illustration on a PURE WHITE (#FFFFFF) background.\n\n"
@@ -335,22 +373,36 @@ def slides_for(post):
     total = 1 + len(post["tips"]) + (1 if post.get("plug") else 0)
     out = []
     # cover
+    cover_spec = {"type": "cover", "page": [1, total], "lines": post["cover_lines"]}
+    if post.get("edition"):
+        cover_spec["edition"] = post["edition"]
     out.append({
         "name": "slide-0-cover.png",
         # no badge: the mascot's own bracket-head is the brand mark, and numbered
         # slides carry no badge — keeping covers badge-free stays consistent and
         # avoids an orphan badge floating in whitespace after art auto-crop.
         "kind": "mascot", "badge": False, "scene": post["cover_scene"],
-        "spec": {"type": "cover", "page": [1, total], "lines": post["cover_lines"]},
+        "spec": cover_spec,
     })
+    post_format = post.get("format", "standard")
     for i, tip in enumerate(post["tips"], start=1):
-        out.append({
-            "name": f"slide-{i}.png",
-            "kind": "mascot", "badge": False, "scene": tip["scene"],
-            "spec": {"type": "numbered", "page": [i + 1, total], "number": i,
-                     "headline": tip["headline"], "accent": tip.get("accent", ""),
-                     "sub1": tip.get("sub1"), "sub2": tip.get("sub2")},
-        })
+        if post_format == "split":
+            out.append({
+                "name": f"slide-{i}.png",
+                "kind": "split", "top_scene": tip["top_scene"],
+                "bottom_scene": tip["bottom_scene"],
+                "spec": {"type": "split", "page": [i + 1, total],
+                         "top_text": tip["top_text"], "bottom_text": tip["bottom_text"]},
+            })
+        else:
+            out.append({
+                "name": f"slide-{i}.png",
+                "kind": "hero" if post_format == "hero" else "mascot",
+                "badge": False, "scene": tip["scene"],
+                "spec": {"type": "numbered", "page": [i + 1, total], "number": i,
+                         "headline": tip["headline"], "accent": tip.get("accent", ""),
+                         "sub1": tip.get("sub1"), "sub2": tip.get("sub2")},
+            })
     if post.get("plug"):
         plug = post["plug"]
         idx = 1 + len(post["tips"])
@@ -364,6 +416,11 @@ def slides_for(post):
 
 def build_post(post, only=None, force=False, recompose=False):
     slug = post["slug"]
+    # Every carousel promotes GainFrame (user rule, 2026-12-02): the Nov 2026 top
+    # performers shipped with "plug": null and promoted nothing.
+    if not post.get("plug") and not post.get("allow_no_plug") and not recompose:
+        sys.exit(f"{slug}: missing a GainFrame 'plug' slide. Add one "
+                 "(or set \"allow_no_plug\": true only for a deliberate, approved exception).")
     out_dir = f"{COMIC_DIR}/{slug}"
     art_dir = f"{out_dir}/_art"
     os.makedirs(art_dir, exist_ok=True)
@@ -380,9 +437,19 @@ def build_post(post, only=None, force=False, recompose=False):
                 prompt = mascot_prompt(s["scene"], badge=s["badge"])
                 refs = [HEAD, MASCOT, pick_ref(s["scene"])]
                 generate = gen_art_checked          # head QA gate + auto-retry
+            elif s["kind"] == "split":
+                prompt = split_prompt(s["top_scene"], s["bottom_scene"])
+                refs = [HEAD, MASCOT, pick_ref(s["top_scene"]), pick_ref(s["bottom_scene"])]
+                generate = gen_art_checked
+            elif s["kind"] == "hero":
+                prompt = hero_prompt(s["scene"])
+                refs = [HEAD, MASCOT, pick_ref(s["scene"])]
+                generate = gen_art_checked
             else:
                 prompt = plug_prompt(s["screen"])
-                refs = [MASCOT, f"{SHOTS}/{s['shot']}"]
+                shot = s["shot"]
+                shot_path = f"{ROOT}/{shot}" if shot.startswith("docs/") else f"{SHOTS}/{shot}"
+                refs = [MASCOT, shot_path]
                 generate = gen_art                  # no mascot head to check
             print(f"  gen art  {s['name']} ...")
             if not generate(prompt, refs, art_path):
@@ -410,7 +477,7 @@ def verify_post(post):
     bad = []
     for s in slides_for(post):
         art_path = f"{art_dir}/{s['name']}"
-        if not os.path.exists(art_path) or s["kind"] != "mascot":
+        if not os.path.exists(art_path) or s["kind"] not in {"mascot", "split", "hero"}:
             continue
         ok, why = check_background(art_path)
         if ok:
@@ -435,12 +502,17 @@ def main():
     ap.add_argument("--recompose", action="store_true")
     ap.add_argument("--verify", action="store_true",
                     help="re-run QA gates on cached art; generate nothing")
+    ap.add_argument("--spec-file", default="posts.json",
+                    help="JSON spec file in _pipeline, or an absolute path")
     args = ap.parse_args()
 
     if "GEMINI_API_KEY" not in os.environ:
         sys.exit("GEMINI_API_KEY not set — run: source ~/.zshrc")
 
-    data = json.load(open(f"{os.path.dirname(__file__)}/posts.json"))
+    spec_path = args.spec_file
+    if not os.path.isabs(spec_path):
+        spec_path = f"{os.path.dirname(__file__)}/{spec_path}"
+    data = json.load(open(spec_path))
     posts = data["posts"]
     only = set(args.slides.split(",")) if args.slides else None
 

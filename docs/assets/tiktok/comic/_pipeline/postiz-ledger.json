@@ -81,6 +81,61 @@
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
     },
+    "are-deadlifts-bad-for-your-back": {
+      "booked_at": "2026-12-02T05:22:42.000Z",
+      "channels": {
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5oj5mh00mqo907tv08hkku",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5oj5m200mpo907ayn10srk",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5oj5lo00moo907tqr2hr5y",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "8a657ea6-f711-457a-8c9b-4f9c62b415f7",
+          "path": "https://uploads.postiz.com/ixS9XaYIvG.jpg"
+        },
+        {
+          "id": "924bffba-592b-4c27-9a83-7c120ca09355",
+          "path": "https://uploads.postiz.com/4cXTjQhhqt.jpg"
+        },
+        {
+          "id": "f5084062-6736-47e4-a842-40492e52424a",
+          "path": "https://uploads.postiz.com/S4K9HMXEKX.jpg"
+        },
+        {
+          "id": "010045d2-9094-443d-9997-f6a99423fc04",
+          "path": "https://uploads.postiz.com/R5BCc3a5kB.jpg"
+        },
+        {
+          "id": "c9193ab2-00c4-4e44-bfe0-645015ecdb5a",
+          "path": "https://uploads.postiz.com/O5l0hCib7Q.jpg"
+        },
+        {
+          "id": "4ef1dab6-6f76-4bf5-88fc-4a64a3f026e2",
+          "path": "https://uploads.postiz.com/LqX84FQmxg.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-18T23:30:00.000Z",
+      "status": "scheduled"
+    },
     "are-eggs-actually-bad": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
@@ -808,26 +863,12 @@
       "scheduled_for": "2027-01-11T23:30:00.000Z",
       "status": "scheduled"
     },
-    "assisted-pullup-stack-direction": {
-      "booked_at": "2026-11-11T12:14:31.000Z",
+    "bad-sleep-steals-gains": {
+      "booked_at": "2026-12-02T05:22:58.000Z",
       "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjuqgb0huno30781hapcdh",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc2zvcm06njr007xqa9m5bc",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc2zvcc06nir007hdyyxscd",
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5ojhvy00n4o907i28qyt42",
           "settings": {
             "autoAddMusic": "yes",
             "content_posting_method": "UPLOAD"
@@ -836,35 +877,31 @@
       },
       "media": [
         {
-          "id": "74187776-c059-4ccb-813e-b1ee35f91197",
-          "path": "https://uploads.postiz.com/ldVQecmwMy.jpg"
+          "id": "b027918f-1ba8-449b-893c-08b4d9012af3",
+          "path": "https://uploads.postiz.com/dBI8m0FnK1.jpg"
         },
         {
-          "id": "53ba2ca5-ac1b-4f22-91e8-53cbdb6631d0",
-          "path": "https://uploads.postiz.com/4WLb0MkTgo.jpg"
+          "id": "62c8d306-aafa-4a7c-b4a3-8430c997d5fe",
+          "path": "https://uploads.postiz.com/E4sztXPgwX.jpg"
         },
         {
-          "id": "e543f98f-e093-4974-9cc3-a5ff88e6d622",
-          "path": "https://uploads.postiz.com/IxWQWJJkLO.jpg"
+          "id": "c5a960a6-22a3-403d-a8ca-bbec67ebd45e",
+          "path": "https://uploads.postiz.com/1B1xdIxBVR.jpg"
         },
         {
-          "id": "dcc8f755-3e1f-4245-8d2a-f2c45f1f9945",
-          "path": "https://uploads.postiz.com/IZLOH7OsWW.jpg"
+          "id": "e4bffe7d-54bf-4795-969a-ec3693d01469",
+          "path": "https://uploads.postiz.com/XwuNBJ7nop.jpg"
         },
         {
-          "id": "61425658-7477-488a-9022-5473871258a4",
-          "path": "https://uploads.postiz.com/hmR8yUgjYB.jpg"
+          "id": "eb338d35-18cd-4844-abfd-bd00b9612861",
+          "path": "https://uploads.postiz.com/BUvmiW0Epl.jpg"
         },
         {
-          "id": "1a52d954-408e-458a-94a5-08fb8e9e57ea",
-          "path": "https://uploads.postiz.com/bNT1LC9Abe.jpg"
-        },
-        {
-          "id": "05b93b03-3581-4a42-bcc5-80e532a63d61",
-          "path": "https://uploads.postiz.com/o9flUNitjG.jpg"
+          "id": "07db0e75-3e5e-4a60-bce6-a1c2d3eb9341",
+          "path": "https://uploads.postiz.com/k8dtG0a04M.jpg"
         }
       ],
-      "scheduled_for": "2026-12-15T23:30:00.000Z",
+      "scheduled_for": "2026-12-21T23:30:00.000Z",
       "status": "scheduled"
     },
     "before-you-buy-a-lifter-a-gift": {
@@ -1162,6 +1199,47 @@
       "posted_at": "2026-11-10T12:00:00Z",
       "status": "posted_manually"
     },
+    "build-muscle-after-30": {
+      "booked_at": "2026-12-02T05:23:09.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5ojq2m00nbo907qathhvgu",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "96d312bb-e0c3-4cd9-abb5-7edf96e754d2",
+          "path": "https://uploads.postiz.com/62O2QP0ELw.jpg"
+        },
+        {
+          "id": "9e875389-e8be-450e-bf25-1147bbc191ee",
+          "path": "https://uploads.postiz.com/vkQh0NprUu.jpg"
+        },
+        {
+          "id": "f1080506-709d-466c-9ab6-bd33671f20bf",
+          "path": "https://uploads.postiz.com/SVUjxEi3fh.jpg"
+        },
+        {
+          "id": "f0e58954-6788-4577-bbb8-59bbdd688d4d",
+          "path": "https://uploads.postiz.com/6L5blLxgvb.jpg"
+        },
+        {
+          "id": "70051f00-fed8-403d-afa3-acbb70831ab2",
+          "path": "https://uploads.postiz.com/pJWDuMlm3u.jpg"
+        },
+        {
+          "id": "bbf01ce1-dc49-4e6f-bc10-73dc6b8fcb88",
+          "path": "https://uploads.postiz.com/OfLVVc9XVb.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-23T23:30:00.000Z",
+      "status": "scheduled"
+    },
     "build-muscle-after-40": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
@@ -1174,12 +1252,30 @@
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
     },
-    "cable-lateral-raise-setup-card": {
-      "booked_at": "2026-11-11T12:13:11.000Z",
+    "can-3-days-build-muscle": {
+      "posted_at": "2026-11-10T12:00:00Z",
+      "status": "posted_manually"
+    },
+    "can-bodyweight-build-muscle": {
+      "booked_at": "2026-12-02T05:22:21.000Z",
       "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2y5kb06llr0075slq8kn6",
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5oioyr00mdo907fo5uq88k",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5oioyd00mco9071c4d0s86",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5oioxx00mbo907vnd19vj2",
           "settings": {
             "autoAddMusic": "yes",
             "content_posting_method": "UPLOAD"
@@ -1188,40 +1284,32 @@
       },
       "media": [
         {
-          "id": "b4256057-6d82-460d-9dd8-a7abff342a25",
-          "path": "https://uploads.postiz.com/4fQ0AzwGc4.jpg"
+          "id": "d00d8763-4008-4b17-8d92-f83358c9be39",
+          "path": "https://uploads.postiz.com/fgOSUiQ9m5.jpg"
         },
         {
-          "id": "d11cfcda-f27e-4144-874b-5a38ece58de2",
-          "path": "https://uploads.postiz.com/Nv8TBV1rAr.jpg"
+          "id": "e0699463-5c5e-4fdc-8168-a70f7a8ec611",
+          "path": "https://uploads.postiz.com/unT6cgHFve.jpg"
         },
         {
-          "id": "65861101-0fc9-4bbf-a9fb-b3617c8f17ad",
-          "path": "https://uploads.postiz.com/rGZIygmCFo.jpg"
+          "id": "d4215d1a-fafc-4a55-944c-ada315e70a7f",
+          "path": "https://uploads.postiz.com/1ozm5ciDiF.jpg"
         },
         {
-          "id": "12df11f6-bac1-46d5-8b17-59b1c3a86b44",
-          "path": "https://uploads.postiz.com/nEX3hcoslI.jpg"
+          "id": "c526b92f-6361-4998-96e1-17ef90aeac0b",
+          "path": "https://uploads.postiz.com/EbtCaoa5yU.jpg"
         },
         {
-          "id": "2d8682dd-90e3-4bef-bed6-74393056a4df",
-          "path": "https://uploads.postiz.com/1VlpfG9vxH.jpg"
+          "id": "feb7c3aa-bffc-426f-926b-3fc394238936",
+          "path": "https://uploads.postiz.com/pYzfopW1lg.jpg"
         },
         {
-          "id": "cacea427-f594-40f3-9a01-c51f4ec17183",
-          "path": "https://uploads.postiz.com/zqvjuMG3ba.jpg"
-        },
-        {
-          "id": "f5817493-228c-4ee1-ab95-8754916f87cb",
-          "path": "https://uploads.postiz.com/CMhcIrQd9I.jpg"
+          "id": "bdb9c9bb-4e9b-4ed3-b2f1-996c3aecc7bc",
+          "path": "https://uploads.postiz.com/da2nfJaHBv.jpg"
         }
       ],
-      "scheduled_for": "2026-12-26T23:30:00.000Z",
+      "scheduled_for": "2026-12-14T23:30:00.000Z",
       "status": "scheduled"
-    },
-    "can-3-days-build-muscle": {
-      "posted_at": "2026-11-10T12:00:00Z",
-      "status": "posted_manually"
     },
     "can-you-tell-who-is-natty": {
       "posted_at": "2026-11-10T12:00:00Z",
@@ -1501,65 +1589,6 @@
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
     },
-    "creatine-scale-three-mornings": {
-      "booked_at": "2026-11-11T12:15:10.000Z",
-      "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjurnz0huzo307zgr894nj",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc30pl806x2l50764aufu9i",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc30pko06x1l507nkeseckw",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "69342f12-ec19-49b6-a818-828408893f20",
-          "path": "https://uploads.postiz.com/zAGGT5vRaT.jpg"
-        },
-        {
-          "id": "4ffd0622-f3d9-4888-926d-34eec392ff6a",
-          "path": "https://uploads.postiz.com/LeT8gNoBTL.jpg"
-        },
-        {
-          "id": "3522b5a9-584e-4d58-956e-951c48e43c6d",
-          "path": "https://uploads.postiz.com/cBwyaJxuGK.jpg"
-        },
-        {
-          "id": "84822f15-3ea0-4273-992b-50009d2d180b",
-          "path": "https://uploads.postiz.com/RXYXcKY0C0.jpg"
-        },
-        {
-          "id": "aad0711e-e9dc-4a02-98e4-d863536060ed",
-          "path": "https://uploads.postiz.com/FvBMnoRi4x.jpg"
-        },
-        {
-          "id": "adab3300-5bc7-4c8b-abe9-b00909e9c24f",
-          "path": "https://uploads.postiz.com/9Jrwf76kBN.jpg"
-        },
-        {
-          "id": "1f018c86-1fca-4e37-a220-182225ca095a",
-          "path": "https://uploads.postiz.com/kps1Ai2prg.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-22T23:30:00.000Z",
-      "status": "scheduled"
-    },
     "curls-without-the-body-swing": {
       "booked_at": "2026-11-11T12:11:33.000Z",
       "channels": {
@@ -1672,6 +1701,47 @@
       "scheduled_for": "2026-11-25T23:30:00.000Z",
       "status": "scheduled"
     },
+    "did-one-cheat-meal-ruin-it": {
+      "booked_at": "2026-12-02T05:23:24.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5ok23z00nvo907ed9bkv6e",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "e367dd53-2e65-499b-9564-75a4980ef4e0",
+          "path": "https://uploads.postiz.com/gzJlzN4XYN.jpg"
+        },
+        {
+          "id": "73cf03ba-bc90-469e-a910-92093b9eacb7",
+          "path": "https://uploads.postiz.com/7PRN01IWod.jpg"
+        },
+        {
+          "id": "5691108a-48a3-4048-b655-0064e509d1e6",
+          "path": "https://uploads.postiz.com/BSc95XmQpD.jpg"
+        },
+        {
+          "id": "5ed2043c-6919-49e0-9ede-e94cd9c077f0",
+          "path": "https://uploads.postiz.com/dZFlojIuKb.jpg"
+        },
+        {
+          "id": "b45ae578-2473-4378-84f8-bcd0832f87b2",
+          "path": "https://uploads.postiz.com/HCF9hbwQle.jpg"
+        },
+        {
+          "id": "f0c1752d-2681-4d61-9d5e-1ff10a912b01",
+          "path": "https://uploads.postiz.com/GwDwUN7dIj.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-27T23:30:00.000Z",
+      "status": "scheduled"
+    },
     "diet-soda-fat": {
       "posted_at": "2026-11-10T12:00:00Z",
       "status": "posted_manually"
@@ -1699,6 +1769,47 @@
     "does-a-belt-make-you-weak": {
       "posted_at": "2026-11-10T12:00:00Z",
       "status": "posted_manually"
+    },
+    "does-creatine-cause-hair-loss": {
+      "booked_at": "2026-12-02T05:22:53.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5ojdv300n2o907jz8kf3lz",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "64ec2759-44a0-4aa0-b3c0-62e7e756a313",
+          "path": "https://uploads.postiz.com/AYZt6OQg6d.jpg"
+        },
+        {
+          "id": "db5f43e2-7a05-4cd7-a4c4-035b00a6a96a",
+          "path": "https://uploads.postiz.com/P60rhUj0yD.jpg"
+        },
+        {
+          "id": "b16ebd0f-f5bf-4e63-ac5c-6e5f55521202",
+          "path": "https://uploads.postiz.com/xcSLBDGHJ2.jpg"
+        },
+        {
+          "id": "a53d12b3-c926-49a2-b04a-6b984ec134bf",
+          "path": "https://uploads.postiz.com/DRbhkRn3uH.jpg"
+        },
+        {
+          "id": "5466f819-3190-46f7-bd5a-a2ba99a65b40",
+          "path": "https://uploads.postiz.com/c8jXJ02Kkm.jpg"
+        },
+        {
+          "id": "54169088-226f-4494-ba6a-757fc29c5355",
+          "path": "https://uploads.postiz.com/LoSVtcqG8o.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-20T23:30:00.000Z",
+      "status": "scheduled"
     },
     "does-full-range-of-motion-matter": {
       "reason": "pre-September 2026 style; not auto-scheduled",
@@ -1881,65 +1992,6 @@
       "posted_at": "2026-11-11T12:00:00Z",
       "status": "posted_manually"
     },
-    "find-your-calf-raise-baseline": {
-      "booked_at": "2026-11-11T12:14:48.000Z",
-      "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjur040huro307604fbaor",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc3081a06wll507bivvwng8",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc3080w06wkl507a1bjhz17",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "6d083862-3e15-4bb8-9455-10326db8fe84",
-          "path": "https://uploads.postiz.com/nm4EQWGsNb.jpg"
-        },
-        {
-          "id": "a715d9fe-68f8-4639-9483-32f948ef9cd9",
-          "path": "https://uploads.postiz.com/RBfN9Ey3fO.jpg"
-        },
-        {
-          "id": "7d242848-7221-42ec-ae5e-337b7fb4f922",
-          "path": "https://uploads.postiz.com/ZWmYCGLIlg.jpg"
-        },
-        {
-          "id": "ba3f686c-30a8-490f-87d2-1eb52303b198",
-          "path": "https://uploads.postiz.com/PA0gjihilK.jpg"
-        },
-        {
-          "id": "0d74463f-7292-433e-8496-9f839cf8cee1",
-          "path": "https://uploads.postiz.com/7gniY6qMkm.jpg"
-        },
-        {
-          "id": "dd341cc9-2118-4d66-9dd2-e2200b9877e1",
-          "path": "https://uploads.postiz.com/31fOQSKTpb.jpg"
-        },
-        {
-          "id": "b00d11a1-724f-4e69-b30d-33d2f297ee99",
-          "path": "https://uploads.postiz.com/sTT50wDbAP.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-18T23:30:00.000Z",
-      "status": "scheduled"
-    },
     "find-your-photo-twin": {
       "booked_at": "2026-11-17T02:06:39.000Z",
       "channels": {
@@ -1987,65 +2039,6 @@
         }
       ],
       "scheduled_for": "2026-12-29T23:30:00.000Z",
-      "status": "scheduled"
-    },
-    "first-landmine-press-session": {
-      "booked_at": "2026-11-11T12:15:45.000Z",
-      "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjusox0hv3o307bujfzcyq",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc31g8l06pcr007byhvgyi9",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc31g4h06pbr007vqboxacc",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "f157f0a9-1663-4069-a440-59747c2562a1",
-          "path": "https://uploads.postiz.com/SDJ5Nc7UUq.jpg"
-        },
-        {
-          "id": "29e762b2-2ca7-4f32-9e56-ea6c4dd9e091",
-          "path": "https://uploads.postiz.com/NUok9Y9xYZ.jpg"
-        },
-        {
-          "id": "7378c866-7da2-43de-9c7d-65475cd4f7f2",
-          "path": "https://uploads.postiz.com/TIxc3ZIXgL.jpg"
-        },
-        {
-          "id": "dabdeac4-5844-4101-8b92-71b1dcb29566",
-          "path": "https://uploads.postiz.com/TDPhsKKLWJ.jpg"
-        },
-        {
-          "id": "28796685-388a-4832-9249-c7e4c5a8a38d",
-          "path": "https://uploads.postiz.com/uv5tvndUur.jpg"
-        },
-        {
-          "id": "80964157-778b-4ac3-8b2b-e6666d2d710b",
-          "path": "https://uploads.postiz.com/AhBKV3ViF0.jpg"
-        },
-        {
-          "id": "ec9c778b-3afd-4152-b447-05548b660287",
-          "path": "https://uploads.postiz.com/TqVBAjp3Tz.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-28T23:30:00.000Z",
       "status": "scheduled"
     },
     "first-workout-back-after-a-break": {
@@ -2142,12 +2135,26 @@
       "scheduled_for": "2026-11-14T23:30:00.000Z",
       "status": "scheduled"
     },
-    "four-day-upper-lower-plan": {
-      "booked_at": "2026-11-11T12:12:30.000Z",
+    "gallon-of-water-myth": {
+      "booked_at": "2026-12-02T05:23:03.000Z",
       "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2x9ox06shl507s8xmtmhq",
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5ojlsw00jwtj072qnvx79p",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5ojlsl00jvtj072ci9cxep",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5ojlsa00jutj0770wcb31i",
           "settings": {
             "autoAddMusic": "yes",
             "content_posting_method": "UPLOAD"
@@ -2156,35 +2163,31 @@
       },
       "media": [
         {
-          "id": "91d7e02b-6755-4ba7-845c-8e32820d4866",
-          "path": "https://uploads.postiz.com/2vgRfc9ups.jpg"
+          "id": "780b173d-33a5-422c-9013-95e0ad618df1",
+          "path": "https://uploads.postiz.com/RKORyDfxuX.jpg"
         },
         {
-          "id": "997c9528-31cb-4051-b0db-e63cb6b8e80c",
-          "path": "https://uploads.postiz.com/NUOdUdsT9j.jpg"
+          "id": "233c1b05-ec3f-4d96-ad72-287ac4b81333",
+          "path": "https://uploads.postiz.com/HBdEvfrCgv.jpg"
         },
         {
-          "id": "ca4e51be-74b3-4d78-b95f-f45ef70c4057",
-          "path": "https://uploads.postiz.com/cNYdbqMw7W.jpg"
+          "id": "74fb3ec8-2391-4774-96f5-13eecd5ebd67",
+          "path": "https://uploads.postiz.com/O4kDMkYDYA.jpg"
         },
         {
-          "id": "a86ff912-c533-4dc0-9611-62e43c92ea39",
-          "path": "https://uploads.postiz.com/jbtBnee83o.jpg"
+          "id": "6cdf87ed-a8cc-4cd2-8d23-dc40a6a8f14f",
+          "path": "https://uploads.postiz.com/YgAnIlOQL0.jpg"
         },
         {
-          "id": "2c7513b5-0d97-40bc-a461-1a4dbd764c6c",
-          "path": "https://uploads.postiz.com/ajwGwQjaNV.jpg"
+          "id": "ebd572ef-e8b5-4a51-aea2-092b95930ccb",
+          "path": "https://uploads.postiz.com/JarFCR1GoR.jpg"
         },
         {
-          "id": "4cfd0481-12ac-4b5f-87de-7dee828ed237",
-          "path": "https://uploads.postiz.com/urzOfWHZYs.jpg"
-        },
-        {
-          "id": "d12cd91f-e31b-412f-91cb-17f248158233",
-          "path": "https://uploads.postiz.com/KvheA2sNQe.jpg"
+          "id": "38709475-beb9-4382-a379-134c4bea2eb2",
+          "path": "https://uploads.postiz.com/1wZ2vBwkHn.jpg"
         }
       ],
-      "scheduled_for": "2026-12-20T23:30:00.000Z",
+      "scheduled_for": "2026-12-22T23:30:00.000Z",
       "status": "scheduled"
     },
     "gift-guide-lifter": {
@@ -2378,6 +2381,102 @@
     "healthy-foods-cut": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
+    },
+    "high-reps-for-definition-myth": {
+      "booked_at": "2026-12-02T05:22:37.000Z",
+      "channels": {
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5oj1fw00jltj07ee6miqtr",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5oj1fm00jktj07s4a1nj81",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5oj1fb00jjtj07h6hkn5zr",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "b1c4b04f-4e5b-4752-ac40-425cdbd3fb86",
+          "path": "https://uploads.postiz.com/098rXpn57I.jpg"
+        },
+        {
+          "id": "027cc4ee-0370-4806-bd15-c7797a435cf3",
+          "path": "https://uploads.postiz.com/wGY6N6EKbe.jpg"
+        },
+        {
+          "id": "48b234d8-fe23-46d2-83b3-e2a4a7e35141",
+          "path": "https://uploads.postiz.com/rcBCgEbONU.jpg"
+        },
+        {
+          "id": "aa4f0675-7b4c-4295-82b6-22eee858f981",
+          "path": "https://uploads.postiz.com/JJ5kwQjDgt.jpg"
+        },
+        {
+          "id": "c458053c-0699-402f-91fa-3fbbbc54ac69",
+          "path": "https://uploads.postiz.com/KI4K2XmNMI.jpg"
+        },
+        {
+          "id": "f81a1433-e6ec-41e2-a62e-38a3894e5f36",
+          "path": "https://uploads.postiz.com/4p45fOol41.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-17T23:30:00.000Z",
+      "status": "scheduled"
+    },
+    "holiday-scale-jump-is-water": {
+      "booked_at": "2026-12-02T05:23:19.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5ojy0l00nqo907wvbqb2xk",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "851a06bb-307e-4e1c-901a-b19a47956f20",
+          "path": "https://uploads.postiz.com/5VsIBe19U9.jpg"
+        },
+        {
+          "id": "b5e5ce58-ebb3-4873-8fc2-e38119ba25e0",
+          "path": "https://uploads.postiz.com/C88IKCJFjR.jpg"
+        },
+        {
+          "id": "715f5ff8-64ea-45d0-b5ae-54938251df4b",
+          "path": "https://uploads.postiz.com/UcOV0feSht.jpg"
+        },
+        {
+          "id": "6183206f-6428-437b-9e6b-47a88d760db1",
+          "path": "https://uploads.postiz.com/VZnTXT5Rps.jpg"
+        },
+        {
+          "id": "c4488de3-8ca9-42de-8bdb-3954f16e4edb",
+          "path": "https://uploads.postiz.com/bz64OId3O2.jpg"
+        },
+        {
+          "id": "f5ea6aac-3daa-477f-9e11-9bb4e4a325ba",
+          "path": "https://uploads.postiz.com/oRyG6dazu6.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-26T23:30:00.000Z",
+      "status": "scheduled"
     },
     "how-close-to-failure": {
       "posted_at": "2026-11-10T12:00:00Z",
@@ -2870,110 +2969,6 @@
       "scheduled_for": "2026-12-08T23:30:00.000Z",
       "status": "scheduled"
     },
-    "left-right-arm-photo-check": {
-      "booked_at": "2026-11-11T12:14:42.000Z",
-      "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjuqpz0hupo307zk6286mr",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc303hr06whl507vt6i2c6d",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc303hd06wgl50736xvyv3e",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "c4026316-e522-44e2-a711-4564d119a84b",
-          "path": "https://uploads.postiz.com/VN74z3rrNZ.jpg"
-        },
-        {
-          "id": "8848bff9-db20-40a0-b0f9-e70830502697",
-          "path": "https://uploads.postiz.com/U3xYBh0IH7.jpg"
-        },
-        {
-          "id": "b361bf56-5690-4a7c-8374-462d37f87d90",
-          "path": "https://uploads.postiz.com/Nq3qGKCn7u.jpg"
-        },
-        {
-          "id": "8dceb38b-ac2b-4e67-b760-b9c3de6843b1",
-          "path": "https://uploads.postiz.com/kIR1oW1bQ2.jpg"
-        },
-        {
-          "id": "ff7d1143-d423-4d50-a4f7-04b73112f94d",
-          "path": "https://uploads.postiz.com/pRALhOoM22.jpg"
-        },
-        {
-          "id": "840eed6f-e41c-40f9-80b5-56385f6b8ad6",
-          "path": "https://uploads.postiz.com/vYxy508dgA.jpg"
-        },
-        {
-          "id": "45642cf5-67f7-4415-a179-3511e9d7e481",
-          "path": "https://uploads.postiz.com/wxHUHwdfHJ.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-17T23:30:00.000Z",
-      "status": "scheduled"
-    },
-    "leg-extension-setup-card": {
-      "booked_at": "2026-11-11T12:12:56.000Z",
-      "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2xu7y06ssl507vpx7acby",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "b3cc0f47-2f78-440d-876b-3fe183557dd6",
-          "path": "https://uploads.postiz.com/xWdbawLSxZ.jpg"
-        },
-        {
-          "id": "03c001b2-0d7a-4baa-99c3-94a086f30df8",
-          "path": "https://uploads.postiz.com/9YSAQjPZUJ.jpg"
-        },
-        {
-          "id": "9e7becf4-86bf-48fd-a05d-31962e1d92a9",
-          "path": "https://uploads.postiz.com/RXXd3qDtlN.jpg"
-        },
-        {
-          "id": "ded5a923-ac2d-4cd5-af62-aae2811a3a12",
-          "path": "https://uploads.postiz.com/BDr41ahehI.jpg"
-        },
-        {
-          "id": "539582d0-3f75-4170-84cc-adbad214ab5d",
-          "path": "https://uploads.postiz.com/JQtxGXbYEg.jpg"
-        },
-        {
-          "id": "75d7d035-7938-48ce-874d-093237dc7065",
-          "path": "https://uploads.postiz.com/LBwlCPaqD2.jpg"
-        },
-        {
-          "id": "58289ebb-1a0a-4bdc-a456-34b28d4685b9",
-          "path": "https://uploads.postiz.com/Js0I8Y3Gh6.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-24T23:30:00.000Z",
-      "status": "scheduled"
-    },
     "leg-press-depth-you-can-control": {
       "booked_at": "2026-11-11T12:11:28.000Z",
       "channels": {
@@ -3022,6 +3017,61 @@
     "lifting-wont-make-you-bulky": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
+    },
+    "light-weights-build-muscle-too": {
+      "booked_at": "2026-12-02T05:22:15.000Z",
+      "channels": {
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5oikg800lso907zcr6xw3y",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5oikfu00lro907z2e16a65",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5oikfh00lqo907us0qsddd",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "299a5d12-90f9-4518-a404-c0b4a42ef64c",
+          "path": "https://uploads.postiz.com/N2kceoyBjO.jpg"
+        },
+        {
+          "id": "afac8dc6-3c93-4deb-b3a5-0ae83b7890ee",
+          "path": "https://uploads.postiz.com/4461gMFIxJ.jpg"
+        },
+        {
+          "id": "a97eaee8-c94d-4769-994f-83cdcb6bc68d",
+          "path": "https://uploads.postiz.com/LkzfFqxWQE.jpg"
+        },
+        {
+          "id": "d2b19b4f-5bd0-4c88-b0d4-4106b9db025a",
+          "path": "https://uploads.postiz.com/s4Hv93BqVV.jpg"
+        },
+        {
+          "id": "34e7a34c-a905-4b0b-8962-f8c1a993120d",
+          "path": "https://uploads.postiz.com/AVszZ8kNbM.jpg"
+        },
+        {
+          "id": "74a91339-dfec-425b-9df8-779bfa82ca09",
+          "path": "https://uploads.postiz.com/IydTCNCzAW.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-13T23:30:00.000Z",
+      "status": "scheduled"
     },
     "lose-fat-build-muscle": {
       "booked_at": "2026-11-10T17:44:47.000Z",
@@ -4255,6 +4305,47 @@
       "posted_at": "2026-11-10T12:00:00Z",
       "status": "posted_manually"
     },
+    "six-meals-a-day-confession": {
+      "booked_at": "2026-12-02T05:22:31.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5oiwyz00mmo907eunmpcyr",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "9e1baa34-17f8-4f3c-a300-c841957700d3",
+          "path": "https://uploads.postiz.com/czurMZzJ3N.jpg"
+        },
+        {
+          "id": "8efa961a-0bab-41b7-86ac-a26e7d8e21f9",
+          "path": "https://uploads.postiz.com/7QQibRsQPp.jpg"
+        },
+        {
+          "id": "06271101-edf2-4882-bfc8-45f1f1a0c62d",
+          "path": "https://uploads.postiz.com/4loMRm7dbC.jpg"
+        },
+        {
+          "id": "01f311b5-26a8-4ec1-a0b1-c1ca7b89ef79",
+          "path": "https://uploads.postiz.com/QbhypZtxSw.jpg"
+        },
+        {
+          "id": "d493cb5e-8371-486b-b2ee-87a05e6ef20b",
+          "path": "https://uploads.postiz.com/YXCEVoU0VP.jpg"
+        },
+        {
+          "id": "bedc527c-f947-4319-8c72-60741a95b6b0",
+          "path": "https://uploads.postiz.com/1X1e3JzVzL.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-16T23:30:00.000Z",
+      "status": "scheduled"
+    },
     "sleep-beats-supplements": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
@@ -4319,65 +4410,6 @@
     "stages-of-a-summer-cut": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
-    },
-    "stalled-lift-troubleshooting": {
-      "booked_at": "2026-11-11T12:14:20.000Z",
-      "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjuq4x0huho307wqkf15p9",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc2zmxn06w6l507i2ny08ef",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc2zmx806w5l5077zw2iuwn",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "15986756-5a8c-4e18-b0bb-f4f6eaf2a6a7",
-          "path": "https://uploads.postiz.com/8VyiU3zooU.jpg"
-        },
-        {
-          "id": "c6cd24f6-7330-4743-a1ec-96cb15589eea",
-          "path": "https://uploads.postiz.com/eYw2vlzKf1.jpg"
-        },
-        {
-          "id": "060d5fd9-08a7-4188-a7c9-5aeadd6ba65b",
-          "path": "https://uploads.postiz.com/DRUKR4v9Ts.jpg"
-        },
-        {
-          "id": "f754ea7a-6c4c-4635-82d3-7dd35adf7d79",
-          "path": "https://uploads.postiz.com/rtlJ6UGReG.jpg"
-        },
-        {
-          "id": "5d33046b-24bc-4cc6-a7aa-59803119030a",
-          "path": "https://uploads.postiz.com/Hjg3oRc6uZ.jpg"
-        },
-        {
-          "id": "96029f44-4805-4947-9c31-22af88ee665f",
-          "path": "https://uploads.postiz.com/2AtTyEjiNi.jpg"
-        },
-        {
-          "id": "c091732a-9f4b-41de-99e8-e8d0fe946680",
-          "path": "https://uploads.postiz.com/e1cBVTCzks.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-13T23:30:00.000Z",
-      "status": "scheduled"
     },
     "start-running-with-walk-breaks": {
       "booked_at": "2026-11-11T12:10:55.000Z",
@@ -4573,6 +4605,61 @@
       "scheduled_for": "2026-11-29T23:30:00.000Z",
       "status": "scheduled"
     },
+    "stretching-before-lifting": {
+      "booked_at": "2026-12-02T05:22:26.000Z",
+      "channels": {
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5oisy600mho907n1knqph5",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5oisxr00mgo907nabmn92g",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5oisxd00mfo907rec77e8a",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "49fd13e3-66e1-4bd9-81e7-6d12a0ca6a2b",
+          "path": "https://uploads.postiz.com/LBCpLYiX2Z.jpg"
+        },
+        {
+          "id": "ab710864-c729-4289-a1f4-c978f223303d",
+          "path": "https://uploads.postiz.com/1hn4l8BYaw.jpg"
+        },
+        {
+          "id": "cd967be8-36f8-4795-b2ba-2c2e27e5cf55",
+          "path": "https://uploads.postiz.com/47OgThX2Tt.jpg"
+        },
+        {
+          "id": "f37e4a55-7fea-455d-ace0-79a193060b26",
+          "path": "https://uploads.postiz.com/AeZjktkBmX.jpg"
+        },
+        {
+          "id": "7183f637-b615-42d7-9cc2-b5953dd3ca0b",
+          "path": "https://uploads.postiz.com/gEek9nsRg7.jpg"
+        },
+        {
+          "id": "21f558d7-c81f-4a22-b667-35773590fae0",
+          "path": "https://uploads.postiz.com/r2aQJLi8pc.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-15T23:30:00.000Z",
+      "status": "scheduled"
+    },
     "summer-shred-checklist": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
@@ -4621,6 +4708,47 @@
     "sweat-isnt-fat-loss": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
+    },
+    "sweating-doesnt-burn-more-fat": {
+      "booked_at": "2026-12-02T05:23:14.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5ojtyc00nfo907i6hb6r6h",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "ddc3365c-b4b9-46b1-b1a6-ccce89f2b6ce",
+          "path": "https://uploads.postiz.com/QjhIPiMwC9.jpg"
+        },
+        {
+          "id": "96b004d9-33c1-4b40-8f99-ec9141208ada",
+          "path": "https://uploads.postiz.com/eeMbcQmvya.jpg"
+        },
+        {
+          "id": "ae722ef5-31e0-4381-add5-6d80b8a60526",
+          "path": "https://uploads.postiz.com/OAsJEFn79V.jpg"
+        },
+        {
+          "id": "520899a7-5811-4403-b822-0b7214576409",
+          "path": "https://uploads.postiz.com/8seyHgkiex.jpg"
+        },
+        {
+          "id": "fee32ec3-2d9f-42ae-a3b5-5fbd820d7977",
+          "path": "https://uploads.postiz.com/E17o40UCa1.jpg"
+        },
+        {
+          "id": "9fdd6f92-f549-46a9-bf43-bf77b016706d",
+          "path": "https://uploads.postiz.com/TQcFnUdpxn.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-24T23:30:00.000Z",
+      "status": "scheduled"
     },
     "target-belly-fat": {
       "posted_at": "2026-11-10T12:00:00Z",
@@ -4957,110 +5085,6 @@
       "posted_at": "2026-11-11T12:00:00Z",
       "status": "posted_manually"
     },
-    "three-sets-what-to-lift-next": {
-      "booked_at": "2026-11-11T12:13:19.000Z",
-      "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2ybkz06lur007nq62q2ev",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "929c4fad-cfb9-4ce5-b339-3e97f5dfa138",
-          "path": "https://uploads.postiz.com/LEpsotnfKO.jpg"
-        },
-        {
-          "id": "1564d4d8-f12d-4e9f-90ae-6d97c50a7f78",
-          "path": "https://uploads.postiz.com/JwTbtIMlRg.jpg"
-        },
-        {
-          "id": "dab258f9-95ca-4735-ae20-195c45948c0e",
-          "path": "https://uploads.postiz.com/RRNR6IMx0M.jpg"
-        },
-        {
-          "id": "eb7b81c8-5f74-4e3f-b462-9c4adf051ce3",
-          "path": "https://uploads.postiz.com/5edyt9n03z.jpg"
-        },
-        {
-          "id": "6ab378aa-3bfb-4445-a8c4-8cc3f3194dd7",
-          "path": "https://uploads.postiz.com/glcylHFNhM.jpg"
-        },
-        {
-          "id": "9d7d5f9c-ab47-4f6c-9e66-9ad647b524cb",
-          "path": "https://uploads.postiz.com/V3J88zaFsB.jpg"
-        },
-        {
-          "id": "674a76aa-1115-4eac-81f0-c3519ae02962",
-          "path": "https://uploads.postiz.com/aRQfWhS20h.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-27T23:30:00.000Z",
-      "status": "scheduled"
-    },
-    "three-trials-grip-test": {
-      "booked_at": "2026-11-11T12:14:26.000Z",
-      "channels": {
-        "facebook": {
-          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
-          "post_id": "cmwvjuq9t0huio307lbvgpg35",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "instagram": {
-          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
-          "post_id": "cmwc2zr4k06n9r007qoakgr6b",
-          "settings": {
-            "post_type": "post"
-          }
-        },
-        "tiktok": {
-          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
-          "post_id": "cmwc2zr4206n8r007zwcb02dc",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "f84db3e4-cfb3-4bee-a67a-1f0dfeb33780",
-          "path": "https://uploads.postiz.com/pUGy4W36gG.jpg"
-        },
-        {
-          "id": "de6e99d4-ed51-4016-bd38-99ba3dd187bb",
-          "path": "https://uploads.postiz.com/j2gQrUtdVx.jpg"
-        },
-        {
-          "id": "60c885fc-9e2b-4f27-969d-38cc8fafe302",
-          "path": "https://uploads.postiz.com/0rlzoAkRJX.jpg"
-        },
-        {
-          "id": "cb8e320d-931c-437f-9401-ce841ebfbdb1",
-          "path": "https://uploads.postiz.com/mECO4ihkp7.jpg"
-        },
-        {
-          "id": "6b270420-ada9-4990-98a9-57200a67b8d6",
-          "path": "https://uploads.postiz.com/TPdmbmGtnW.jpg"
-        },
-        {
-          "id": "e5fc2ada-f074-4d82-99b9-c9cf23bcdf92",
-          "path": "https://uploads.postiz.com/h5DzFbzet0.jpg"
-        },
-        {
-          "id": "cc90a85b-1b99-44a6-a0e5-24de873a159b",
-          "path": "https://uploads.postiz.com/G0HatO8geX.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-14T23:30:00.000Z",
-      "status": "scheduled"
-    },
     "top-5-core-exercises": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
@@ -5076,96 +5100,6 @@
     "training-to-failure-trap": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
-    },
-    "two-day-full-body-plan": {
-      "booked_at": "2026-11-11T12:12:24.000Z",
-      "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2x4vq06sel507s0z4y260",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "2ce7af2f-8ec9-4072-9701-9db0351cc84f",
-          "path": "https://uploads.postiz.com/gSh3ECSExf.jpg"
-        },
-        {
-          "id": "5b1b3472-ccb4-4798-bb92-b879d8f3c08a",
-          "path": "https://uploads.postiz.com/1jSJq8MMgp.jpg"
-        },
-        {
-          "id": "8f496ebc-62b6-4429-b8b3-29978ccb432f",
-          "path": "https://uploads.postiz.com/ViyUmjAzwu.jpg"
-        },
-        {
-          "id": "7cb81aa4-4146-4794-8506-8f89c19b66e0",
-          "path": "https://uploads.postiz.com/55Py78gbtU.jpg"
-        },
-        {
-          "id": "b6f3090f-26e5-4b85-8ca8-01494d4a35ec",
-          "path": "https://uploads.postiz.com/ZpD0ewxUm4.jpg"
-        },
-        {
-          "id": "480264a2-8717-4ab7-bcba-eb959b38cc0b",
-          "path": "https://uploads.postiz.com/Ojurqrm6p3.jpg"
-        },
-        {
-          "id": "306390c2-fdbe-48df-b498-99d85857a43a",
-          "path": "https://uploads.postiz.com/VAkOah8nLe.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-19T23:30:00.000Z",
-      "status": "scheduled"
-    },
-    "unilateral-set-counting-card": {
-      "booked_at": "2026-11-11T12:12:50.000Z",
-      "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2xov406sml507al5s6z1j",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "65a79e2b-2abd-4737-bd9c-10da721b4016",
-          "path": "https://uploads.postiz.com/Kb3sPBYwqj.jpg"
-        },
-        {
-          "id": "d70cbcf8-003e-4f3c-b1d1-8b97796f1cf1",
-          "path": "https://uploads.postiz.com/cK4q1ENyWm.jpg"
-        },
-        {
-          "id": "00bc2d83-9af1-4b7f-b7c1-e3e9053ca554",
-          "path": "https://uploads.postiz.com/DBvityqGxZ.jpg"
-        },
-        {
-          "id": "15356392-ee82-446a-9413-311b4d6a63a9",
-          "path": "https://uploads.postiz.com/76soujn07t.jpg"
-        },
-        {
-          "id": "5e62573b-f11e-4fd5-829d-bd4db43bca02",
-          "path": "https://uploads.postiz.com/OmGaBkJJr7.jpg"
-        },
-        {
-          "id": "9b529853-b660-4a0f-9263-f03c0d57e9c5",
-          "path": "https://uploads.postiz.com/fPJYh0U0u5.jpg"
-        },
-        {
-          "id": "a109a912-4ab6-427d-a294-1251b7b09864",
-          "path": "https://uploads.postiz.com/EtQYtVDWcA.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-23T23:30:00.000Z",
-      "status": "scheduled"
     },
     "upgrade-your-freezer-dinner": {
       "booked_at": "2026-11-11T12:11:44.000Z",
@@ -5260,51 +5194,6 @@
     "warm-up-or-lose": {
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
-    },
-    "warm-up-set-examples": {
-      "booked_at": "2026-11-11T12:12:36.000Z",
-      "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2xe8i06lbr0078dz65azz",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "9830fe36-6241-4466-b0ba-cdcfd2ed8028",
-          "path": "https://uploads.postiz.com/PEtpDTGtnB.jpg"
-        },
-        {
-          "id": "2c9f5cfe-04a1-453f-b15b-99b09c801f6b",
-          "path": "https://uploads.postiz.com/IlifIXwaXa.jpg"
-        },
-        {
-          "id": "cfc08ba8-b614-4963-9dae-a219c3d3982b",
-          "path": "https://uploads.postiz.com/4dj7ynovwe.jpg"
-        },
-        {
-          "id": "f97f7667-46ae-43de-afed-872f5f6184d8",
-          "path": "https://uploads.postiz.com/guWFXfYCPJ.jpg"
-        },
-        {
-          "id": "56422c36-45e1-4f90-aff1-d845309a3104",
-          "path": "https://uploads.postiz.com/DjP4I3WVBR.jpg"
-        },
-        {
-          "id": "62531f5b-5da3-420b-914d-466034caf017",
-          "path": "https://uploads.postiz.com/QqLIBlPMDK.jpg"
-        },
-        {
-          "id": "76ef59f4-1a39-4b82-947e-f8167b28a25d",
-          "path": "https://uploads.postiz.com/D8SnNtLFWw.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-21T23:30:00.000Z",
-      "status": "scheduled"
     },
     "weekends-ruin-cuts": {
       "reason": "pre-September 2026 style; not auto-scheduled",
@@ -5685,6 +5574,102 @@
       "reason": "pre-September 2026 style; not auto-scheduled",
       "status": "skipped"
     },
+    "will-a-week-off-kill-gains": {
+      "booked_at": "2026-12-02T05:23:29.000Z",
+      "channels": {
+        "facebook": {
+          "integration_id": "cmwvjh6ay0ihdpj07dk7w64ov",
+          "post_id": "cmx5ok67100nzo90770lm8h9r",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "instagram": {
+          "integration_id": "cmwaypsjj0iewn306fxq6uv5o",
+          "post_id": "cmx5ok66600nyo907vhfk0lwe",
+          "settings": {
+            "post_type": "post"
+          }
+        },
+        "tiktok": {
+          "integration_id": "cmwayjgm80jkmpq07i5obszu6",
+          "post_id": "cmx5ok65q00nxo907h2fmd20c",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "79d4e52f-368d-4197-bcc7-7c48dd7142e2",
+          "path": "https://uploads.postiz.com/LfEmeWxFPa.jpg"
+        },
+        {
+          "id": "cd278ba9-f08b-4e24-a396-a3744518bee2",
+          "path": "https://uploads.postiz.com/ZjOmLv06WD.jpg"
+        },
+        {
+          "id": "a27c2cb2-1721-4416-abe5-0a94dd64288b",
+          "path": "https://uploads.postiz.com/Yq9ZjcMuhh.jpg"
+        },
+        {
+          "id": "74e77e14-e75d-4d4a-b30c-278feab29f78",
+          "path": "https://uploads.postiz.com/QyMW8j2CtU.jpg"
+        },
+        {
+          "id": "dede0c47-068d-4ccb-ba56-b96983f7aab3",
+          "path": "https://uploads.postiz.com/cYCuSNHTtF.jpg"
+        },
+        {
+          "id": "631ebef6-1f7a-4f30-b2da-fe3d0fe8ad30",
+          "path": "https://uploads.postiz.com/NM8evtpRRs.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-28T23:30:00.000Z",
+      "status": "scheduled"
+    },
+    "will-one-beer-ruin-gains": {
+      "booked_at": "2026-12-02T05:22:47.000Z",
+      "channels": {
+        "tiktok-2": {
+          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
+          "post_id": "cmx5oj9p600mro907mhrcd9lm",
+          "settings": {
+            "autoAddMusic": "yes",
+            "content_posting_method": "UPLOAD"
+          }
+        }
+      },
+      "media": [
+        {
+          "id": "1ceb575d-0a60-4e2d-8e33-68a5d4fad788",
+          "path": "https://uploads.postiz.com/k8BWxNONGp.jpg"
+        },
+        {
+          "id": "e7a9fd28-352c-4b32-a619-eae1fb3018e9",
+          "path": "https://uploads.postiz.com/tiUyjmaO5D.jpg"
+        },
+        {
+          "id": "59b73da0-a0c7-4765-9208-5abebe4985bf",
+          "path": "https://uploads.postiz.com/6QvXyhfdUV.jpg"
+        },
+        {
+          "id": "7804080a-3f23-4abc-be28-0f46ca20e5da",
+          "path": "https://uploads.postiz.com/74iFVTlb7T.jpg"
+        },
+        {
+          "id": "7039713f-a333-4717-a550-36d736e60b49",
+          "path": "https://uploads.postiz.com/oU4AbVPKwJ.jpg"
+        },
+        {
+          "id": "1e6e194e-9a7e-4991-be8d-95e0378ff20f",
+          "path": "https://uploads.postiz.com/8LzLgaZWqZ.jpg"
+        }
+      ],
+      "scheduled_for": "2026-12-19T23:30:00.000Z",
+      "status": "scheduled"
+    },
     "winter-arc-before-october": {
       "posted_at": "2026-11-11T12:00:00Z",
       "status": "posted_manually"
@@ -5810,47 +5795,6 @@
         }
       ],
       "scheduled_for": "2027-01-05T23:30:00.000Z",
-      "status": "scheduled"
-    },
-    "your-barbell-math-is-missing-something": {
-      "booked_at": "2026-11-11T12:12:07.000Z",
-      "channels": {
-        "tiktok-2": {
-          "integration_id": "cmwayibtz0jjppq07ozvc3jci",
-          "post_id": "cmwc2ws3j06kwr007gn8f3onp",
-          "settings": {
-            "autoAddMusic": "yes",
-            "content_posting_method": "UPLOAD"
-          }
-        }
-      },
-      "media": [
-        {
-          "id": "bec91bd1-ec31-424a-81ee-c2648f1bc0ff",
-          "path": "https://uploads.postiz.com/5nh9IFMiNi.jpg"
-        },
-        {
-          "id": "686eb6db-f2e8-4f8c-84b8-64f453760e7f",
-          "path": "https://uploads.postiz.com/d8hGXHq10m.jpg"
-        },
-        {
-          "id": "3dfcc5f3-a06d-49b6-a2e5-e5f9ec21fba0",
-          "path": "https://uploads.postiz.com/jtHnD6eg6s.jpg"
-        },
-        {
-          "id": "9f446919-0775-4cdb-aa2f-7448ff6ab58a",
-          "path": "https://uploads.postiz.com/Z60kltNR7z.jpg"
-        },
-        {
-          "id": "dba63ae3-815e-44f4-9215-e8f2dcd10cbd",
-          "path": "https://uploads.postiz.com/o0rbxbBFzi.jpg"
-        },
-        {
-          "id": "be50d4d6-e454-4fac-accf-0672303132ed",
-          "path": "https://uploads.postiz.com/lgJTQ6hXzF.jpg"
-        }
-      ],
-      "scheduled_for": "2026-12-16T23:30:00.000Z",
       "status": "scheduled"
     },
     "your-body-type-isnt-a-plan": {

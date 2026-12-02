@@ -1,0 +1,845 @@
+{
+ "batch_date": "2026-12-02",
+ "posts": [
+  {
+   "slug": "six-meals-a-day-confession",
+   "cover_lines": [
+    [
+     "ATE 6 MEALS",
+     "black"
+    ],
+    [
+     "A DAY FOR",
+     "black"
+    ],
+    [
+     "NOTHING",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy sitting at a table surrounded by six small meal-prep containers, looking tired and unimpressed.",
+   "tips": [
+    {
+     "headline": "TOTAL PROTEIN WINS",
+     "accent": "PROTEIN",
+     "sub1": "DAILY TOTAL MATTERS MORE THAN MEAL COUNT",
+     "sub2": "3 OR 6 MEALS, SAME MUSCLE",
+     "scene": "GainFrame Guy holding up one big protein shake with a confident nod. No notes, labels or numbers anywhere."
+    },
+    {
+     "headline": "3 TO 5 MEALS IS PLENTY",
+     "accent": "PLENTY",
+     "sub1": "ABOUT 25 TO 40G OF PROTEIN EACH",
+     "sub2": "NO NEED TO EAT EVERY 3 HOURS",
+     "scene": "GainFrame Guy calmly eating a normal plate of chicken, rice and vegetables at a table."
+    },
+    {
+     "headline": "METABOLISM DOESNT CARE",
+     "accent": "METABOLISM",
+     "sub1": "SAME CALORIES, SAME BURN",
+     "sub2": "SMALL MEALS DONT SPEED IT UP",
+     "scene": "GainFrame Guy shrugging next to a small flame icon that stays the same size."
+    },
+    {
+     "headline": "PICK WHAT YOU CAN REPEAT",
+     "accent": "REPEAT",
+     "sub1": "THE BEST SCHEDULE IS THE ONE YOU KEEP",
+     "sub2": "CONSISTENCY BEATS CLEVER TIMING",
+     "scene": "GainFrame Guy checking off days on a small wall calendar with a pen."
+    }
+   ],
+   "plug": {
+    "screenshot": "macros.png",
+    "h1": "Hit your protein",
+    "h2": "without meal math",
+    "screen_name": "macros"
+   },
+   "caption": "ate 6 meals a day for a year and my metabolism didn't notice. hitting my protein in gainframe did more",
+   "hashtags": "#mealfrequency #protein #nutritiontips #gymtok #gainframe"
+  },
+  {
+   "slug": "will-one-beer-ruin-gains",
+   "cover_lines": [
+    [
+     "WILL ONE BEER",
+     "black"
+    ],
+    [
+     "RUIN YOUR",
+     "black"
+    ],
+    [
+     "GAINS?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy holding a single beer bottle, looking at it suspiciously, a small worried sweat drop.",
+   "tips": [
+    {
+     "headline": "ONE OR TWO IS MOSTLY FINE",
+     "accent": "FINE",
+     "sub1": "LIGHT DRINKING BARELY DENTS RECOVERY",
+     "sub2": "THE DOSE IS THE PROBLEM",
+     "scene": "GainFrame Guy relaxed, holding one beer with a small thumbs up."
+    },
+    {
+     "headline": "A HEAVY NIGHT HITS HARDER",
+     "accent": "HEAVY",
+     "sub1": "BINGE DRINKING CUT MUSCLE BUILDING 24 TO 37%",
+     "sub2": "EVEN WITH PROTEIN AFTER",
+     "scene": "GainFrame Guy slumped next to a row of empty bottles, looking drained."
+    },
+    {
+     "headline": "SLEEP TAKES THE HIT",
+     "accent": "SLEEP",
+     "sub1": "ALCOHOL WRECKS DEEP SLEEP",
+     "sub2": "AND RECOVERY HAPPENS THERE",
+     "scene": "GainFrame Guy sitting up in bed at night, awake and tired, head attached to his body as normal, a small clock on the nightstand. Simple scene."
+    },
+    {
+     "headline": "THE CALORIES COUNT",
+     "accent": "CALORIES",
+     "sub1": "A BEER IS ABOUT 150 CALORIES",
+     "sub2": "FOUR OF THEM IS A WHOLE MEAL",
+     "scene": "GainFrame Guy looking at four beers lined up next to a plate of food of the same size."
+    }
+   ],
+   "plug": {
+    "screenshot": "weight-chart.png",
+    "h1": "Track the trend",
+    "h2": "through the weekend",
+    "screen_name": "weight chart"
+   },
+   "caption": "one beer won't wreck your gains, six might. i watch my weekly trend in gainframe",
+   "hashtags": "#alcohol #recovery #fitnesstips #gymtok #gainframe"
+  },
+  {
+   "slug": "light-weights-build-muscle-too",
+   "cover_lines": [
+    [
+     "LIGHT WEIGHTS",
+     "black"
+    ],
+    [
+     "BUILD MUSCLE",
+     "black"
+    ],
+    [
+     "TOO",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy doing dumbbell curls with small light dumbbells, straining hard on the last rep.",
+   "tips": [
+    {
+     "headline": "GO CLOSE TO FAILURE",
+     "accent": "FAILURE",
+     "sub1": "SETS OF 25 TO 35 BUILT SIMILAR SIZE",
+     "sub2": "TO SETS OF 8 TO 12 IN STUDIES",
+     "scene": "GainFrame Guy gritting teeth on a high-rep set of light dumbbell curls, small rep counter showing 28."
+    },
+    {
+     "headline": "HEAVY STILL WINS FOR STRENGTH",
+     "accent": "STRENGTH",
+     "sub1": "MAX STRENGTH LIKES HEAVIER LOADS",
+     "sub2": "SIZE IS MORE FLEXIBLE",
+     "scene": "GainFrame Guy doing a heavy barbell squat with a loaded bar on his back."
+    },
+    {
+     "headline": "LIGHT SETS SAVE YOUR JOINTS",
+     "accent": "JOINTS",
+     "sub1": "GREAT FOR ELBOWS, KNEES AND BAD DAYS",
+     "sub2": "OR A HOTEL GYM",
+     "scene": "GainFrame Guy using a light cable machine smoothly, relaxed expression."
+    },
+    {
+     "headline": "THE LAST REPS DO THE WORK",
+     "accent": "LAST",
+     "sub1": "STOPPING AT 15 OF 30 WASTES THE SET",
+     "sub2": "LEAVE 1 TO 3 IN THE TANK",
+     "scene": "GainFrame Guy pushing through the final reps of light dumbbell presses, small sweat drops."
+    }
+   ],
+   "plug": {
+    "screenshot": "compare.png",
+    "h1": "See the muscle",
+    "h2": "you actually built",
+    "screen_name": "compare"
+   },
+   "caption": "lifted heavy for years because light weights felt fake. near failure they build muscle too. i compare my check-ins in gainframe to see it",
+   "hashtags": "#hypertrophy #liftingtips #musclegrowth #gymtok #gainframe"
+  },
+  {
+   "slug": "bad-sleep-steals-gains",
+   "cover_lines": [
+    [
+     "BAD SLEEP",
+     "black"
+    ],
+    [
+     "IS STEALING",
+     "black"
+    ],
+    [
+     "YOUR GAINS",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy yawning hard in the gym, holding a dumbbell limply, small zzz marks around his head.",
+   "tips": [
+    {
+     "headline": "ONE NIGHT DROPS MUSCLE BUILDING",
+     "accent": "ONE",
+     "sub1": "A NIGHT WITHOUT SLEEP CUT IT 18%",
+     "sub2": "IN A 2021 STUDY",
+     "scene": "GainFrame Guy sitting on the edge of a bed at night, exhausted, a small moon in the window."
+    },
+    {
+     "headline": "TESTOSTERONE DIPS TOO",
+     "accent": "TESTOSTERONE",
+     "sub1": "A WEEK OF 5 HOUR NIGHTS LOWERED IT",
+     "sub2": "BY 10 TO 15% IN YOUNG MEN",
+     "scene": "GainFrame Guy looking at a small downward arrow chart with a worried face."
+    },
+    {
+     "headline": "TIRED LIFTS ARE WEAKER LIFTS",
+     "accent": "WEAKER",
+     "sub1": "FEWER REPS, LOWER EFFORT",
+     "sub2": "SO THE WORKOUT DOES LESS",
+     "scene": "GainFrame Guy struggling to press a light barbell on a bench, eyes half closed."
+    },
+    {
+     "headline": "AIM FOR 7 TO 9 HOURS",
+     "accent": "HOURS",
+     "sub1": "SAME BEDTIME, DARK ROOM",
+     "sub2": "SCREENS DOWN 30 MIN BEFORE",
+     "scene": "GainFrame Guy sleeping peacefully in bed with a phone face down on the nightstand."
+    }
+   ],
+   "plug": {
+    "screenshot": "recovery-home-checked-in.jpg",
+    "h1": "Check your recovery",
+    "h2": "every morning",
+    "screen_name": "recovery"
+   },
+   "caption": "i'd rather skip a workout than skip sleep now. gainframe's morning check-in shows how recovered i am",
+   "hashtags": "#sleep #recovery #musclegrowth #gymtok #gainframe"
+  },
+  {
+   "slug": "holiday-scale-jump-is-water",
+   "cover_lines": [
+    [
+     "THE HOLIDAY",
+     "black"
+    ],
+    [
+     "SCALE JUMP",
+     "black"
+    ],
+    [
+     "IS MOSTLY WATER",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy standing on a bathroom scale looking shocked, a small plus sign above the scale.",
+   "tips": [
+    {
+     "headline": "CARBS HOLD WATER",
+     "accent": "CARBS",
+     "sub1": "EACH GRAM OF STORED CARBS HOLDS",
+     "sub2": "ABOUT 3G OF WATER",
+     "scene": "GainFrame Guy next to a plate of pasta with small water droplets floating around it."
+    },
+    {
+     "headline": "SALT ADDS MORE",
+     "accent": "SALT",
+     "sub1": "SALTY MEALS MAKE YOU HOLD FLUID",
+     "sub2": "FOR A FEW DAYS",
+     "scene": "GainFrame Guy holding a salt shaker with a puzzled look."
+    },
+    {
+     "headline": "A BIG DINNER STILL WEIGHS SOMETHING",
+     "accent": "DINNER",
+     "sub1": "IT SITS IN YOUR GUT OVERNIGHT",
+     "sub2": "IT LEAVES IN A DAY OR TWO",
+     "scene": "GainFrame Guy patting his full stomach after a big holiday dinner, content."
+    },
+    {
+     "headline": "A POUND OF FAT IS 3500 CALORIES",
+     "accent": "3500",
+     "sub1": "5 POUNDS WOULD NEED 17,500 EXTRA",
+     "sub2": "MOST OF IT LEAVES IN 3 TO 5 DAYS",
+     "scene": "GainFrame Guy doing math on a small notepad, relieved expression."
+    }
+   ],
+   "plug": {
+    "screenshot": "weight-chart.png",
+    "h1": "Watch the weekly",
+    "h2": "trend line",
+    "screen_name": "weight chart"
+   },
+   "caption": "scale said +5 after christmas. it was mostly water. the weekly trend in gainframe calmed me down",
+   "hashtags": "#holidays #weightloss #scale #gymtok #gainframe"
+  },
+  {
+   "slug": "build-muscle-after-30",
+   "cover_lines": [
+    [
+     "CAN YOU STILL",
+     "black"
+    ],
+    [
+     "BUILD MUSCLE",
+     "black"
+    ],
+    [
+     "AFTER 30?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy looking at a small birthday cake with a 30 candle, then flexing confidently.",
+   "tips": [
+    {
+     "headline": "YES, AND AFTER 50 TOO",
+     "accent": "YES",
+     "sub1": "OLDER LIFTERS GAIN MUSCLE IN STUDIES",
+     "sub2": "THE SAME TRAINING STILL WORKS",
+     "scene": "GainFrame Guy doing a confident dumbbell row, focused."
+    },
+    {
+     "headline": "RECOVERY TAKES A BIT LONGER",
+     "accent": "RECOVERY",
+     "sub1": "SPACE HARD SESSIONS FOR ONE MUSCLE",
+     "sub2": "48 HOURS IS A GOOD START",
+     "scene": "GainFrame Guy stretching lightly on a mat on a rest day, relaxed."
+    },
+    {
+     "headline": "PROTEIN MATTERS MORE",
+     "accent": "PROTEIN",
+     "sub1": "AIM FOR ABOUT 1.6G PER KG A DAY",
+     "sub2": "SPREAD OVER YOUR MEALS",
+     "scene": "GainFrame Guy eating a plate of eggs and toast at a table."
+    },
+    {
+     "headline": "LIFTING SLOWS THE DECLINE",
+     "accent": "DECLINE",
+     "sub1": "MUSCLE LOSS SPEEDS UP WITHOUT IT",
+     "sub2": "THE BEST TIME TO START IS NOW",
+     "scene": "GainFrame Guy loading a plate onto a barbell, determined."
+    }
+   ],
+   "plug": {
+    "screenshot": "photo-gallery.png",
+    "h1": "Track your progress",
+    "h2": "at any age",
+    "screen_name": "photo gallery"
+   },
+   "caption": "people keep asking if 30 is too late to build muscle. it isn't. track your check-ins in gainframe and watch it happen",
+   "hashtags": "#over30 #musclegrowth #fitnessover30 #gymtok #gainframe"
+  },
+  {
+   "slug": "gallon-of-water-myth",
+   "cover_lines": [
+    [
+     "A GALLON",
+     "black"
+    ],
+    [
+     "OF WATER A DAY",
+     "black"
+    ],
+    [
+     "WAS NEVER A RULE",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy carrying a giant one-gallon water jug, looking tired of it.",
+   "tips": [
+    {
+     "headline": "FOOD COUNTS AS WATER",
+     "accent": "FOOD",
+     "sub1": "ABOUT 20% OF YOUR WATER IS FROM FOOD",
+     "sub2": "COFFEE AND TEA COUNT TOO",
+     "scene": "GainFrame Guy eating a slice of watermelon next to a cup of coffee."
+    },
+    {
+     "headline": "PEE COLOR IS THE CHECK",
+     "accent": "COLOR",
+     "sub1": "PALE YELLOW MEANS YOU ARE FINE",
+     "sub2": "DARK MEANS DRINK MORE",
+     "scene": "GainFrame Guy looking at a small color chart from pale yellow to dark yellow, thinking."
+    },
+    {
+     "headline": "TRAINING ADDS MORE",
+     "accent": "TRAINING",
+     "sub1": "SWEATY SESSIONS NEED EXTRA",
+     "sub2": "SIP BEFORE, DURING AND AFTER",
+     "scene": "GainFrame Guy drinking from a normal water bottle between sets, sweaty."
+    },
+    {
+     "headline": "DRINK TO THIRST",
+     "accent": "THIRST",
+     "sub1": "MOST HEALTHY ADULTS CAN TRUST IT",
+     "sub2": "FORCING A GALLON ISNT NEEDED",
+     "scene": "GainFrame Guy relaxed, sipping a regular glass of water."
+    }
+   ],
+   "plug": {
+    "screenshot": "weight-chart.png",
+    "h1": "See real change",
+    "h2": "past water swings",
+    "screen_name": "weight chart"
+   },
+   "caption": "drank a gallon a day for months and mostly just peed a lot. the weight trend in gainframe is what i watch now",
+   "hashtags": "#hydration #water #fitnesstips #gymtok #gainframe"
+  },
+  {
+   "slug": "high-reps-for-definition-myth",
+   "cover_lines": [
+    [
+     "HIGH REPS",
+     "black"
+    ],
+    [
+     "FOR DEFINITION",
+     "black"
+    ],
+    [
+     "IS A MYTH",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy doing endless light cable flyes, bored, a rep counter showing 50.",
+   "tips": [
+    {
+     "headline": "DEFINITION IS MUSCLE PLUS LOW FAT",
+     "accent": "DEFINITION",
+     "sub1": "REPS DONT CARVE ANYTHING",
+     "sub2": "LOWER BODY FAT SHOWS IT",
+     "scene": "GainFrame Guy standing relaxed showing lean defined arms, small sparkle."
+    },
+    {
+     "headline": "ANY REP RANGE BUILDS MUSCLE",
+     "accent": "ANY",
+     "sub1": "5 TO 30 REPS WORKS NEAR FAILURE",
+     "sub2": "PICK WHAT FEELS GOOD",
+     "scene": "GainFrame Guy choosing between a heavy and a light dumbbell on a rack."
+    },
+    {
+     "headline": "FAT LOSS HAPPENS IN THE KITCHEN",
+     "accent": "KITCHEN",
+     "sub1": "A SMALL DEFICIT DOES THE REVEALING",
+     "sub2": "KEEP LIFTING WHILE YOU CUT",
+     "scene": "GainFrame Guy cooking a simple healthy meal in a kitchen."
+    },
+    {
+     "headline": "KEEP YOUR STRENGTH ON A CUT",
+     "accent": "STRENGTH",
+     "sub1": "SWITCHING TO LIGHT PUMP WORK",
+     "sub2": "CAN COST YOU MUSCLE",
+     "scene": "GainFrame Guy doing a solid heavy dumbbell press, focused."
+    }
+   ],
+   "plug": {
+    "screenshot": "muscle-compare.png",
+    "h1": "Compare every",
+    "h2": "muscle group",
+    "screen_name": "muscle compare"
+   },
+   "caption": "did sets of 25 for a year to get toned. getting leaner did it. the muscle compare in gainframe showed the difference",
+   "hashtags": "#toned #fatloss #hypertrophy #gymtok #gainframe"
+  },
+  {
+   "slug": "does-creatine-cause-hair-loss",
+   "cover_lines": [
+    [
+     "DOES CREATINE",
+     "black"
+    ],
+    [
+     "MAKE YOU",
+     "black"
+    ],
+    [
+     "GO BALD?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy holding a creatine scoop and nervously checking the top of his bracket head in a hand mirror.",
+   "tips": [
+    {
+     "headline": "IT STARTED WITH ONE STUDY",
+     "accent": "ONE",
+     "sub1": "20 RUGBY PLAYERS IN 2009",
+     "sub2": "DHT ROSE, HAIR WAS NEVER MEASURED",
+     "scene": "GainFrame Guy reading a single sheet of paper with a skeptical look."
+    },
+    {
+     "headline": "NOBODY HAS REPEATED IT",
+     "accent": "REPEATED",
+     "sub1": "LATER STUDIES FOUND NO DHT RISE",
+     "sub2": "A 2025 TRIAL CHECKED HAIR TOO",
+     "scene": "GainFrame Guy looking at a stack of papers with small check marks."
+    },
+    {
+     "headline": "3 TO 5G A DAY IS STANDARD",
+     "accent": "STANDARD",
+     "sub1": "NO LOADING PHASE NEEDED",
+     "sub2": "TAKE IT ANY TIME OF DAY",
+     "scene": "GainFrame Guy stirring one scoop of powder into a glass of water."
+    },
+    {
+     "headline": "HAIR LOSS RUNS IN FAMILIES",
+     "accent": "FAMILIES",
+     "sub1": "GENETICS DRIVE MOST OF IT",
+     "sub2": "ASK A DERMATOLOGIST IF WORRIED",
+     "scene": "GainFrame Guy looking at a small framed family photo on a shelf."
+    }
+   ],
+   "plug": {
+    "screenshot": "check-ins.png",
+    "h1": "Track your progress",
+    "h2": "check-in by check-in",
+    "screen_name": "check-ins"
+   },
+   "caption": "almost quit creatine over one 2009 study. the hair thing never held up. i track my check-ins in gainframe instead of worrying",
+   "hashtags": "#creatine #supplements #hairloss #gymtok #gainframe"
+  },
+  {
+   "slug": "will-a-week-off-kill-gains",
+   "cover_lines": [
+    [
+     "WILL A WEEK OFF",
+     "black"
+    ],
+    [
+     "KILL YOUR",
+     "black"
+    ],
+    [
+     "GAINS?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy relaxing on a couch with a remote, a gym bag sitting untouched on the floor beside him, looking a little guilty. No icons or symbols.",
+   "tips": [
+    {
+     "headline": "MUSCLE STAYS FOR WEEKS",
+     "accent": "WEEKS",
+     "sub1": "STRENGTH HOLDS ABOUT 3 WEEKS OFF",
+     "sub2": "SIZE TAKES LONGER TO GO",
+     "scene": "GainFrame Guy relaxing on vacation in a lounge chair, still looking fit."
+    },
+    {
+     "headline": "THE FLAT LOOK IS WATER",
+     "accent": "WATER",
+     "sub1": "LESS STORED CARBS IN THE MUSCLE",
+     "sub2": "IT REFILLS IN DAYS",
+     "scene": "GainFrame Guy looking in a mirror slightly disappointed, a small water drop icon."
+    },
+    {
+     "headline": "MUSCLE MEMORY IS REAL",
+     "accent": "MEMORY",
+     "sub1": "LOST SIZE COMES BACK FASTER",
+     "sub2": "THAN IT TOOK THE FIRST TIME",
+     "scene": "GainFrame Guy doing a barbell curl with a small fast-forward icon beside him."
+    },
+    {
+     "headline": "EASE BACK IN",
+     "accent": "EASE",
+     "sub1": "FIRST WEEK BACK AT ABOUT 80%",
+     "sub2": "THEN PICK UP WHERE YOU LEFT OFF",
+     "scene": "GainFrame Guy loading a slightly lighter barbell, calm and confident."
+    }
+   ],
+   "plug": {
+    "screenshot": "compare.png",
+    "h1": "Compare before",
+    "h2": "and after the break",
+    "screen_name": "compare"
+   },
+   "caption": "missed a whole week over the holidays and panicked. muscle sticks around way longer than that. compare your check-ins in gainframe and see",
+   "hashtags": "#musclememory #deload #fitnesstips #gymtok #gainframe"
+  },
+  {
+   "slug": "stretching-before-lifting",
+   "cover_lines": [
+    [
+     "STRETCHING",
+     "black"
+    ],
+    [
+     "BEFORE LIFTING",
+     "black"
+    ],
+    [
+     "CAN SAP STRENGTH",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy holding a long static hamstring stretch next to a loaded squat rack, looking impatient.",
+   "tips": [
+    {
+     "headline": "LONG HOLDS SAP FORCE",
+     "accent": "LONG",
+     "sub1": "STATIC HOLDS OVER 60 SECONDS",
+     "sub2": "CAN DROP STRENGTH A LITTLE",
+     "scene": "GainFrame Guy holding a deep seated stretch with a small timer showing 90."
+    },
+    {
+     "headline": "SHORT HOLDS ARE FINE",
+     "accent": "SHORT",
+     "sub1": "UNDER 30 SECONDS SHOWS LITTLE EFFECT",
+     "sub2": "ESPECIALLY WITH A WARMUP AFTER",
+     "scene": "GainFrame Guy doing a quick quad stretch while standing, relaxed."
+    },
+    {
+     "headline": "WARM UP WITH THE LIFT",
+     "accent": "WARM",
+     "sub1": "EMPTY BAR, THEN 2 TO 3 RAMP SETS",
+     "sub2": "THE MOVEMENT IS THE BEST PREP",
+     "scene": "GainFrame Guy squatting with an empty barbell, smooth and controlled."
+    },
+    {
+     "headline": "SAVE LONG STRETCHES FOR AFTER",
+     "accent": "AFTER",
+     "sub1": "OR FOR REST DAYS",
+     "sub2": "FLEXIBILITY STILL MATTERS",
+     "scene": "GainFrame Guy stretching on a mat after a workout, towel over shoulder."
+    }
+   ],
+   "plug": {
+    "screenshot": "photo-gallery.png",
+    "h1": "Track how your",
+    "h2": "training pays off",
+    "screen_name": "photo gallery"
+   },
+   "caption": "used to hold stretches for 2 minutes before squats and wondered why i felt weak. warm up with the lift now. tracking it all in gainframe",
+   "hashtags": "#stretching #warmup #liftingtips #gymtok #gainframe"
+  },
+  {
+   "slug": "are-deadlifts-bad-for-your-back",
+   "cover_lines": [
+    [
+     "ARE DEADLIFTS",
+     "black"
+    ],
+    [
+     "BAD FOR",
+     "black"
+    ],
+    [
+     "YOUR BACK?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy standing over a loaded barbell, hand on his lower back, hesitating.",
+   "tips": [
+    {
+     "headline": "A STRONGER BACK USUALLY HURTS LESS",
+     "accent": "STRONGER",
+     "sub1": "DEADLIFT TRAINING HELPED LOW BACK PAIN",
+     "sub2": "IN SEVERAL STUDIES",
+     "scene": "GainFrame Guy standing tall with a confident posture, hands on hips."
+    },
+    {
+     "headline": "START LIGHTER THAN YOUR EGO",
+     "accent": "LIGHTER",
+     "sub1": "LEARN THE HINGE WITH A LIGHT BAR",
+     "sub2": "ADD WEIGHT SLOWLY",
+     "scene": "GainFrame Guy practicing a hip hinge with a light barbell, flat back."
+    },
+    {
+     "headline": "BRACE BEFORE YOU PULL",
+     "accent": "BRACE",
+     "sub1": "BIG BREATH, TIGHT CORE",
+     "sub2": "THEN PUSH THE FLOOR AWAY",
+     "scene": "GainFrame Guy braced at the bottom of a deadlift, gripping the bar, focused."
+    },
+    {
+     "headline": "SHARP PAIN MEANS STOP",
+     "accent": "STOP",
+     "sub1": "SORE MUSCLES ARE NORMAL",
+     "sub2": "SHOOTING PAIN NEEDS A PRO",
+     "scene": "GainFrame Guy setting the bar down carefully, hand raised in a stop gesture."
+    }
+   ],
+   "plug": {
+    "screenshot": "muscle-map.png",
+    "h1": "See your back",
+    "h2": "change over time",
+    "screen_name": "muscle map"
+   },
+   "caption": "avoided deadlifts for years because everyone said they wreck your back. a stronger back usually hurts less. i track my back check-ins in gainframe",
+   "hashtags": "#deadlift #backpain #strengthtraining #gymtok #gainframe"
+  },
+  {
+   "slug": "did-one-cheat-meal-ruin-it",
+   "cover_lines": [
+    [
+     "DID ONE",
+     "black"
+    ],
+    [
+     "CHEAT MEAL",
+     "black"
+    ],
+    [
+     "RUIN YOUR DIET?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy sitting in front of an empty pizza box, looking guilty.",
+   "tips": [
+    {
+     "headline": "ONE MEAL IS SMALL MATH",
+     "accent": "SMALL",
+     "sub1": "1,500 EXTRA CALORIES IS UNDER HALF A POUND",
+     "sub2": "YOUR WEEK MATTERS MORE",
+     "scene": "GainFrame Guy doing quick math on a notepad, relieved."
+    },
+    {
+     "headline": "THE SCALE WILL LIE TOMORROW",
+     "accent": "LIE",
+     "sub1": "SALT AND CARBS ADD WATER",
+     "sub2": "WAIT 3 DAYS BEFORE JUDGING",
+     "scene": "GainFrame Guy frowning at a bathroom scale, then shrugging."
+    },
+    {
+     "headline": "THE CHEAT WEEKEND IS THE PROBLEM",
+     "accent": "WEEKEND",
+     "sub1": "THREE DAYS CAN UNDO A WEEK",
+     "sub2": "KEEP IT TO ONE MEAL",
+     "scene": "GainFrame Guy looking at a calendar with three days circled, worried."
+    },
+    {
+     "headline": "NEXT MEAL, BACK TO NORMAL",
+     "accent": "NEXT",
+     "sub1": "NO FASTING OR PUNISHMENT CARDIO",
+     "sub2": "JUST YOUR USUAL PLAN",
+     "scene": "GainFrame Guy eating a normal balanced meal, calm."
+    }
+   ],
+   "plug": {
+    "screenshot": "macros.png",
+    "h1": "Log it and",
+    "h2": "move on",
+    "screen_name": "macros"
+   },
+   "caption": "ate a whole pizza on my cut and thought it was over. it was half a pound at most. logged it in gainframe and moved on",
+   "hashtags": "#cheatmeal #diet #fatloss #gymtok #gainframe"
+  },
+  {
+   "slug": "can-bodyweight-build-muscle",
+   "cover_lines": [
+    [
+     "CAN BODYWEIGHT",
+     "black"
+    ],
+    [
+     "BUILD REAL",
+     "black"
+    ],
+    [
+     "MUSCLE?",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy in a push-up position on a living room floor, determined.",
+   "tips": [
+    {
+     "headline": "PUSHUPS MATCHED BENCH",
+     "accent": "PUSHUPS",
+     "sub1": "AT SIMILAR EFFORT IN STUDIES",
+     "sub2": "BOTH BUILT CHEST AND TRICEPS",
+     "scene": "GainFrame Guy doing a clean push-up, body straight."
+    },
+    {
+     "headline": "MAKE IT HARDER OVER TIME",
+     "accent": "HARDER",
+     "sub1": "ELEVATE FEET, SLOW DOWN, ADD PAUSES",
+     "sub2": "PROGRESS STILL MATTERS",
+     "scene": "GainFrame Guy doing a feet-elevated push-up with feet on a couch."
+    },
+    {
+     "headline": "GO CLOSE TO FAILURE",
+     "accent": "FAILURE",
+     "sub1": "HIGH REPS WORK NEAR THE END",
+     "sub2": "THE LAST FEW REPS COUNT",
+     "scene": "GainFrame Guy shaking on the final push-up rep, sweat drops."
+    },
+    {
+     "headline": "LEGS NEED A HARDER VERSION",
+     "accent": "LEGS",
+     "sub1": "SPLIT SQUATS AND SINGLE LEG MOVES",
+     "sub2": "BODYWEIGHT SQUATS GET EASY FAST",
+     "scene": "GainFrame Guy doing a rear-foot-elevated split squat with his back foot on a chair."
+    }
+   ],
+   "plug": {
+    "screenshot": "compare.png",
+    "h1": "See your gains",
+    "h2": "without a gym",
+    "screen_name": "compare"
+   },
+   "caption": "thought pushups were only for warmups. near failure they built muscle like bench did in studies. compare your check-ins in gainframe",
+   "hashtags": "#calisthenics #homeworkout #pushups #gymtok #gainframe"
+  },
+  {
+   "slug": "sweating-doesnt-burn-more-fat",
+   "cover_lines": [
+    [
+     "SWEATING MORE",
+     "black"
+    ],
+    [
+     "DOESNT BURN",
+     "black"
+    ],
+    [
+     "MORE FAT",
+     "red"
+    ]
+   ],
+   "cover_scene": "GainFrame Guy jogging on a treadmill in a heavy hoodie, dripping sweat.",
+   "tips": [
+    {
+     "headline": "SWEAT IS YOUR COOLING SYSTEM",
+     "accent": "COOLING",
+     "sub1": "IT TRACKS HEAT AND GENETICS",
+     "sub2": "SOME PEOPLE JUST SWEAT MORE",
+     "scene": "GainFrame Guy wiping his forehead with a towel, small heat waves around him."
+    },
+    {
+     "headline": "SAUNA WEIGHT COMES RIGHT BACK",
+     "accent": "SAUNA",
+     "sub1": "IT IS WATER YOU LOST",
+     "sub2": "ONE DRINK AND IT RETURNS",
+     "scene": "GainFrame Guy sitting in a sauna with a towel, then drinking water."
+    },
+    {
+     "headline": "SWEAT SUITS JUST DEHYDRATE",
+     "accent": "SUITS",
+     "sub1": "SAME CALORIES BURNED",
+     "sub2": "MORE RISK OF OVERHEATING",
+     "scene": "GainFrame Guy peeling off a sweat suit, looking overheated."
+    },
+    {
+     "headline": "FAT LOSS IS A CALORIE DEFICIT",
+     "accent": "DEFICIT",
+     "sub1": "EAT A BIT LESS THAN YOU BURN",
+     "sub2": "TRACK THE TREND OVER WEEKS",
+     "scene": "GainFrame Guy looking at a simple downward trend line on a clipboard, satisfied."
+    }
+   ],
+   "plug": {
+    "screenshot": "weight-chart.png",
+    "h1": "Track real fat loss",
+    "h2": "over weeks",
+    "screen_name": "weight chart"
+   },
+   "caption": "wore a hoodie on the treadmill all summer. lost water, kept the fat. the weekly trend in gainframe tells the truth",
+   "hashtags": "#fatloss #sweat #cardio #gymtok #gainframe"
+  }
+ ]
+}

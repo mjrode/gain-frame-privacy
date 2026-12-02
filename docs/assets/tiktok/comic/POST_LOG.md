@@ -1,5 +1,81 @@
 # TikTok Carousel Post Log
 
+## 2026-12-02 — MYTH-BUST BATCH 2026-12-02 (15 posts)
+
+Myth-bust confession comics (the Nov 2026 top-reach lane), each cover + 4 tips + a GainFrame promo slide tied to the lesson. Built with `_pipeline/build.py --spec-file myth-bust-batch-2026-12-02.json`; sources in `_pipeline/myth-bust-batch-2026-12-02-sources.md`. Booked via Postiz into 15 queue slots 12/13–12/28 replacing 'save this, compare in GainFrame' cards.
+
+- six-meals-a-day-confession — Ate 6 meals a day for nothing — 6 slides — GainFrame promo: Yes (macros) — Done
+- will-one-beer-ruin-gains — Will one beer ruin your gains? — 6 slides — GainFrame promo: Yes (weight chart) — Done
+- light-weights-build-muscle-too — Light weights build muscle too — 6 slides — GainFrame promo: Yes (compare) — Done
+- bad-sleep-steals-gains — Bad sleep is stealing your gains — 6 slides — GainFrame promo: Yes (recovery) — Done
+- holiday-scale-jump-is-water — The holiday scale jump is mostly water — 6 slides — GainFrame promo: Yes (weight chart) — Done
+- build-muscle-after-30 — Can you still build muscle after 30? — 6 slides — GainFrame promo: Yes (photo gallery) — Done
+- gallon-of-water-myth — A gallon of water a day was never a rule — 6 slides — GainFrame promo: Yes (weight chart) — Done
+- high-reps-for-definition-myth — High reps for definition is a myth — 6 slides — GainFrame promo: Yes (muscle compare) — Done
+- does-creatine-cause-hair-loss — Does creatine make you go bald? — 6 slides — GainFrame promo: Yes (check-ins) — Done
+- will-a-week-off-kill-gains — Will a week off kill your gains? — 6 slides — GainFrame promo: Yes (compare) — Done
+- stretching-before-lifting — Stretching before lifting can sap strength — 6 slides — GainFrame promo: Yes (photo gallery) — Done
+- are-deadlifts-bad-for-your-back — Are deadlifts bad for your back? — 6 slides — GainFrame promo: Yes (muscle map) — Done
+- did-one-cheat-meal-ruin-it — Did one cheat meal ruin your diet? — 6 slides — GainFrame promo: Yes (macros) — Done
+- can-bodyweight-build-muscle — Can bodyweight build real muscle? — 6 slides — GainFrame promo: Yes (compare) — Done
+- sweating-doesnt-burn-more-fat — Sweating more doesn't burn more fat — 6 slides — GainFrame promo: Yes (weight chart) — Done
+
+## 2026-09-15 — ARROW REMIX BATCH (20 posts)
+
+Completed 20 original Gary carousels adapted from observed Arrow TikTok formats: 92 slides, 20 captions, and five hashtags per caption. Lean-athletic September 11 reference with the September 9 comic treatment. All 92 images generated with the built-in image tool and visually reviewed; three rejected renders were replaced (human character, extra arm, incorrect leg-curl machine).
+
+- arrow-remix-muscle-egos — Every Muscle Has an Ego — 7 slides — Done
+- arrow-remix-friends-after-lifting — Friends After Lifting — 3 slides — Done
+- arrow-remix-lifting-for-attention — Started Lifting for Attention — 3 slides — Done
+- arrow-remix-choose-your-push-day — Build Your Push Day Here — 6 slides — Done
+- arrow-remix-bench-talks-back — The Bench Started Talking Back — 3 slides — Done
+- arrow-remix-family-cooks — Every Family Has a Cook — 3 slides — Done
+- arrow-remix-urgent-gym-news — Urgent News From the Gym — 3 slides — Done
+- arrow-remix-pull-day-five-moves — A Pull Day You Can Repeat — 6 slides — Done
+- arrow-remix-gym-bro-alarm — Your Gym Bro Is the Alarm — 3 slides — Done
+- arrow-remix-split-fits-your-week — Pick the Split You Will Do — 6 slides — Done
+- arrow-remix-next-exercise — On to the Next Exercise — 3 slides — Done
+- arrow-remix-push-exercise-map — Your Push Muscles Need Different Jobs — 6 slides — Done
+- arrow-remix-back-is-not-one-muscle — Your Back Is Not One Muscle — 6 slides — Done
+- arrow-remix-choose-your-pull-day — Choose Your Pull Day Combo — 6 slides — Done
+- arrow-remix-six-leg-day-slots — Six Slots for Your Leg Day — 7 slides — Done
+- arrow-remix-progress-cost — What Did Your Progress Cost — 3 slides — Done
+- arrow-remix-push-day-order — Put Your Push Day in Order — 6 slides — Done
+- arrow-remix-real-gym-bro — A Real Gym Bro Does This — 3 slides — Done
+- arrow-remix-bench-bro-roast — When Your Bro Cannot Bench Two Plates — 3 slides — Done
+- arrow-remix-consistency-is-a-schedule — Consistency Looks Like a Schedule — 6 slides — Done
+
+- GainFrame branding: Yes, cover badge on all 20. Product UI close: none.
+- Gallery: source manifest, generated manifest, 92 WebP siblings, and 20 reviewed transcripts added locally.
+- Draft delivery: 20 folders, 92 PNGs at 1080 × 1350, and 20 content.md files copied to the local iCloud Drive/TikTok-Drafts directory; every copied file matched its source hash. Remote iCloud sync and native TikTok app drafts were not verified. Nothing published.
+- [Batch preview](_drafts/2026-09-15-arrow-20/preview.html) · [Source mapping and exact copy](_drafts/2026-09-15-arrow-20/production-batch.json) · [Fitness source notes](_drafts/2026-09-15-arrow-20/source-notes.md)
+- Validation: npm run prebuild passed; slide navigation and caption display checked in the browser. Final inventory recorded in the batch verification receipt.
+
+
+## 2026-09-03 — CONTROVERSY + UTILITY BATCH (10 posts)
+
+Declarative myth-bust hooks paired with practical decision rules. The batch
+mixes standard tip, split-screen, and bodybuilding reference layouts; three of
+ten posts use a contextual GainFrame close and seven remain pure value.
+
+- your-watch-is-guessing — 6 slides — GainFrame: Yes (slide 5 — weight trend)
+- bmi-isnt-totally-useless — 6 slides — GainFrame: No
+- your-body-type-isnt-a-plan — 6 slides — GainFrame: No
+- dexa-isnt-always-right — 6 slides — GainFrame: Yes (slide 5 — photo compare)
+- shredded-is-a-season — 6 slides — GainFrame: No
+- knees-can-pass-your-toes — 6 slides — GainFrame: No
+- late-preworkout-steals-sleep — 6 slides — GainFrame: No
+- dont-need-the-big-three — 6 slides — GainFrame: No
+- zone-2-isnt-magic — 6 slides — GainFrame: No
+- your-pr-doesnt-prove-muscle — 6 slides — GainFrame: Yes (slide 5 — muscle comparison)
+- Status: Complete — art built and full QA audit passed 60/60 slides; gallery,
+  transcripts, and iCloud sync completed 2026-09-03
+- Manual re-rolls: bmi-isnt-totally-useless cover (duplicate mascot head),
+  dexa-isnt-always-right slide 4 (extra arms), late-preworkout-steals-sleep
+  slide 4 (generated panel frame), dont-need-the-big-three slide 3 (extra
+  mascot), zone-2-isnt-magic slide 1 (generated panel frame/text), and
+  your-pr-doesnt-prove-muscle slide 1 (bar path behind head)
+
 ## 2026-08-15 — "THE SIMPLE VERSION" BATCH #2 (20 posts)
 
 Expanded the winning made-simple cheat-sheet lane with training, nutrition,
@@ -880,6 +956,538 @@ Format: counterintuitive-promise hook (the winning `diet-tips-sound-fake` DNA) �
 - Format: Standard myth-bust question hook; red-knockout grid-safe cover
 - GainFrame mention: No
 - Status: Complete (head QA gate + white-bg gate enforced in build.py)
+
+## 2026-09-09 — Stop Copying His Workout
+- Slug: stop-copying-his-workout
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Done
+
+## 2026-09-09 — Your Muscles Can't Read the Plates
+- Slug: your-muscles-cant-read-the-plates
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Done
+
+## 2026-09-09 — Your Camera Is Gaslighting You
+- Slug: your-camera-is-gaslighting-you
+- Slides: 7
+- GainFrame mention: Yes (Slide 6)
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Done
+
+## 2026-09-09 — One Missed Workout Isn't a Reset
+- Slug: one-missed-workout-isnt-a-reset
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Superseded by user request; replaced with the-machine-doesnt-fit-you
+
+## 2026-09-09 — Your Warm-Up Isn't a Workout
+- Slug: your-warm-up-isnt-a-workout
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Superseded by user request; replaced with your-phone-is-stealing-your-workout
+
+## 2026-09-09 — The Machine Doesn't Fit You
+- Slug: the-machine-doesnt-fit-you
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Done
+
+## 2026-09-09 — Your Phone Is Stealing Your Workout
+- Slug: your-phone-is-stealing-your-workout
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 muscular comic default; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Stop Failing the Same Pull-Up
+- Slug: stop-failing-the-same-pull-up
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — The Gym Is Full. Now What?
+- Slug: the-gym-is-full-now-what
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — You're Weighing the Wrong Chicken
+- Slug: youre-weighing-the-wrong-chicken
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — The Cable Attachment Cheat Sheet
+- Slug: the-cable-attachment-cheat-sheet
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Your Towel Isn't a Reservation
+- Slug: your-towel-isnt-a-reservation
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Only Look Big With a Pump?
+- Slug: only-look-big-with-a-pump
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Scared to Bulk? Start Here.
+- Slug: scared-to-bulk-start-here
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Feel Lost in the Weights Area?
+- Slug: feel-lost-in-the-weights-area
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Abs at 8AM. Belly by 8PM.
+- Slug: abs-at-8am-belly-by-8pm
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-11 — Why Are My Legs Still Small?
+- Slug: why-are-my-legs-still-small
+- Slides: 6
+- GainFrame mention: No
+- Style: Approved September 9 comic style with September 11 lean athletic physique; built-in image generation
+- Status: Done
+
+## 2026-09-19 — Build Your Winter Arc Before October
+- Slug: winter-arc-before-october
+- Slides: 7
+- GainFrame mention: Yes (Slide 6; free planner on Slide 5)
+- Style: Built-in image generation; charcoal comic mascot; September 19 subtle pastel splashes; neutral shorts
+- Status: Done
+
+## 2026-09-19 — Your Winter Arc Has Too Many Rules
+- Slug: winter-arc-too-many-rules
+- Slides: 7
+- GainFrame mention: Yes (Slide 6)
+- Style: Built-in image generation; charcoal comic mascot; September 19 subtle pastel splashes; neutral shorts
+- Status: Done
+
+## 2026-09-19 — Take These Winter Arc Photos
+- Slug: winter-arc-photo-checklist
+- Slides: 7
+- GainFrame mention: Yes (Slide 6)
+- Style: Built-in image generation; charcoal comic mascot; September 19 subtle pastel splashes; neutral shorts
+- Status: Done
+
+## 2026-09-19 — Your Winter Arc Needs a Checkpoint
+- Slug: winter-arc-checkpoint
+- Slides: 7
+- GainFrame mention: Yes (Slide 6)
+- Style: Built-in image generation; charcoal comic mascot; September 19 subtle pastel splashes; neutral shorts
+- Status: Done
+
+## 2026-09-30 — The Next Dumbbell Feels Impossible
+- Slug: next-dumbbell-too-heavy
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Your First Push-Up Starts Higher
+- Slug: push-ups-start-higher
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Your Split Squat Needs Less Wobble
+- Slug: split-squats-with-less-wobble
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Make Every Dumbbell Row Count
+- Slug: make-your-dumbbell-row-repeatable
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Your Plank Is Not A Contest
+- Slug: planks-before-the-timer
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Start Running Without The Sprint
+- Slug: start-running-with-walk-breaks
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Your Cardio Needs A Talk Test
+- Slug: use-the-talk-test
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Check Your Band Before The Set
+- Slug: check-your-resistance-band
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Carry Weights Without The Wobble
+- Slug: carry-weights-with-control
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-09-30 — Make Your First Workout Back Easier
+- Slug: first-workout-back-after-a-break
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Stop Rowing Your Lat Pulldowns
+- Slug: stop-turning-pulldowns-into-rows
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Your Hinge Starts at the Wall
+- Slug: learn-the-hip-hinge-first
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Leg Press Depth You Can Control
+- Slug: leg-press-depth-you-can-control
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Your Curl Is Not a Dance
+- Slug: curls-without-the-body-swing
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — One Bag. How Many Servings?
+- Slug: the-label-is-not-the-whole-bag
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Your Freezer Dinner Can Do More
+- Slug: upgrade-your-freezer-dinner
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — More Fiber? Start a Little Slower
+- Slug: your-fiber-jump-was-too-fast
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — No Stove. Still a Real Lunch.
+- Slug: build-a-no-cook-lunch
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Your Gym Bag Is Missing One Shoe
+- Slug: pack-your-gym-bag-tonight
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — The Hotel Gym Still Counts
+- Slug: the-hotel-gym-still-counts
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Break Up the Desk Marathon
+- Slug: break-up-the-desk-marathon
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Missed Monday? Do This Next
+- Slug: missed-monday-do-this-next
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Check Your Barbell Math
+- Slug: your-barbell-math-is-missing-something
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Smart Supersets Start Here
+- Slug: supersets-without-the-chaos
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-23 — Your Log Needs Context
+- Slug: your-workout-log-needs-context
+- Slides: 6
+- GainFrame mention: Yes (plain cover wordmark only)
+- Style: Approved cream square-head plush Gary; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Only Two Gym Days? Copy This.
+- Slug: two-day-full-body-plan
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Three Gym Days. Two Workouts.
+- Slug: three-day-a-b-rotation
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Your Four-Day Gym Plan, Sorted
+- Slug: four-day-upper-lower-plan
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — What Do Warm-Up Sets Look Like?
+- Slug: warm-up-set-examples
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Machine Taken? Save This Swap Map.
+- Slug: upper-body-exercise-swap-map
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Leg Day Needs a Plan B
+- Slug: lower-body-exercise-swap-map
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Your Weekly Set Count Is Messy
+- Slug: count-your-weekly-work-sets
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Is That Three Sets or Six?
+- Slug: unilateral-set-counting-card
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Save This Chest Press Setup
+- Slug: chest-press-machine-setup-card
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Set the Leg Extension Up First
+- Slug: leg-extension-setup-card
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Your Leg Curl Starts With the Pads
+- Slug: seated-leg-curl-setup-card
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Make Cable Raises Repeatable
+- Slug: cable-lateral-raise-setup-card
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — What Should You Lift Next?
+- Slug: three-sets-what-to-lift-next
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — 12 Reps. Then 8. Then 5?
+- Slug: reps-crashed-check-your-rest
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-10-27 — Before You Rewrite Your Whole Workout
+- Slug: stalled-lift-troubleshooting
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Your Grip Test Needs Six Boxes
+- Slug: three-trials-grip-test
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — More Weight? Easier Pull-Up.
+- Slug: assisted-pullup-stack-direction
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Pick Your Rower Damper
+- Slug: pick-your-rower-damper
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — One Arm Looks Bigger? Try This
+- Slug: left-right-arm-photo-check
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Find Your Calf Raise Baseline
+- Slug: find-your-calf-raise-baseline
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Set Your Bike Saddle
+- Slug: set-your-bike-saddle
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Set Your Smith Squat Stops
+- Slug: set-your-smith-squat-stops
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Repeat Your Pec Deck Setup
+- Slug: repeat-your-pec-deck-setup
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Scale Up After Starting Creatine?
+- Slug: creatine-scale-three-mornings
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Build a Simple Treadmill Hill
+- Slug: build-a-treadmill-hill-session
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Repeat Your Box Squat Depth
+- Slug: set-a-repeatable-box-squat
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Set Up Your Reverse Fly
+- Slug: build-a-reverse-fly-setup
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Which Step-Up Box Fits You?
+- Slug: choose-a-step-up-box
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Match Your Sled Push Route
+- Slug: match-your-sled-push-route
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
+
+## 2026-11-09 — Your First Angled Barbell Press
+- Slug: first-landmine-press-session
+- Slides: 7
+- GainFrame mention: Yes (separate lesson-linked final promo and caption CTA)
+- Style: Original lean-athletic comic GainFrame Guy; built-in image generation
+- Status: Done
 
 ## 2026-11-11 — Your Shoulder Press Starts at the Bench
 - Slug: shoulder-press-starts-at-the-bench
