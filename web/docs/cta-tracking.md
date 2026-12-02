@@ -132,6 +132,22 @@ and verified present: `Application Backgrounded`, `weekly_summary_refreshed`,
 `return null` count is unchanged at 10 and the transformation stays enabled. The pre-change
 definition is backed up in this session's scratchpad as `transformation_backup_2026-12-02.json`.
 
+**Confirmed arriving.** First restored rows landed about four minutes after the change, at
+00:04 to 00:05 Eastern, the quietest hour of the day. Within ten minutes:
+`blog_cta_experiment_assigned` 6 events from 6 people, `blog_cta_experiment_continued_reading`
+4 from 3, `blog_sticky_cta_viewed` 2 from 2, alongside the never-dropped
+`blog_cta_experiment_viewed` at 3.
+
+The denominator is usable, not merely present: the assignment rows carry
+`experiment_variant`, `platform` and `rollout`, split across
+`editorial_inline`/`ios`/`initial_20`, `sticky_control`/`desktop`/`expansion_59` and
+`sticky_control`/`android`/`initial_20`. That is the shape the registered read needs.
+
+`blog_cta_experiment_dismissed` and `blog_sticky_cta_dismissed` had not appeared yet. Both run
+about 68 a day, roughly 2.8 an hour, and both need a visitor to actually close the dock, so
+nothing should be read into their absence over a ten-minute midnight window. Check them on the
+first full day.
+
 **Billing checked before the change, and it is comfortable.** The GainFrame organization has
 an active subscription with a usage limit of **2,672,576** events against projected period
 usage of **1,112,145** (period 2026-11-26 to 2026-12-26), so 42% of the limit with 1.56M
