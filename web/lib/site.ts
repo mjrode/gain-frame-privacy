@@ -70,6 +70,7 @@ export function campaignForPath(pathname: string): string {
     return "web-recomp-checker";
   }
   if (p.startsWith("/tools")) return "web-tools";
+  if (p.startsWith("/wearables")) return "web-wearables";
   if (p.startsWith("/blog")) return "web-blog";
   if (p.startsWith("/get")) return "web-get";
   if (p.startsWith("/about")) return "web-about";
