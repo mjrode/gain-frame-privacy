@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BlogNav from "@/components/BlogNav";
 import { SITE } from "@/lib/site";
 import { GLP1_TRIALS, trialPctAtWeek } from "@/lib/glp1-trials";
+import { GLP1_DRUG_PAGES, GLP1_DRUG_SLUGS } from "@/lib/glp1-drug-pages";
 import Glp1CheckClient from "./Glp1CheckClient";
 
 const PAGE_PATH = "/tools/glp-1-before-and-after/";
@@ -161,6 +162,24 @@ export default function Glp1BeforeAfterPage() {
         <main className="pr-main">
           <Glp1CheckClient />
         </main>
+
+        <section className="pr-section" aria-labelledby="by-medication">
+          <div className="pr-section-inner">
+            <p className="pr-section-eyebrow">By medication</p>
+            <h2 id="by-medication">Before and after for your medication</h2>
+            <p>
+              Each page starts the check on that medication and covers its own trial results, muscle data and
+              common questions.
+            </p>
+            <div className="g1-drug-links">
+              {GLP1_DRUG_SLUGS.map((s) => (
+                <a key={s} href={`${PAGE_PATH}${s}/`}>
+                  {GLP1_DRUG_PAGES[s].name} before and after
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="pr-section" aria-labelledby="typical-results">
           <div className="pr-section-inner">

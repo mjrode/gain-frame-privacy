@@ -20,6 +20,7 @@ import {
   trialsForMedication,
   type DurationBucketId,
   type Glp1MedicationId,
+  type Glp1Molecule,
   type Glp1Trial,
   type PaceComparison,
 } from "@/lib/glp1-trials";
@@ -254,11 +255,22 @@ function PaceChart({ trials, pace }: { trials: Glp1Trial[]; pace: PaceComparison
   );
 }
 
-export default function Glp1CheckClient() {
+export default function Glp1CheckClient({
+  initialMedication = null,
+  moleculeFilter = null,
+}: {
+  /** Brand drug pages preselect their tile. */
+  initialMedication?: Glp1MedicationId | null;
+  /** Generic-name pages show only that drug's tiles plus "Not sure". */
+  moleculeFilter?: Glp1Molecule | null;
+} = {}) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [before, setBefore] = useState<Photo | null>(null);
   const [after, setAfter] = useState<Photo | null>(null);
-  const [medication, setMedication] = useState<Glp1MedicationId | null>(null);
+  const [medication, setMedication] = useState<Glp1MedicationId | null>(initialMedication);
+  const medOptions = moleculeFilter
+    ? GLP1_MEDICATIONS.filter((m) => m.molecule === moleculeFilter || m.molecule === null)
+    : GLP1_MEDICATIONS;
   const [duration, setDuration] = useState<DurationBucketId | null>(null);
   const [units, setUnits] = useState<Units>("lb");
   const [startWeight, setStartWeight] = useState("");
@@ -495,7 +507,7 @@ export default function Glp1CheckClient() {
         <div className="g1-panel">
           <h2 className="g1-panel-title">Which medication are you on?</h2>
           <div className="g1-meds" role="group" aria-label="Medication">
-            {GLP1_MEDICATIONS.map((m) => (
+            {medOptions.map((m) => (
               <button
                 key={m.id}
                 type="button"

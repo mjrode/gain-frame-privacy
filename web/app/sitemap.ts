@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { SITE } from "@/lib/site";
 import { COMICS_MANIFEST } from "@/lib/comics-manifest.mjs";
 import { BF_GALLERY_PAGES } from "@/lib/body-fat-gallery";
+import { GLP1_DRUG_SLUGS } from "@/lib/glp1-drug-pages";
 
 export const dynamic = "force-static";
 
@@ -170,6 +171,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...GLP1_DRUG_SLUGS.map((slug) => ({
+      url: `${SITE.url}/tools/glp-1-before-and-after/${slug}/`,
+      lastModified: "2026-12-02",
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE.url}/tools/recomp-reality-checker/`,
       lastModified: today(),
@@ -185,6 +192,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${SITE.url}/body-fat/`,
       lastModified: today(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE.url}/wearables/`,
+      lastModified: "2026-12-02",
       changeFrequency: "monthly",
       priority: 0.8,
     },
