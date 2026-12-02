@@ -166,6 +166,10 @@ about 68 a day, roughly 2.8 an hour, and both need a visitor to actually close t
 nothing should be read into their absence over a ten-minute midnight window. Check them on the
 first full day.
 
+**Dismissals confirmed 2026-12-02 (checked 14:01 UTC, about 9 hours after the restore):**
+`blog_cta_experiment_dismissed` 29 events from 27 people and `blog_sticky_cta_dismissed` 29
+from 27, latest 13:25 UTC; all five restored events are now arriving in PostHog.
+
 **Billing checked before the change, and it is comfortable.** The GainFrame organization has
 an active subscription with a usage limit of **2,672,576** events against projected period
 usage of **1,112,145** (period 2026-11-26 to 2026-12-26), so 42% of the limit with 1.56M
