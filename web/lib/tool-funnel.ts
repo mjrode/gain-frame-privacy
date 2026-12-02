@@ -73,6 +73,7 @@ export const TOOL_FUNNEL_IDS = [
   "gym_photo_privacy_editor",
   "progress_photo_timelapse_maker",
   "glp1_body_check",
+  "then_vs_now",
 ] as const;
 
 export type ToolFunnelId = (typeof TOOL_FUNNEL_IDS)[number];

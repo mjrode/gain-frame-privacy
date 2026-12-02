@@ -227,6 +227,7 @@ export default function PhotoStudioPage({
                 : "Edit a photo privately"}
             </a>
             <a href="/tools/progress-photo-compare/">Compare two photos</a>
+            <a href="/tools/then-vs-now/">Then vs now recap</a>
             <a
               href={
                 mode === "privacy"

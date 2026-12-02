@@ -198,7 +198,7 @@ export default function ProgressPhotoComparePage() {
             <span className={styles.sectionKicker}>See the comparison</span>
             <h2 id="sample-comparison-heading">Start with a sample. Then compare your own photos.</h2>
             <p>These public example photos show how the tool works. Their different framing and lighting are reasons to compare carefully, not proof of a specific physical change.</p>
-            <p>For your next check-in, follow our <a href="/blog/take-progress-photos-by-yourself/">progress-photo setup guide</a> and repeat the <a href="/blog/progress-photo-poses/">same front, side and back poses</a>.</p>
+            <p>For your next check-in, follow our <a href="/blog/take-progress-photos-by-yourself/">progress-photo setup guide</a> and repeat the <a href="/blog/progress-photo-poses/">same front, side and back poses</a>. For an AI read of what changed and a Year in Frames recap card, try the <a href="/tools/then-vs-now/">then vs now check</a>.</p>
           </div>
           <figure>
             <img src="/assets/progress-photo-compare/sample-comparison.webp" alt="Sample progress photos displayed side by side in the comparison tool, with before and after labels." width={1000} height={660} loading="lazy" />

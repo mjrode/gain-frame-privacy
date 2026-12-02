@@ -82,6 +82,7 @@ const itemListSchema = {
     { "@type": "ListItem", position: 23, name: "Gym Photo Privacy Editor", url: "https://gainframe.app/tools/gym-photo-privacy-editor/" },
     { "@type": "ListItem", position: 24, name: "Progress Photo Timelapse Maker", url: "https://gainframe.app/tools/progress-photo-timelapse-maker/" },
     { "@type": "ListItem", position: 25, name: "GLP-1 Body Change Check", url: "https://gainframe.app/tools/glp-1-before-and-after/" },
+    { "@type": "ListItem", position: 26, name: "Then vs Now Recap", url: "https://gainframe.app/tools/then-vs-now/" },
   ],
 };
 
@@ -555,6 +556,37 @@ export default function ToolsPage() {
                   <h3>Winter Arc Planner</h3>
                   <p className="cl-card-desc">Turn your start date into a 90-day photo plan. Get 14 check-in dates, a calendar download, and a printable checklist—free.</p>
                   <span className="cl-card-link">Plan my arc →</span>
+                </a>
+
+                <a
+                  href="/tools/then-vs-now/"
+                  className="cl-card"
+                  data-search="then vs now body transformation progress pics before after year in review fitness wrapped gym wrapped recap"
+                >
+                  <div className="cl-card-icon ic-pp">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                      <rect x="13" y="3" width="8" height="8" rx="1.5" />
+                      <rect x="3" y="13" width="8" height="8" rx="1.5" />
+                      <rect x="13" y="13" width="8" height="8" rx="1.5" />
+                    </svg>
+                  </div>
+                  <h3>Then vs Now Recap</h3>
+                  <p className="cl-card-desc">
+                    Add up to 12 progress photos for an AI read of what
+                    changed and a shareable Year in Frames card.
+                  </p>
+                  <span className="cl-card-link">Open →</span>
                 </a>
 
                 <a

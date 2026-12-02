@@ -1,0 +1,69 @@
+/* ================================================================
+   THEN VS NOW — builds on physique-rater.css (shell) and glp1-check.css
+   (two-photo engine UI). Signature color: the GainFrame red, for the
+   year-in-review feel of the Year in Frames card.
+   ================================================================ */
+
+.tv-body {
+  --pr-amber: #e84c3d;
+  --pr-amber-50: rgba(232, 76, 61, 0.10);
+  --g1-teal: #d6402f;
+  --g1-teal-50: rgba(232, 76, 61, 0.09);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------------- Photo grid ---------------- */
+
+.tv-photos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+@media (min-width: 440px) { .tv-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .tv-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tv-photo { position: relative; display: grid; gap: 6px; min-width: 0; }
+.tv-photo img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 10px; display: block; background: var(--pr-paper-2);
+}
+.tv-photo-tag {
+  position: absolute; left: 6px; top: 6px;
+  background: var(--pr-ink); color: #fff;
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+}
+.tv-photo-remove {
+  position: absolute; right: 6px; top: 6px;
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 0; background: rgba(255, 255, 255, 0.92); color: var(--pr-ink);
+  font-size: 17px; line-height: 1; cursor: pointer;
+}
+.tv-photo-date input {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  font: inherit; font-size: 13px; color: var(--pr-ink);
+  border: 1px solid var(--pr-line-2); border-radius: 8px;
+  padding: 6px 6px; background: var(--pr-paper);
+}
+.tv-add {
+  width: 100%; aspect-ratio: 3 / 4;
+  display: grid; place-content: center; justify-items: center; gap: 4px;
+  border: 1.5px dashed var(--pr-line-2); border-radius: 10px;
+  background: var(--pr-paper-2); color: var(--pr-muted);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.tv-add span { font-size: 26px; color: var(--g1-teal); line-height: 1; }
+.tv-add:hover { border-color: var(--g1-teal); }
+
+/* ---------------- Result ---------------- */
+
+.tv-card { display: grid; gap: 16px; }
+.tv-card-figure { margin: 0; }
+.tv-card-figure img {
+  width: 100%; max-width: 420px; display: block; margin: 0 auto;
+  border-radius: 14px; box-shadow: var(--pr-shadow-2);
+}
+.tv-share { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.tv-share .g1-next, .tv-share .g1-back { flex: 1 1 160px; max-width: 220px; }
+.tv-ai-loading { display: flex; align-items: center; gap: 12px; }

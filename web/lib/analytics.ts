@@ -110,6 +110,12 @@ export type AnalyticsEvent =
   | "glp1_check_completed"
   | "glp1_check_rate_limited"
   | "glp1_check_cta_click"
+  // Then vs now check
+  | "then_vs_now_requested"
+  | "then_vs_now_completed"
+  | "then_vs_now_rate_limited"
+  | "then_vs_now_card_shared"
+  | "then_vs_now_cta_click"
   // Shared ToolConversionCard events (components/ToolConversionCard.tsx):
   // impression, click, dismissal, and Android email capture, all carrying {tool,
   // placement, platform} so CTA impression → click is measurable per tool.

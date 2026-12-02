@@ -25,9 +25,12 @@ import {
   type PaceComparison,
 } from "@/lib/glp1-trials";
 import { trackToolFunnelStep } from "@/lib/tool-funnel";
+import {
+  BODY_CHANGE_FUNCTION_URL,
+  getOrCreateClientId,
+  preprocessImage,
+} from "@/lib/body-change-client";
 
-const FUNCTION_URL =
-  "https://qpctmhhnomeeyajbivne.supabase.co/functions/v1/body-change-check";
 const CTA_TOOL = "glp1_body_check";
 const CTA_CAMPAIGN = "web-glp1";
 const LB_PER_KG = 2.20462;
@@ -88,48 +91,6 @@ const PACE_LABEL: Record<PaceComparison["verdict"], string> = {
   in_line: "In line with the trial average",
   behind: "Behind the trial average",
 };
-
-function getOrCreateClientId(): string {
-  // Shared with the other photo tools; the function salts quotas per tool.
-  const KEY = "gf_tid";
-  try {
-    const existing = localStorage.getItem(KEY);
-    if (existing && /^[0-9a-f-]{36}$/i.test(existing)) return existing;
-  } catch {
-    /* localStorage may be blocked */
-  }
-  const id = crypto.randomUUID();
-  try {
-    localStorage.setItem(KEY, id);
-  } catch {
-    /* ignore */
-  }
-  return id;
-}
-
-/** Downscale to 1024px JPEG. Redrawing on a canvas also drops EXIF metadata
- * (GPS, camera) before anything leaves the browser. */
-async function preprocessImage(file: File, maxDim = 1024): Promise<string> {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new Image();
-      el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error("Couldn't read that image."));
-      el.src = url;
-    });
-    const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.width * ratio);
-    canvas.height = Math.round(img.height * ratio);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas not supported in this browser.");
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL("image/jpeg", 0.85).split(",")[1] ?? "";
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
 
 function parseNum(v: string): number | null {
   const n = Number(v.replace(",", "."));
@@ -346,7 +307,7 @@ export default function Glp1CheckClient({
         preprocessImage(before.file),
         preprocessImage(after.file),
       ]);
-      const res = await fetch(FUNCTION_URL, {
+      const res = await fetch(BODY_CHANGE_FUNCTION_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
