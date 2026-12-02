@@ -26,6 +26,40 @@ checkpoint, November 9 content again on December 10, and the January calendar on
 December 17. The chart's November measurement handoff merits another read, with 71 tool
 result sessions and three exact via-tool native arrivals at landing level.
 
+## December 2, 2026 (final): F5 killed, F6 held. All six December 1 fixes now resolved.
+
+[Briefs in the December 1 audit](2026-12-01.md). **No page was changed.**
+
+**F5 `ai-body-editor-apps-vs-real-analysis`: kill.** The `ai body editor` SERP (1,600 volume,
+**−19% yearly**) is entirely tool vendors, AI tool directories and **two Google Play
+listings**. The four results that look editorial are vendors' own blogs ranking on the free
+tool they host. GainFrame's page argues body editors are not real analysis and GainFrame has
+no editor, so the term is structurally unavailable. What the page lost was the roundup tail,
+not the head term: `best body ai` (18 clicks @ 5.6), `best ai body editor` (@ 2.3),
+`best ai for body editing` (@ 2.4) and `best app for body editing` (@ 6.1), together about 50
+searches a month where DataForSEO has data at all. **Caution for any future run:** this page
+was rewritten in the October 27 batch, immediately before the decline window, and the
+November 10 core update sits there too. Do not change it again without separating those.
+
+**F6 `best-body-scanning-measurement-apps`: hold, no repair.** The opposite picture.
+GainFrame is **the only independent editorial result** on the `body scan app` SERP, at organic
+position 6, with its cover image in the image pack, on a market **up 22% yearly**. Above it:
+a large AI Overview containing its own app roundup, four app-store listings, a PAA block, an
+images pack and a perspectives block. The 419 to 234 click decline is SERP-feature
+compression, not page quality, and the page still earns 78 clicks across 200 queries and holds
+5.3, 5.3, 4.1 and 2.2 on four scanner queries. Changing the page that owns the only editorial
+slot in order to chase positions lost to SERP furniture is the wrong trade.
+
+Logged, not proposed: that AI Overview's accuracy section cites Reddit r/loseit while its app
+list matches this article's. An extractable accuracy passage is a plausible route to a
+citation, but it is an AEO experiment for a run that can measure citations, not a repair.
+
+**Final tally for the December 1 audit: six fixes proposed, zero shipped.** F1 PostHog-side,
+F2 not real, F3 superseded by the shipped visualizer test, F4 and F5 killed on their SERPs,
+F6 held. The one genuine piece of work this week was F3, which came from a measured experiment
+result rather than from a metric anomaly. The skill now requires a live SERP brief at proposal
+time and mechanism verification before a page-level defect is asserted.
+
 ## December 2, 2026 (later): F4 killed on its live SERP
 
 [Brief in the December 1 audit](2026-12-01.md). **No change was made to
