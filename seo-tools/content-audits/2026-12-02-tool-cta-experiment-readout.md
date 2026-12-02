@@ -83,3 +83,59 @@ The limit gate still beats the result card roughly 2:1 on iOS, which is
 real and worth its own look. But the result card at 7.95% — 9.27% on the
 winning arm — is not underperforming, and the 33.4% iOS dismissal rate
 is a more interesting signal than the copy.
+
+---
+
+# Correction and close (same day, after widening the window)
+
+Everything above used a **30-day** window. The same phase had **90 days** of
+data available and I did not check it. Re-read over the current phase only,
+trailing 90 days, iOS + desktop, QA overrides excluded, 16,225 people:
+
+| Tool | Improve | Future | Leader | p |
+|---|---|---|---|---|
+| bf_from_photo | **85/1,674 = 5.1%** | 23/1,632 = 1.4% | Improve | **0.0000** |
+| body_shape_compare | 31/522 = 5.9% | **74/576 = 12.8%** | Future | **0.0001** |
+| body_fat_visualizer | 31/2,645 = 1.2% | **51/2,619 = 1.9%** | Future | **0.0231** |
+| ab_analyzer | 18/201 = 9.0% | **36/221 = 16.3%** | Future | **0.0243** |
+| ai_body_transformation | **30/839 = 3.6%** | 15/765 = 2.0% | Improve | 0.0504 |
+| physique_rater | 249/2,733 = 9.1% | 228/2,729 = 8.4% | Improve | **0.3223** |
+| six_pack_timeline | 6/31 = 19.4% | 7/50 = 14.0% | Improve | 0.5234 |
+| body_measurements | 1/27 = 3.7% | 0/21 = 0.0% | Improve | 0.3728 |
+| progress_photo_compare | 1/13 = 7.7% | 0/17 = 0.0% | Improve | 0.2448 |
+| recomp_reality_checker | 0/2 = 0.0% | 1/6 = 16.7% | Future | 0.5371 |
+
+**Two corrections to the section above.**
+
+1. **physique_rater is not a proven winner.** At 30 days it was +2.63pp,
+   p=0.0375. At 90 days in the same phase the gap falls to +0.7pp, p=0.3223 —
+   on a sample nearly 3× larger. The 30-day result was noise read at a
+   favourable moment. The pin to Improve stands as a directional pick, but the
+   p=0.0375 claim above should not be reused, and neither should the +2.63pp.
+2. **Three tools called "needs more data" were already decided**, and the
+   biggest effect on the whole experiment was missed entirely: bf_from_photo
+   at 5.1% vs 1.4%, p<0.0001 — a 3.6× difference across 3,306 people. It was
+   invisible at 30 days because that tool's card had almost no traffic in the
+   trailing month.
+
+The sitewide-tie finding is unchanged and gets stronger: five tools are now
+decided and **three want Future while two want Improve.**
+
+**The experiment is closed.** Ten tools are pinned in
+`RESOLVED_TOOL_CTA_ANGLES` — five on the data, five directional with no
+statistical support. The rest cannot resolve at their volumes
+(body_fat_visualizer, the largest remaining, needed ~31 more weeks;
+body_measurements ~2.5 years), so closing beats waiting. `body_visualizer` is
+excluded on purpose: it renders `assignedExperiment`
+(`visualizer_inline_result_v1`), which takes precedence over this map, so an
+entry would be dead config.
+
+The scheduled Slack report now returns
+`{sent: false, reason: "every tool has a settled angle"}` instead of posting an
+empty experiment each morning. Deleting a tool's line in
+`RESOLVED_TOOL_CTA_ANGLES` reopens that test and the report resumes by itself,
+with no worker change — verified both paths.
+
+**Method note for next time:** check how much history the current phase has
+before reading a window. The 30-day window came from the page/CTA review and
+I carried it over without asking whether more was available.

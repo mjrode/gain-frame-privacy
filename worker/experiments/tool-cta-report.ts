@@ -10,9 +10,16 @@ export const TOOL_CTA_EXPERIMENT_PHASE = "improve_vs_future_v4_stable_assignment
  * them on their own; this list only labels them in the message.
  */
 export const SETTLED_TOOL_ANGLES: Record<string, "improve" | "future"> = {
-  physique_rater: "improve",
+  bf_from_photo: "improve",
   body_shape_compare: "future",
+  body_fat_visualizer: "future",
   ab_analyzer: "future",
+  ai_body_transformation: "improve",
+  physique_rater: "improve",
+  six_pack_timeline: "improve",
+  body_measurements: "improve",
+  progress_photo_compare: "improve",
+  recomp_reality_checker: "future",
 };
 
 /**
@@ -300,6 +307,20 @@ export async function sendToolCtaDailyReport(
     queryWindow(env, 24 * 7),
     queryByTool(env, 24 * 7),
   ]);
+
+  // Every tool has a settled angle, so there is nothing left to compare and
+  // the queries come back empty. Stay quiet rather than posting an empty
+  // experiment every morning. Reopening a tool — by deleting its line in
+  // RESOLVED_TOOL_CTA_ANGLES — makes rows appear again and the report resumes
+  // on its own, with no change here.
+  const anyData =
+    byTool.length > 0 ||
+    daily.some((row) => row.viewers > 0) ||
+    weekly.some((row) => row.viewers > 0);
+  if (!anyData) {
+    return { sent: false, reason: "every tool has a settled angle" };
+  }
+
   const text = formatToolCtaReport({ generatedAt: now, daily, weekly, byTool });
   const response = await fetch("https://slack.com/api/chat.postMessage", {
     method: "POST",

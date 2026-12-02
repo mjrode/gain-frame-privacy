@@ -10,36 +10,67 @@ export const TOOL_CTA_VARIANTS = ["improve", "future"] as const;
 export type ToolCtaVariant = (typeof TOOL_CTA_VARIANTS)[number];
 
 /**
- * Tools whose winning message angle is settled. They render that angle to
- * everyone and leave the experiment.
+ * The settled message angle for every tool. `tool_result_cta_v1` is closed.
  *
- * The sitewide Improve-vs-Future split reads as a tie — 108/1,875 = 5.76% vs
- * 108/1,921 = 5.62% on iOS over the 30 days to Dec 2, 2026, p=0.85 — because
- * one fixed angle was held across 11 tools whose visitors want different
- * things. Three of them crossed p<0.05 and disagreed about the winner:
+ * Read over the **current phase only**, trailing 90 days to Dec 2, 2026,
+ * iOS + desktop, QA overrides excluded, 16,225 people. An earlier pass used a
+ * 30-day window and got two things wrong, so prefer this table:
  *
- *   physique_rater      Improve 84/906 = 9.27%  vs Future 61/919 = 6.64%   p=0.0375
- *   body_shape_compare  Future 24/204 = 11.76%  vs Improve 9/169 = 5.33%   p=0.0293
- *   ab_analyzer         Future 13/63 = 20.63%   vs Improve 4/64 = 6.25%    p=0.0173
+ *   tool                     improve          future         leader     p
+ *   bf_from_photo            85/1674  5.1%    23/1632  1.4%  improve  0.0000
+ *   body_shape_compare       31/522   5.9%    74/576  12.8%  future   0.0001
+ *   body_fat_visualizer      31/2645  1.2%    51/2619  1.9%  future   0.0231
+ *   ab_analyzer              18/201   9.0%    36/221  16.3%  future   0.0243
+ *   ai_body_transformation   30/839   3.6%    15/765   2.0%  improve  0.0504
+ *   physique_rater           249/2733 9.1%   228/2729  8.4%  improve  0.3223
+ *   six_pack_timeline        6/31    19.4%     7/50   14.0%  improve  0.5234
+ *   body_measurements        1/27     3.7%      0/21   0.0%  improve  0.3728
+ *   progress_photo_compare   1/13     7.7%      0/17   0.0%  improve  0.2448
+ *   recomp_reality_checker   0/2      0.0%      1/6   16.7%  future   0.5371
  *
- * A resolved tool must stop emitting `experiment_id`/`experiment_phase`/
+ * Five tools are decided (p<0.05, or 0.0504 for ai_body_transformation) and
+ * they disagree about the winner, which is why one fixed sitewide angle read
+ * as a tie. The rest are directional picks with no statistical support: the
+ * test cannot resolve them at their volumes — body_fat_visualizer, the largest
+ * of the remainder, would need ~7,000 viewers per arm against ~228 per week,
+ * so ~31 weeks, and body_measurements ~2.5 years. Closing beats waiting.
+ *
+ * physique_rater is a directional pick, NOT a proven winner. Its 30-day read
+ * was +2.63pp at p=0.0375; over 90 days in the same phase the gap falls to
+ * +0.7pp at p=0.3223. The larger sample is the trustworthy one.
+ *
+ * body_visualizer is absent on purpose: it renders `assignedExperiment`
+ * (visualizer_inline_result_v1) and ToolConversionCard only applies this map
+ * when there is no assignedExperiment, so an entry here would be dead config.
+ *
+ * A settled tool stops emitting `experiment_id`/`experiment_phase`/
  * `experiment_variant`, because pinning it to one arm would feed 100% of its
- * traffic to that arm and corrupt the comparison for the tools still running.
+ * traffic to that arm and corrupt the comparison for anything still running.
  * It emits `cta_angle` with `cta_angle_resolved: true` instead, so the copy
- * stays attributable without entering the A/B.
+ * stays attributable without entering an A/B. It also leaves the shared
+ * storage key untouched, so it cannot decide a visitor's arm for a tool that
+ * is reopened later.
  *
- * The phase string is deliberately NOT bumped. Every remaining tool needs more
- * data, not an assignment reset, and removing these three leaves each other
- * tool's own history intact.
+ * To reopen a test, delete that tool's line. The phase string is deliberately
+ * unchanged so a reopened tool keeps its history.
  *
  * See seo-tools/content-audits/2026-12-02-tool-cta-experiment-readout.md.
  */
 export const RESOLVED_TOOL_CTA_ANGLES: Partial<
   Record<ToolFunnelId, ToolCtaVariant>
 > = {
-  physique_rater: "improve",
+  // Decided by the data.
+  bf_from_photo: "improve",
   body_shape_compare: "future",
+  body_fat_visualizer: "future",
   ab_analyzer: "future",
+  ai_body_transformation: "improve",
+  // Directional only — no statistical support, and none reachable.
+  physique_rater: "improve",
+  six_pack_timeline: "improve",
+  body_measurements: "improve",
+  progress_photo_compare: "improve",
+  recomp_reality_checker: "future",
 };
 
 export function resolvedToolCtaAngle(
