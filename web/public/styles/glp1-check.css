@@ -217,3 +217,25 @@
   .g1-card { padding: 16px; }
   .g1-steps li { font-size: 12px; }
 }
+
+/* ---------------- Drug pages ---------------- */
+
+.g1-crumbs {
+  display: inline-flex; gap: 8px; align-items: center;
+  font-family: var(--pr-mono); font-size: 12px; color: var(--pr-muted);
+}
+.g1-crumbs a { color: var(--g1-teal); text-decoration: none; }
+.g1-crumbs a:hover { text-decoration: underline; }
+.g1-meta-item { display: inline-flex; align-items: center; gap: 10px; }
+.g1-table--months { min-width: 0; }
+.g1-drug-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.g1-drug-links a {
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--pr-line-2); background: var(--pr-paper);
+  color: var(--pr-ink); text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.g1-drug-links a:hover { border-color: var(--g1-teal); color: var(--g1-teal); }
+.g1-body .pr-section-inner > p + p,
+.g1-body .pr-section-inner > p + .g1-table-wrap,
+.g1-body .pr-section-inner > .g1-table-wrap + p,
+.g1-body .pr-section-inner > p + .g1-drug-links { margin-top: 12px; }
