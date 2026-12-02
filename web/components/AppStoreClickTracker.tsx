@@ -213,6 +213,9 @@ export default function AppStoreClickTracker() {
         customProductPageId,
       });
       anchor.href = attribution.href;
+      // Own keys (not experiment_*), so a card experiment on the same click
+      // keeps its properties. See lib/landing-page-test.ts.
+      const landingProperties = attribution.landingTest ?? {};
 
       if (attribution.payload) {
         // This event deliberately is not deduplicated: web_click_id must match
@@ -227,6 +230,7 @@ export default function AppStoreClickTracker() {
           ct,
           ...cardContext,
           ...experimentProperties,
+          ...landingProperties,
         });
       }
 
@@ -239,6 +243,7 @@ export default function AppStoreClickTracker() {
             ct,
             ...cardContext,
             ...experimentProperties,
+            ...landingProperties,
           },
           `${source}:${ctaContent}:${experimentVariant ?? "none"}`,
         );

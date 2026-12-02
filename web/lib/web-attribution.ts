@@ -4,6 +4,7 @@ import {
   type WebAnalyticsContext,
 } from "./analytics.ts";
 import { APP_STORE_PROVIDER_TOKEN, SITE } from "./site.ts";
+import { resolveLandingPage, type LandingAssignment } from "./landing-page-test.ts";
 
 export const APPSFLYER_ONELINK_TEMPLATE_URL =
   process.env.NEXT_PUBLIC_APPSFLYER_ONELINK_URL?.trim() ||
@@ -53,6 +54,8 @@ type BuildRuntime = {
 export type WebAttributionLink = {
   href: string;
   payload: WebAttributionPayload | null;
+  /** Set when the link took part in the `web_landing_page_v1` test. */
+  landingTest?: LandingAssignment | null;
 };
 
 function validCustomProductPageId(value: unknown): string | undefined {
@@ -74,7 +77,7 @@ function validCustomProductPageId(value: unknown): string | undefined {
  */
 export function directAppStoreUrl(options: BuildOptions): string {
   const customProductPageId = validCustomProductPageId(
-    options.customProductPageId,
+    resolveLandingPage(options.customProductPageId).pageId,
   );
   const url = new URL(SITE.appStoreUrl);
   url.searchParams.set("pt", APP_STORE_PROVIDER_TOKEN);
@@ -199,6 +202,10 @@ export function buildWebAttributionLink(
   options: BuildOptions,
   runtime: BuildRuntime = {},
 ): WebAttributionLink {
+  // Resolve the landing-page test arm once, so the direct fallback and the
+  // OneLink open the same product page and the click event reports that arm.
+  const landing = resolveLandingPage(options.customProductPageId);
+  options = { ...options, customProductPageId: landing.pageId };
   const directUrl = directAppStoreUrl(options);
   const context = runtime.context ?? getWebAnalyticsContext();
   const currentUrl = runtime.currentUrl ??
@@ -246,6 +253,7 @@ export function buildWebAttributionLink(
     return {
       href: directUrl,
       payload: null,
+      landingTest: landing.assignment,
     };
   }
 
@@ -288,7 +296,7 @@ export function buildWebAttributionLink(
     if (value) url.searchParams.set(key, value);
   }
 
-  return { href: url.toString(), payload };
+  return { href: url.toString(), payload, landingTest: landing.assignment };
 }
 
 type PageViewLinkRuntime = BuildRuntime & {
