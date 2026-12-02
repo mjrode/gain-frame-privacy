@@ -59,7 +59,7 @@ section in the same commit.
 | `mcp__dataforseo__*` (official DataForSEO remote MCP) | **Registered in Codex as `dataforseo` at `https://mcp.dataforseo.com/mcp` and authenticated with OAuth.** Cursor sessions often have **no DataForSEO tools in the MCP catalog** (confirmed 2026-08-18). At the start of a run, `GetMcpTools` with pattern `dataforseo` (Cursor) or `codex mcp get dataforseo` (Codex). If missing in Cursor, do not stall and do not backfill: GSC still runs via the service-account fallback, and **every post whose case needs volume/KD/SERP is withheld**. If Codex reports `Auth: Not logged in`, run `codex mcp login dataforseo`; on 2026-08-23 the browser authorization completed automatically. The current task's MCP catalog does **not** hot-load tools after that login, so continue in a fresh task or a fresh read-only Codex subprocess before declaring the source unavailable. If it is registered in Codex but absent, also inspect `codex mcp list` for a disabled state. Only after these repair attempts fail should the run record the source as unavailable. Never reuse prior volume/KD as current-run data | Real search volume, keyword difficulty, search intent, 12-month trend, SERP composition, competitor keyword gaps, AI Overview presence, backlinks |
 | `mcp__2676e48c-…__*` (SEO Receipts connector) | **Bound to `sc-domain:seoreceipts.com`, NOT gainframe.app** | **Nothing in this skill.** Every number it returns is a different website. Do not call it here |
 | `mcp__analytics-mcp__*` (GA4) | Available when the connector is up; this Cursor session used on-disk `analytics/raw/YYYY-MM-DD/` TSVs instead. **Stamp each file's window.** A 21-day GA4 export is not comparable to the GSC 28d/prior-28d pair (seen 2026-08-18). When the MCP tools are absent, the read-only GA4 Data API fallback works with `/Users/michael.rode/.config/gainframe/ga-mcp-key.json`, property `526084497`, scope `https://www.googleapis.com/auth/analytics.readonly`, and `/Users/michael.rode/.local/pipx/venvs/mcp-gsc/bin/python`; POST `v1beta/properties/526084497:runReport` and filter `sessionDefaultChannelGroup = Organic Search`. The raw summary key `ga4_recent_21d` can contain a 28-day window, so trust its stamped `start`, `end`, and `days`, not the legacy key name (confirmed 2026-08-29) | Organic sessions and engagement by landing page. Use as a separate behavioural layer in every decision run; never substitute it for GSC clicks |
-| PostHog (`mcp__c90fac73-…__*`) | Available, project `seoreceipts` by default — **switch to GainFrame before querying**. **The GainFrame data lives in project `357433` ("Default project", GainFrame org) and contains BOTH app and website events** — verified 2026-08-13 with `outbound_app_store_click` (671/14d), `bf_tool_*`, `physique_rater_*`, `waist_tool_calculated` all present. The 2026-08-11/12 runs recorded "zero events" — that was a wrong-scope query, not missing instrumentation. If the MCP connector only exposes render-ui, query the REST API directly: `POSTHOG_PERSONAL_API_KEY` in `~/.zshrc`, `POST us.posthog.com/api/projects/357433/query/` with a HogQLQuery (build the JSON in a python file — nested bash quoting corrupts `$pathname` escapes). Never record PostHog as unavailable without querying project 357433 via REST first | Landing-page conversion paths: tool results, email submissions, and App Store clicks. Use in every decision run when available |
+| PostHog, configured read-only connection | **GainFrame project `357433` at `https://us.posthog.com`, app and website events together.** Prefer the project-scoped read-only `posthog` MCP. Otherwise use authenticated read-only REST/HogQL with the existing personal API credential, privately resolved from `POSTHOG_PERSONAL_API_KEY` or the GainFrame project's `.mcp.json`. Do not start with the bundled OAuth connector, use an ingestion token, or ask for reauthentication based on that connector. Attempt the actual read-only connection before declaring access unavailable. Use bounded aggregates and project-scoped flag reads; never print credentials or export individual event/customer payloads | Landing-page conversion paths, tool results, email submissions, App Store clicks, and experiment integrity. Verified working September 9 |
 | `seo-tools/content-inventory.mjs` | **Working.** No network, no model | Every local fact: link graph, orphans, cannibalization, freshness, Quick Answer lengths |
 
 ### Conversion preview checks, November 16
@@ -131,6 +131,9 @@ Use a verified current app build for screenshot treatments. Show both variants i
 - Build the recent-post inspection list from `content-inventory.mjs`'s
   `posts[].published`. Many posts put `datePublished` only in JSON-LD; a grep
   for a top-level YAML `datePublished:` silently omitted the September 29 batch.
+  Cross-check new files in Git and read their frontmatter when the inventory
+  omits a date. On November 18 the inventory missed the November 11 founder
+  post because its JSON-LD uses whitespace after the date field's colon.
 - URL Inspection can return HTTP 500 `Internal error encountered.` for an
   indexed URL. Retry those failed reads up to twice, separately from successful
   inspections. On October 6 all six transient failures recovered (one needed
@@ -150,6 +153,18 @@ Use a verified current app build for screenshot treatments. Show both variants i
 - A live SERP can supersede database/gap ownership: September 29 `hume vs inbody` returned GainFrame's existing Hume review at organic #2, so the new sibling was rejected. Archive the exact live result and preserve the current owner.
 
 ### Source and execution checks verified 2026-09-16
+
+- September 19 attribution diagnosis: all 195 native web resolutions in the
+  September 1–19 snapshot carried `<redacted-id>` as the click key. Nonempty
+  keys alone do not prove valid attribution, and zero exact joins did not mean
+  zero AppsFlyer delivery. The native privacy-boundary and SwiftUI forwarding
+  repair is tested locally (39 tests), pending release; check actual rollout
+  before treating it as live. Schema 2 preserves bounded anonymous join IDs.
+  `web_attribution_recovered` restores legacy first touch on upgrade; its event
+  time is not an install time. Keep recoveries separate from new resolutions.
+  The AppsFlyer-hosted AASA was also empty; dashboard repair and physical-device
+  direct/QR validation remain outstanding. Receipts:
+  `analytics/raw/2026-09-19/attribution-fix/`.
 
 - Use GainFrame's configured read-only PostHog project `357433` connection,
   not a bundled OAuth connector or a different project's default scope.
@@ -178,6 +193,67 @@ Use a verified current app build for screenshot treatments. Show both variants i
   an external node_modules symlink, so use a temporary lockfile install and
   remove the temporary build after verification. GitHub check-runs expose
   Workers build progress; `wrangler builds` is not a supported command.
+
+### Additional source checks verified 2026-09-09
+
+September 11 readout checks:
+- PostHog project timestamps return America/New_York offsets. Compare a UTC deployment
+  instant with an explicitly zoned expression such as
+  `toDateTime('2026-09-09 13:11:42', 'UTC')`; an unzoned string silently starts the
+  cohort four hours late during daylight saving time. Keep complete-day cutoffs and
+  source time zones stated separately.
+- Use distinct person-session groups for session crossover. Summing groups that still
+  contain variant doubles crossover sessions. Pool platforms with a separate unique-person
+  query rather than assuming platform subtotals cannot overlap.
+- Cross-check AI-cited pages against `inventory.posts[].quickAnswerWords`, not only
+  `quickAnswerIssues`: `body-fat-from-photo-app` has zero Quick Answer words but its
+  `Deep Dive` category excludes it from the latter list. It is an informational SEO
+  page, so this classification must not silently exempt it from an extraction review.
+- RevenueCat's final-anchor conversion interval became available on September 11 while
+  realized-LTV intervals remained unavailable. Check availability per metric and do not
+  reuse a previous blanket "insufficient data" statement. Day 28 of enrollment is not
+  a fully mature D28 cohort for every customer.
+
+- RevenueCat's configured read-only v2 credential can read
+  `GET /v2/projects/{project_id}/experiments`,
+  `GET /v2/projects/{project_id}/experiments/{experiment_id}`, and
+  `GET /v2/projects/{project_id}/experiments/{experiment_id}/results`.
+  The results contain per-arm enrollment, conversion, realized LTV, MRR, churn,
+  refunds, and statistical-availability fields. The sibling `/metrics` route
+  returns 404. Do not repeat the older claim that per-arm results require a
+  dashboard export. Resolve the existing credential privately using the
+  RevenueCat skill; never substitute PostHog offer-load proxies for these results.
+- Reconcile campaign routing with Apple state, not only the local experiment
+  registry. On September 9 the physique CPP was still `PREPARE_FOR_SUBMISSION`
+  in Apple's API, but the photo-estimator and physique-rater clients already
+  passed its ID and campaign, and the campaign had web clicks since August 24.
+  The shared transformation client also passed the CPP ID in measurements mode
+  under its separate campaign; search all call sites when reconciling routing. A campaign-labeled app
+  arrival does not prove the approved custom creative was shown.
+- A 25,000-row GSC query or query-by-page result needs pagination with
+  `startRow=25000` before analyzing the zero-click tail. The September 9 run
+  returned another 548 queries and 7,257 query-by-page rows. Keep raw URLs
+  distinct or aggregate clicks/impressions and impression-weighted position
+  when normalizing trailing slashes; never let a one-impression alias overwrite
+  its canonical page's metrics.
+- Confirm actual gallery slugs from `web/lib/body-fat-gallery.ts` before URL
+  inspection. The valid male examples are `8-percent-body-fat-male` and
+  `30-percent-body-fat-male`; fabricated shorthand URLs report unknown and
+  must not enter the coverage denominator.
+
+**When a PostHog event series drops to exactly zero while sibling events from the same
+`track()` call keep arriving, check GA4 before looking for a website bug.** `track()` feeds
+GA4 and PostHog with no per-event routing, so GA4 is the control. On 2026-12-02 three blog CTA
+events read as dead in PostHog for seven days while GA4 showed all of them at full volume; the
+cause was PostHog-side ingestion, and the read-only credential returns 403 on
+`ingestion_warnings/`.
+
+**Probing a CTA in the browser:** query `[data-blog-cta-slug]`, which is present whether or
+not an assignment exists. `[data-experiment-variant]` is undefined when `assignment` is null,
+and card class names are CSS-module hashed, so neither is a presence check. Wait for layout
+before scrolling and assert the resulting `window.scrollY`; a `scrollTo` issued too early
+clamps to 0 and looks exactly like a missing card. To drive a React controlled input, use the
+native value setter before dispatching `input`.
 
 The most common way to waste a run is to call the SEO Receipts connector, get clean-looking data,
 and write an entire audit about someone else's website. Check the property name on every
@@ -318,6 +394,31 @@ reported limitation, not permission to invent a conversion story.
    `outbound_app_store_click` by `$pathname` and `$referring_domain` (or equivalent). On 2026-08-18
    a homepage Reddit/`$direct` surge landed in the same window as an Aug 17 tool card; tool-path
    store clicks were flat at ~11/day. Credit the path that actually moved.
+7. **CTA reviews must read the current experiment contracts and deployment history first.**
+   `web/docs/cta-tracking.md` and `web/docs/blog-cta-experiment.md` define phase IDs, exclusions,
+   exposure rules, sample commitments, and guardrails. Never pool earlier phases or interpret
+   a before/after redesign as a randomized result. Record visual changes made during a phase.
+8. **Check assignment integrity before declaring a winner.** As of September 11, 2026, the owner explicitly removed website consent gating: production analytics starts on page load. Active phases are `improve_vs_future_v4_stable_assignment` and `sticky_vs_editorial_inline_v2_stable_assignment`, starting 13:24:54 UTC. Read `web/docs/cta-tracking.md`; do not reintroduce a consent workflow or pool prior phases. Next 16.2.4 invokes inline Script.onReady before executing the script; the PostHog queue flush must run in a microtask after bootstrap. The installed-loader regression and live assignment-event check pass after patch `9f41dc00`. Count distinct variants per
+   `distinct_id` and per visitor/session using non-forced exposure events; match clickers to
+   an earlier exposure. On 2026-09-04, 71/772 tool viewers and 11/275 blog viewers had multiple
+   variants. A local reproduction showed a pending-consent assignment could overwrite an
+   existing saved assignment after consent restoration. Treat contaminated arms as descriptive;
+   first-exposure sensitivity is not a replacement for fixing assignment and collecting clean data.
+   Blog material-exposure counts also differ by placement: they are not assignment counts.
+   Track assignment separately before using the exposed-visitor CTR to infer total conversion lift.
+9. **Split device eligibility and event schemas.** On 2026-09-04, 28-day App Store events fell
+   15.6% while iOS events rose 10.7%; Android store events fell from 367 to 108. Never label the
+   unsegmented decline an iPhone conversion loss. Experiment CTA events use `platform`, but
+   `web_download_clicked` and `outbound_app_store_click` have `$os` and no `platform` field.
+   Reusing `platform IN ('ios','desktop')` on those downstream events falsely returns zero.
+10. **Verify downstream joins rather than assuming attribution is absent.** GainFrame emits
+    `web_attribution_resolved` with `web_click_id`, `campaign`, `cta`, and `download_page`;
+    the `web_campaign`/`web_cta` names are RevenueCat attributes, not these event properties.
+    Join consented web clicks by click ID and require a real matched key before counting a
+    later purchase. HogQL left joins may fill unmatched fields with default values instead of
+    null; `IS NOT NULL` alone produced a false purchaser for every zero-match arm on Sep 4.
+    Zero linked arrivals from a young test does not prove zero installs, and QR scans need
+    campaign attribution because they do not emit the desktop anchor-click event.
 
 ## Phase 2 — Layer on DataForSEO market data
 
@@ -436,6 +537,15 @@ available anywhere in the toolchain. Run it against the known set:
 `leanlens.ai`, `joinskor.com`, `spren.com`, `zozofit.com`, `trackbod.com`, plus anything
 `dataforseo_labs_google_competitors_domain` surfaces that the competitor profiles in
 `seo-tools/competitor-research/` do not already cover.
+
+As of 2026-09-02, the official remote MCP schema advertises `order_by` for
+`dataforseo_labs_google_competitors_domain`, but the endpoint rejects it with
+`Invalid Field: 'order_by' (40501)`. Omit `order_by` and use the endpoint's default relevance
+order. This quirk does not affect `google_domain_intersection`, whose documented ordering still
+works. The same remote MCP also advertises `filters` for
+`dataforseo_labs_google_domain_intersection` but rejects that field with the same 40501 error.
+For gap sweeps, omit `filters`, keep the returned limit small, and post-process volume and rank
+locally.
 
 Cross-check any new competitor against `$competitor-scan` before writing about it, and against the
 LeanLens and Specimen watch notes — LeanLens cloned this blog title-for-title in May 2026, so a
@@ -638,6 +748,23 @@ inventing a pairing.
 Apply the same standard to every other fix type: name the page, name the defect, name the
 replacement. A Quick Answer fix names the slug and its current word count. A cannibalization fix
 names both slugs, the overlap score, and says which page absorbs which.
+
+**A fix whose case depends on the SERP carries its live brief at proposal time, not at
+execution.** A retarget, a retitle, or any "why doesn't this page rank" repair is a SERP
+claim, and it cannot be ranked against other fixes until you have looked at the results. On
+2026-12-01 F4 proposed retargeting `/blog/dexa-scan-cost/` on a 12,100-volume, KD-4, +49%
+head term with the brief deferred to execution; the brief pulled on 2026-12-02 showed six of
+nine organic results were MDsave city pages with no editorial result in the top 10, and the
+fix was killed. Pulling it a day earlier would have saved the proposal. A page sitting at
+position 30+ on a high-volume term is a SERP-shape question first and an on-page question
+second.
+
+**Verify the mechanism before proposing a page-level defect.** Three of the six fixes proposed
+on 2026-12-01 dissolved on verification: one was a PostHog ingestion drop rather than a
+website bug (GA4 had every event), one was a probe error rather than a missing CTA, and one
+was an unwinnable SERP. Each was inferred from a metric without checking the thing the metric
+was supposed to indicate. A metric establishes that something is worth looking at; it does not
+establish what is wrong.
 
 **Cross-reference fixes against the AI Overview citation list from Phase 2b before ranking them.**
 A page Google already cites at rank 1 that is missing its Quick Answer block is the highest-value
@@ -925,6 +1052,12 @@ Corrections recorded this way so far:
 | 2026-08-18 | On-disk GA4 TSVs used a 21d window next to GSC 28d | Data sources GA4 row |
 | 2026-08-29 | GA4 MCP tools were absent, the on-disk summary retained a misleading `ga4_recent_21d` key for a 28-day range, and the documented GSC fallback interpreter no longer matched the installed dependency | Data sources GSC and GA4 rows — exact pipx interpreter plus direct GA4 Data API fallback and stamped-window rule |
 | 2026-08-30 | The strict slug validator passed an unquoted colon in a plain frontmatter description; `generate-blog-grid.mjs` then rejected it as an incomplete YAML mapping pair | Phase 7 — quote colon-bearing frontmatter strings and retain the full build gate |
+| 2026-09-02 | `google_competitors_domain` advertised `order_by`, but the live remote MCP rejected the field with error 40501 | Phase 2d — omit `order_by` and use default relevance order |
+| 2026-09-02 | `google_domain_intersection` advertised `filters`, but the live remote MCP rejected the field with error 40501 | Phase 2d — omit `filters` and narrow volume/rank locally |
+| 2026-12-02 | A retarget was proposed on volume and difficulty with its mandatory live SERP brief deferred to execution; the brief then killed it (six of nine results were marketplace city pages) | Phase 5 §4 — SERP-dependent fixes carry the brief at proposal time |
+| 2026-12-02 | Three of six proposed fixes dissolved on verification, each inferred from a metric without checking the mechanism | Phase 5 §4 — verify the mechanism before proposing a page-level defect |
+| 2026-12-02 | A PostHog event series dropping to exactly zero was read as a website regression; GA4, fed by the same `track()` call, showed every event arriving normally | Data sources — cross-check GA4 before diagnosing a PostHog gap as a site bug |
+| 2026-12-02 | A browser probe used an attribute absent without an assignment plus CSS-module class guesses, and a `scrollTo` issued before layout clamped to 0, together producing a false "no CTA renders" finding | Data sources — probe `[data-blog-cta-slug]` after an explicit wait and assert `window.scrollY` |
 
 ## Guardrails
 

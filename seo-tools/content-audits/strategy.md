@@ -26,6 +26,33 @@ checkpoint, November 9 content again on December 10, and the January calendar on
 December 17. The chart's November measurement handoff merits another read, with 71 tool
 result sessions and three exact via-tool native arrivals at landing level.
 
+## December 2, 2026 (later): F4 killed on its live SERP
+
+[Brief in the December 1 audit](2026-12-01.md). **No change was made to
+`/blog/dexa-scan-cost/`.** The head term is 12,100 volume, KD 4 and +49% yearly, which is why
+it was proposed, but the live US SERP is **six MDsave city pages out of nine organic results**,
+plus Sidecar Health's Utah cost page and two providers, with an AI Overview on top, a PAA
+block entirely about bone density and insurance, and related searches that are explicitly
+geographic. **No editorial result appears in the top 10**, and BodySpec, a national provider,
+sits at 30. GainFrame has no local inventory, no per-city prices and no insurance coverage, so
+position 31 is the right position for an editorial page here, not a defect.
+
+The fitness-intent long tail does not rescue it: 20 to 320 searches a term, with
+`dexa scan body fat cost` down 66% quarterly and `dexa body composition scan cost` down 76%.
+`dexa scan near me cost` (320) carries the same geographic intent. The page itself earned
+**30 queries and zero clicks** across its settled window at positions 13 to 49, while
+`dexa-scan-alternative` holds **position 4.0** and `bodyspec-review` **position 8.0** on dexa
+queries. Those two are the site's real dexa assets.
+
+Left alone deliberately. Revisit a possible 301 into `dexa-scan-alternative` at the 90-day
+mark (about **2027-01-25**) as its own decision, after confirming shared queries.
+
+**Three of the six December 1 fixes have now dissolved under verification** (F1 PostHog-side,
+F2 not real, F4 killed on its SERP). The common cause: that audit inferred page-level defects
+from metrics without verifying the mechanism, and deferred F4's mandatory SERP brief to
+execution. The skill now requires the brief at proposal time for any fix whose case depends on
+one.
+
 ## December 2, 2026: F1 and F2 withdrawn, F3 shipped
 
 [Execution receipt](2026-12-02-execution.md) · [contract](../../web/docs/cta-tracking.md).
