@@ -49,6 +49,18 @@ no blog CTA decision is actually blocked. PostHog remains correct for `viewed` a
 Whenever a PostHog event series drops to exactly zero while sibling events from the same
 `track()` call continue, check GA4 for the same event name before looking for a website bug.
 
+**The desktop sticky CTA is not broken.** Checked 2026-12-02 on three cohort articles at
+1024x768, 1440x900 and 1280x720: each renders `data-blog-cta-placement="sticky"` with
+`data-experiment-variant="sticky_control"`. 1280x720 is the aspect ratio of the October 27
+width-percentage defect, so that repair is verified in production rather than merely present
+in the bundle.
+
+When probing the blog CTA in a browser, query **`[data-blog-cta-slug]`**, which is set whether
+or not an assignment exists. `[data-experiment-variant]` is `undefined` when `assignment` is
+null, and the card's own class names are CSS-module hashed, so neither is a reliable presence
+check. Wait for layout before scrolling and assert the resulting `window.scrollY`: a
+`scrollTo` issued too early silently clamps to 0 and looks like a missing card.
+
 **Do not "fix" `body_visualizer_bridge_viewed`.** Its 1.68 events per person is by design: four
 distinct surfaces, each already deduplicated to about one per person per tab session
 (`main_cta` 1.14, `walkthrough` 1.04, `result_cta` 1.01, `video` 1.02). Collapsing it would

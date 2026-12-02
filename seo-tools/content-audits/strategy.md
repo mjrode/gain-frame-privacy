@@ -51,9 +51,12 @@ strings, all cohort slugs and every rollout marker present in the live bundle), 
 assigns: a 375px viewport renders `data-experiment-variant="sticky_control"`. **The cause is
 not isolated.** It coincides with the Nov 25 02:34 UTC release but nothing in that diff touches
 the path. The blog experiment has had no denominator for seven days, so the November 18
-placement figures cannot be extended past November 24. A second defect: a cohort article at
-desktop width renders no CTA at all scrolled to 1,612px, and this is not the original Oct 27
-width-percentage bug, whose height-based fix is present in the bundle.
+placement figures cannot be extended past November 24. **Correction (Dec 2):** the reported desktop
+no-render defect was **not real**. The sticky CTA renders on three cohort articles at
+1024x768, 1440x900 and 1280x720, the last being the original Oct 27 aspect ratio, so that fix
+is confirmed working. The false reading came from probing `[data-experiment-variant]` (absent
+when `assignment` is null) and from a `scrollTo` issued before layout finished. Probe
+`[data-blog-cta-slug]` after an explicit wait.
 
 **Settled: the roundup-batch strategy does not pay.** The October 27 cohort finished its full
 28 days (Oct 28 to Nov 24) at **170 clicks / 15,376 impressions, CTR 1.11%**, with three of
@@ -78,7 +81,7 @@ searches. Stats pages remain frozen (−18% to −41% yearly).
 on a term down 55% yearly, with `body visualizer 3d` down 64% quarterly.
 
 **Proposed, pending selection.** F1 restore blog CTA assignment telemetry plus a regression
-check. F2 make the desktop blog CTA render. F3 test the inline-result ask on the Body
+check. F2 withdrawn Dec 2, the defect was not real. F3 test the inline-result ask on the Body
 Visualizer under a new phase, the one thing the four-way never tested and the estimator's
 proven pattern, on 10× the traffic. F4 retarget `/blog/dexa-scan-cost/` (12,100 vol, KD 4,
 +49% yearly, settled at position 31.2 with 757 impressions and **zero** clicks). F5 recover the
