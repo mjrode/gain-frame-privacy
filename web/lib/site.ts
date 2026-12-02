@@ -65,6 +65,7 @@ export function campaignForPath(pathname: string): string {
   if (p.startsWith("/tools/progress-photo-compare")) {
     return "web-photo-compare";
   }
+  if (p.startsWith("/tools/glp-1-before-and-after")) return "web-glp1";
   if (p.startsWith("/tools/recomp-reality-checker")) {
     return "web-recomp-checker";
   }

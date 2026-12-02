@@ -105,6 +105,11 @@ export type AnalyticsEvent =
   | "physique_rater_scored"
   | "physique_rater_rate_limited"
   | "physique_rater_cta_click"
+  // GLP-1 body change check
+  | "glp1_check_requested"
+  | "glp1_check_completed"
+  | "glp1_check_rate_limited"
+  | "glp1_check_cta_click"
   // Shared ToolConversionCard events (components/ToolConversionCard.tsx):
   // impression, click, dismissal, and Android email capture, all carrying {tool,
   // placement, platform} so CTA impression → click is measurable per tool.

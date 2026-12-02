@@ -165,6 +165,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE.url}/tools/glp-1-before-and-after/`,
+      lastModified: "2026-12-02",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE.url}/tools/recomp-reality-checker/`,
       lastModified: today(),
       changeFrequency: "monthly",

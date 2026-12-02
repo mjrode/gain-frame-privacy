@@ -81,6 +81,7 @@ const itemListSchema = {
     { "@type": "ListItem", position: 22, name: "Winter Arc Planner", url: "https://gainframe.app/tools/winter-arc-planner/" },
     { "@type": "ListItem", position: 23, name: "Gym Photo Privacy Editor", url: "https://gainframe.app/tools/gym-photo-privacy-editor/" },
     { "@type": "ListItem", position: 24, name: "Progress Photo Timelapse Maker", url: "https://gainframe.app/tools/progress-photo-timelapse-maker/" },
+    { "@type": "ListItem", position: 25, name: "GLP-1 Body Change Check", url: "https://gainframe.app/tools/glp-1-before-and-after/" },
   ],
 };
 
@@ -554,6 +555,37 @@ export default function ToolsPage() {
                   <h3>Winter Arc Planner</h3>
                   <p className="cl-card-desc">Turn your start date into a 90-day photo plan. Get 14 check-in dates, a calendar download, and a printable checklist—free.</p>
                   <span className="cl-card-link">Plan my arc →</span>
+                </a>
+
+                <a
+                  href="/tools/glp-1-before-and-after/"
+                  className="cl-card"
+                  data-search="glp-1 glp1 ozempic wegovy mounjaro zepbound semaglutide tirzepatide before after muscle loss weight loss photo"
+                >
+                  <div className="cl-card-icon ic-pp">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect x="2" y="5" width="9" height="14" rx="2" />
+                      <rect x="13" y="5" width="9" height="14" rx="2" />
+                      <path d="M6.5 9v6M17.5 10v4" />
+                    </svg>
+                  </div>
+                  <h3>GLP-1 Body Change Check</h3>
+                  <p className="cl-card-desc">
+                    Before and now photos on Ozempic, Wegovy, Mounjaro or
+                    Zepbound: your pace vs. the trials, and whether you&apos;re
+                    keeping muscle.
+                  </p>
+                  <span className="cl-card-link">Open →</span>
                 </a>
 
                 <a
