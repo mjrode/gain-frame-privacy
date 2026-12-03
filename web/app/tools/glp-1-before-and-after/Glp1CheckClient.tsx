@@ -109,8 +109,24 @@ function PhotoSlot({
   onPick: (file: File) => void;
 }) {
   const ref = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
   return (
-    <button type="button" className="g1-slot" onClick={() => ref.current?.click()}>
+    <button
+      type="button"
+      className={`g1-slot${photo ? " has-photo" : ""}${over ? " is-over" : ""}`}
+      onClick={() => ref.current?.click()}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        const f = e.dataTransfer.files?.[0];
+        if (f) onPick(f);
+      }}
+    >
       <input
         ref={ref}
         type="file"
@@ -123,14 +139,16 @@ function PhotoSlot({
         }}
       />
       {photo ? (
-        <img className="g1-slot-img" src={photo.url} alt={`${label} photo`} />
+        <img key={photo.url} className="g1-slot-img" src={photo.url} alt={`${label} photo`} />
       ) : (
         <span className="g1-slot-empty" aria-hidden>
-          +
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
         </span>
       )}
       <span className="g1-slot-label">{label}</span>
-      <span className="g1-slot-hint">{photo ? "Tap to change" : hint}</span>
+      <span className="g1-slot-hint">{photo ? "Tap to change" : over ? "Drop it here" : hint}</span>
     </button>
   );
 }
@@ -196,8 +214,12 @@ function PaceChart({ trials, pace }: { trials: Glp1Trial[]; pace: PaceComparison
         for (let w = 0; w <= t.endpointWeeks; w += 2) pts.push(`${x(w)},${y(trialPctAtWeek(t, w))}`);
         return (
           <g key={t.name}>
-            <polyline className={`g1-chart-line g1-chart-line--${i}`} points={pts.join(" ")} />
-            <text className={`g1-chart-label g1-chart-label--${i}`} x={x(t.endpointWeeks) - 2}
+            <polyline
+              className={`g1-chart-line g1-chart-line--${i}${i === 0 ? " g1-draw" : " g1-fade"}`}
+              pathLength={i === 0 ? 1 : undefined}
+              points={pts.join(" ")}
+            />
+            <text className={`g1-chart-label g1-chart-label--${i} g1-fade g1-fade--late`} x={x(t.endpointWeeks) - 2}
               y={y(t.endpointPct) + (i === 0 ? -6 : 14)} textAnchor="end">
               {t.name}
             </text>
@@ -205,7 +227,8 @@ function PaceChart({ trials, pace }: { trials: Glp1Trial[]; pace: PaceComparison
         );
       })}
       {user.userPct > -24 && (
-        <g>
+        <g className="g1-you">
+          <circle className="g1-chart-you-ring" cx={x(user.weeks)} cy={y(user.userPct)} r={5.5} />
           <circle className="g1-chart-you" cx={x(user.weeks)} cy={y(user.userPct)} r={5.5} />
           <text className="g1-chart-you-label" x={x(user.weeks) + 8} y={y(user.userPct) + 4}>
             You
@@ -248,7 +271,7 @@ export default function Glp1CheckClient({
 
   useEffect(() => {
     if (stage.kind !== "processing") return;
-    const t = setInterval(() => setMsgIdx((i) => (i + 1) % PROCESSING_MESSAGES.length), 1800);
+    const t = setInterval(() => setMsgIdx((i) => Math.min(i + 1, PROCESSING_MESSAGES.length - 1)), 1500);
     return () => clearInterval(t);
   }, [stage.kind]);
 
@@ -263,12 +286,15 @@ export default function Glp1CheckClient({
     };
   }, [after]);
 
+  function markStarted(trigger: "medication_selected" | "photo_selected") {
+    if (started.current) return;
+    started.current = true;
+    trackToolFunnelStep(CTA_TOOL, "started", { input_mode: "photo", start_trigger: trigger });
+  }
+
   function pick(which: "before" | "after", file: File) {
     if (!file.type.startsWith("image/")) return;
-    if (!started.current) {
-      started.current = true;
-      trackToolFunnelStep(CTA_TOOL, "started", { input_mode: "photo", start_trigger: "photo_selected" });
-    }
+    markStarted("photo_selected");
     const photo = { file, url: URL.createObjectURL(file) };
     if (which === "before") setBefore(photo);
     else setAfter(photo);
@@ -368,11 +394,17 @@ export default function Glp1CheckClient({
       <div className="pr-card g1-card">
         <div className="g1-processing">
           <div className="g1-processing-pair">
-            {before && <img src={before.url} alt="" />}
-            {after && <img src={after.url} alt="" />}
+            {before && <span><img src={before.url} alt="" /></span>}
+            {after && <span><img src={after.url} alt="" /></span>}
           </div>
-          <span className="pr-spinner" aria-hidden />
-          <p className="pr-processing-msg">{PROCESSING_MESSAGES[msgIdx]}…</p>
+          <ol className="g1-processing-steps" aria-hidden>
+            {PROCESSING_MESSAGES.map((m, i) => (
+              <li key={m} className={i < msgIdx ? "is-done" : i === msgIdx ? "is-current" : ""} />
+            ))}
+          </ol>
+          <p key={msgIdx} className="pr-processing-msg g1-processing-msg" role="status">
+            {PROCESSING_MESSAGES[msgIdx]}…
+          </p>
         </div>
       </div>
     );
@@ -432,22 +464,37 @@ export default function Glp1CheckClient({
     );
   }
 
-  const step1Ready = before !== null && after !== null;
-  const step2Ready = medication !== null && duration !== null;
+  const photosReady = before !== null && after !== null;
+  const medReady = medication !== null && duration !== null;
   const step3Ready = weightsValid && adult === true;
 
   return (
     <div className="pr-card g1-card">
       <ol className="g1-steps" aria-label="Steps">
-        {["Photos", "Medication", "You"].map((label, i) => (
-          <li key={label} className={step === i + 1 ? "is-current" : step > i + 1 ? "is-done" : ""}>
-            <span>{i + 1}</span>
-            {label}
+        {["Medication", "Photos", "You"].map((label, i) => (
+          <li key={label} className={step === i + 1 ? "is-current" : step > i + 1 ? "is-done" : ""}
+            aria-current={step === i + 1 ? "step" : undefined}>
+            {step > i + 1 ? (
+              <button type="button" onClick={() => setStep((i + 1) as 1 | 2 | 3)} aria-label={`Back to ${label}`}>
+                <span>
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2"
+                    strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                </span>
+                {label}
+              </button>
+            ) : (
+              <>
+                <span>{i + 1}</span>
+                {label}
+              </>
+            )}
           </li>
         ))}
       </ol>
 
-      {step === 1 && (
+      {step === 2 && (
         <div className="g1-panel">
           <h2 className="g1-panel-title">Add a before photo and a now photo</h2>
           <div className="g1-slots">
@@ -458,13 +505,18 @@ export default function Glp1CheckClient({
             Same pose in both if you can: front-facing, good light, gym clothes. Photos are resized in
             your browser, sent for the analysis and never stored.
           </p>
-          <button type="button" className="g1-next" disabled={!step1Ready} onClick={() => setStep(2)}>
-            Next: your medication
-          </button>
+          <div className="g1-nav">
+            <button type="button" className="g1-back" onClick={() => setStep(1)}>
+              Back
+            </button>
+            <button type="button" className="g1-next" disabled={!photosReady} onClick={() => setStep(3)}>
+              Next: about you
+            </button>
+          </div>
         </div>
       )}
 
-      {step === 2 && (
+      {step === 1 && (
         <div className="g1-panel">
           <h2 className="g1-panel-title">Which medication are you on?</h2>
           <div className="g1-meds" role="group" aria-label="Medication">
@@ -474,7 +526,10 @@ export default function Glp1CheckClient({
                 type="button"
                 className={`g1-med${medication === m.id ? " is-active" : ""}`}
                 aria-pressed={medication === m.id}
-                onClick={() => setMedication(m.id)}
+                onClick={() => {
+                  markStarted("medication_selected");
+                  setMedication(m.id);
+                }}
               >
                 <strong>{m.label}</strong>
                 <span>{m.subtitle}</span>
@@ -482,14 +537,9 @@ export default function Glp1CheckClient({
             ))}
           </div>
           <Chips label="How long have you been on it?" value={duration} options={DURATION_BUCKETS} onChange={setDuration} />
-          <div className="g1-nav">
-            <button type="button" className="g1-back" onClick={() => setStep(1)}>
-              Back
-            </button>
-            <button type="button" className="g1-next" disabled={!step2Ready} onClick={() => setStep(3)}>
-              Next: about you
-            </button>
-          </div>
+          <button type="button" className="g1-next" disabled={!medReady} onClick={() => setStep(2)}>
+            Next: your photos
+          </button>
         </div>
       )}
 

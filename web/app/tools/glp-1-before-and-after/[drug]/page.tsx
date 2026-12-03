@@ -10,6 +10,7 @@ import {
   type Glp1DrugSlug,
 } from "@/lib/glp1-drug-pages";
 import Glp1CheckClient from "../Glp1CheckClient";
+import Glp1SamplePreview from "../Glp1SamplePreview";
 
 const HUB_PATH = "/tools/glp-1-before-and-after/";
 
@@ -115,7 +116,8 @@ export default async function Glp1DrugPageRoute({
       <div className="pr-body g1-body">
         <BlogNav />
 
-        <section className="pr-hero">
+        <div className="g1-top">
+        <section className="pr-hero g1-top-text">
           <div className="pr-hero-inner">
             <nav className="g1-crumbs" aria-label="Breadcrumb">
               <a href={HUB_PATH}>GLP-1 before and after</a>
@@ -139,12 +141,20 @@ export default async function Glp1DrugPageRoute({
           </div>
         </section>
 
-        <main className="pr-main">
+        <main className="pr-main g1-top-tool">
           <Glp1CheckClient
             initialMedication={page.preselect}
             moleculeFilter={page.preselect ? null : page.molecule}
           />
         </main>
+
+        <aside className="g1-top-sample" aria-label="Example result">
+          <Glp1SamplePreview
+            molecule={page.molecule === "tirzepatide" ? "tirzepatide" : "semaglutide"}
+            label={page.name}
+          />
+        </aside>
+        </div>
 
         <section className="pr-section" aria-labelledby="about-drug">
           <div className="pr-section-inner">

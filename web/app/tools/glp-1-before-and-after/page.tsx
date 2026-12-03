@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { GLP1_TRIALS, trialPctAtWeek } from "@/lib/glp1-trials";
 import { GLP1_DRUG_PAGES, GLP1_DRUG_SLUGS } from "@/lib/glp1-drug-pages";
 import Glp1CheckClient from "./Glp1CheckClient";
+import Glp1SamplePreview from "./Glp1SamplePreview";
 
 const PAGE_PATH = "/tools/glp-1-before-and-after/";
 const PAGE_URL = `${SITE.url}${PAGE_PATH}`;
@@ -71,7 +72,7 @@ const FAQS = [
   },
   {
     q: "How does the GLP-1 before and after check work?",
-    a: "You add a before photo and a recent photo, pick your medication and how long you've been on it, and enter your starting and current weight. Your weight change is compared with the published trial average for that drug at the same point. An AI model compares the two photos for visible fat change and whether muscle shape held up, then suggests three training and nutrition steps.",
+    a: "You pick your medication and how long you've been on it, add a before photo and a recent photo, and enter your starting and current weight. Your weight change is compared with the published trial average for that drug at the same point. An AI model compares the two photos for visible fat change and whether muscle shape held up, then suggests three training and nutrition steps.",
   },
   {
     q: "Does it work for compounded semaglutide or tirzepatide?",
@@ -138,7 +139,8 @@ export default function Glp1BeforeAfterPage() {
       <div className="pr-body g1-body">
         <BlogNav />
 
-        <section className="pr-hero">
+        <div className="g1-top">
+        <section className="pr-hero g1-top-text">
           <div className="pr-hero-inner">
             <span className="pr-eyebrow">
               <span className="dot" aria-hidden />
@@ -148,7 +150,7 @@ export default function Glp1BeforeAfterPage() {
               GLP-1 before and after: <span className="accent">are you losing fat or muscle?</span>
             </h1>
             <p className="pr-hero-sub">
-              Add a before photo and a now photo, pick your medication, and see how your pace compares with the
+              Pick your medication, add a before photo and a now photo, and see how your pace compares with the
               clinical trials, whether you&apos;re keeping muscle, and what to do next.
             </p>
             <div className="pr-hero-meta">
@@ -159,9 +161,14 @@ export default function Glp1BeforeAfterPage() {
           </div>
         </section>
 
-        <main className="pr-main">
+        <main className="pr-main g1-top-tool">
           <Glp1CheckClient />
         </main>
+
+        <aside className="g1-top-sample" aria-label="Example result">
+          <Glp1SamplePreview />
+        </aside>
+        </div>
 
         <section className="pr-section" aria-labelledby="by-medication">
           <div className="pr-section-inner">
