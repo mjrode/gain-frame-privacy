@@ -44,3 +44,15 @@ test("QA override forces an arm and marks it forced", () => {
   assert.equal(forced.landing_arm, "a");
   assert.equal(forced.landing_forced, true);
 });
+
+test("Body Visualizer links keep the AI Body Fat page and draw no arm", () => {
+  resetLandingAssignmentForTests();
+  const storage = memoryStorage();
+  const arm = landingAssignment({ storage, search: "", random: () => 0.99, enabled: true });
+  for (const context of [{ campaign: "web-body-visualizer" }, { pathname: "/tools/body-visualizer/" }]) {
+    const result = resolveLandingPage(ANALYSIS_APP_STORE_PAGE.id, arm, context);
+    assert.equal(result.pageId, ANALYSIS_APP_STORE_PAGE.id);
+    assert.equal(result.assignment, null);
+  }
+  assert.equal(resolveLandingPage(ANALYSIS_APP_STORE_PAGE.id, arm, { campaign: "web-home", pathname: "/" }).pageId, arm.landing_page_id);
+});

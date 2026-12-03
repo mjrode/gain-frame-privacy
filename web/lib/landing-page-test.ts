@@ -9,7 +9,8 @@
  *
  * Each visitor gets one arm, kept in localStorage, and every link that would
  * have opened the AI Body Fat page opens that arm's page instead. Links that
- * pass no custom page, or another page, are untouched. Arms are custom product
+ * pass no custom page, or another page, are untouched. Body Visualizer links are
+ * excluded (see `isExcludedFromLandingTest`). Arms are custom product
  * pages so App Store Connect reports each one separately (the real default page
  * also gets App Store search traffic, so arm B is a copy of it, not the page).
  *
@@ -139,17 +140,46 @@ export function landingAssignment(
 }
 
 /**
+ * Body Visualizer links stay out of this test (owner, 2026-12-02). Its visitors
+ * entered height and weight, a very different intent from the homepage hero, and
+ * the visualizer gets its own product-page test after `visualizer_inline_result_v1`
+ * is read (gain-frame repo, docs/roadmap/2026-12/13-visualizer-cpp.md). Excluded
+ * links keep the page they asked for and never assign a landing arm.
+ */
+export const LANDING_TEST_EXCLUDED_CAMPAIGNS: readonly string[] = [
+  "web-body-visualizer",
+  "web-body-shape-compare",
+];
+export const LANDING_TEST_EXCLUDED_PATHS: readonly string[] = ["/tools/body-visualizer"];
+
+export function isExcludedFromLandingTest(
+  context: { campaign?: string; pathname?: string } = {},
+): boolean {
+  const campaign = context.campaign ?? "";
+  if (LANDING_TEST_EXCLUDED_CAMPAIGNS.some((c) => campaign === c || campaign.startsWith(`${c}-`))) {
+    return true;
+  }
+  const pathname = context.pathname ??
+    (typeof window !== "undefined" ? window.location.pathname : "");
+  return LANDING_TEST_EXCLUDED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
+/**
  * The product page a link should open. Only links that ask for the AI Body Fat
- * page take part; all others keep what they asked for.
+ * page take part, and not from excluded surfaces; all others keep what they
+ * asked for. The arm is drawn only for links that take part.
  */
 export function resolveLandingPage(
   requestedPageId: string | undefined,
-  assignment: LandingAssignment | null = landingAssignment(),
+  assignment?: LandingAssignment | null,
+  context: { campaign?: string; pathname?: string } = {},
 ): { pageId: string | undefined; assignment: LandingAssignment | null } {
-  if (!requestedPageId || requestedPageId !== ANALYSIS_APP_STORE_PAGE.id || !assignment) {
+  if (!requestedPageId || requestedPageId !== ANALYSIS_APP_STORE_PAGE.id || isExcludedFromLandingTest(context)) {
     return { pageId: requestedPageId, assignment: null };
   }
-  return { pageId: assignment.landing_page_id, assignment };
+  const resolved = assignment === undefined ? landingAssignment() : assignment;
+  if (!resolved) return { pageId: requestedPageId, assignment: null };
+  return { pageId: resolved.landing_page_id, assignment: resolved };
 }
 
 /** Test-only: forget the in-memory arm. */

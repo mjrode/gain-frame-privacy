@@ -77,7 +77,7 @@ function validCustomProductPageId(value: unknown): string | undefined {
  */
 export function directAppStoreUrl(options: BuildOptions): string {
   const customProductPageId = validCustomProductPageId(
-    resolveLandingPage(options.customProductPageId).pageId,
+    resolveLandingPage(options.customProductPageId, undefined, { campaign: options.campaign }).pageId,
   );
   const url = new URL(SITE.appStoreUrl);
   url.searchParams.set("pt", APP_STORE_PROVIDER_TOKEN);
@@ -204,7 +204,7 @@ export function buildWebAttributionLink(
 ): WebAttributionLink {
   // Resolve the landing-page test arm once, so the direct fallback and the
   // OneLink open the same product page and the click event reports that arm.
-  const landing = resolveLandingPage(options.customProductPageId);
+  const landing = resolveLandingPage(options.customProductPageId, undefined, { campaign: options.campaign });
   options = { ...options, customProductPageId: landing.pageId };
   const directUrl = directAppStoreUrl(options);
   const context = runtime.context ?? getWebAnalyticsContext();
