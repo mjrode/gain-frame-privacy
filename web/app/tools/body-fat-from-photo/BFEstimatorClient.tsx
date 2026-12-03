@@ -1130,7 +1130,7 @@ export default function BFEstimatorClient() {
         <a
           className="bff-crosslink-card"
           style={{ marginTop: 18 }}
-          href="/tools/ai-body-transformation/"
+          href="/tools/body-fat-estimator/"
           onClick={() =>
             !appPreview.demo && track("bf_tool_cta_clicked", { cta_content: "future_you_crosslink" })
           }
