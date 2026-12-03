@@ -228,7 +228,7 @@ export default function ThenVsNowClient() {
 
   if (stage === "result") {
     return (
-      <div className="pr-card g1-card tv-card">
+      <div className="pr-card g1-card tv-card g1-result">
         {cardUrl ? (
           <figure className="tv-card-figure">
             <img src={cardUrl} alt="Your Year in Frames recap card" />
@@ -349,7 +349,16 @@ export default function ThenVsNowClient() {
       <div className="g1-panel">
         <h2 className="g1-panel-title">Add 2 to 12 progress photos</h2>
         {photos.length === 0 ? (
-          <button type="button" className="pr-drop" onClick={() => fileRef.current?.click()}>
+          <button
+            type="button"
+            className="pr-drop"
+            onClick={() => fileRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              addFiles(e.dataTransfer.files);
+            }}
+          >
             <strong>Choose photos from your camera roll</strong>
             <span>Your oldest and newest photo get the AI read. Every photo goes on your recap card.</span>
             <span className="pr-drop-cta">Choose photos</span>
@@ -381,7 +390,11 @@ export default function ThenVsNowClient() {
               {photos.length < MAX_PHOTOS && (
                 <li>
                   <button type="button" className="tv-add" onClick={() => fileRef.current?.click()}>
-                    <span aria-hidden>+</span>
+                    <span aria-hidden>
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </span>
                     Add more
                   </button>
                 </li>

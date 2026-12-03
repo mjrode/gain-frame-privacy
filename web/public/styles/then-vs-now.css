@@ -9,7 +9,9 @@
   --pr-amber-50: rgba(232, 76, 61, 0.10);
   --g1-teal: #d6402f;
   --g1-teal-50: rgba(232, 76, 61, 0.09);
+  --g1-teal-ink: #b23223;
 }
+.tv-body ::selection { background: rgba(232, 76, 61, 0.2); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -53,7 +55,9 @@
   background: var(--pr-paper-2); color: var(--pr-muted);
   font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.tv-add span { font-size: 26px; color: var(--g1-teal); line-height: 1; }
+.tv-add span { display: grid; color: var(--g1-teal); transition: transform 0.3s var(--g1-ease); }
+.tv-add:hover span { transform: scale(1.12); }
+.tv-add:focus-visible, .tv-photo-remove:focus-visible, .tv-body .pr-drop:focus-visible { outline: 2px solid var(--g1-teal); outline-offset: 2px; }
 .tv-add:hover { border-color: var(--g1-teal); }
 
 /* ---------------- Result ---------------- */
@@ -67,3 +71,42 @@
 .tv-share { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .tv-share .g1-next, .tv-share .g1-back { flex: 1 1 160px; max-width: 220px; }
 .tv-ai-loading { display: flex; align-items: center; gap: 12px; }
+
+/* ---------------- Example result ---------------- */
+
+.tv-sample-card {
+  background: #111; color: #fff; border-radius: 12px; padding: 16px;
+  display: grid; gap: 4px;
+}
+.tv-sample-card p { margin: 0; }
+.tv-sample-card-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+.tv-sample-card-sub { font-size: 12px; color: #a6a6a2; font-variant-numeric: tabular-nums; }
+.tv-sample-frames {
+  list-style: none; margin: 10px 0 6px; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+}
+.tv-sample-frames li {
+  aspect-ratio: 4 / 3; border-radius: 6px; position: relative;
+  background: linear-gradient(180deg, #2b2b2b, #1c1c1c);
+}
+.tv-sample-frames li:first-child, .tv-sample-frames li:last-child { box-shadow: inset 0 0 0 1.5px #e84c3d; }
+.tv-sample-frames span { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 700; }
+.tv-sample-card-foot { font-size: 11px; color: #777774; }
+
+@media (min-width: 1040px) {
+  .g1-top-tool .tv-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g1-top:has(.g1-result) .tv-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tv-frame-in { from { opacity: 0; transform: scale(0.86); filter: blur(4px); } }
+  /* The recap fills in month by month, then the read arrives. */
+  .tv-sample-frames li { animation: tv-frame-in 0.6s var(--g1-ease) backwards; }
+  .tv-sample-frames li:nth-child(1) { animation-delay: 0.3s; }
+  .tv-sample-frames li:nth-child(2) { animation-delay: 0.48s; }
+  .tv-sample-frames li:nth-child(3) { animation-delay: 0.66s; }
+  .tv-sample-frames li:nth-child(4) { animation-delay: 0.84s; }
+  .tv-sample-frames li:nth-child(5) { animation-delay: 1.02s; }
+  .tv-sample-frames li:nth-child(6) { animation-delay: 1.2s; }
+  .tv-photo { animation: g1-photo-in 0.5s var(--g1-ease); }
+}

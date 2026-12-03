@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BlogNav from "@/components/BlogNav";
 import { SITE } from "@/lib/site";
 import ThenVsNowClient from "./ThenVsNowClient";
+import ThenVsNowSample from "./ThenVsNowSample";
 
 const PAGE_PATH = "/tools/then-vs-now/";
 const PAGE_URL = `${SITE.url}${PAGE_PATH}`;
@@ -124,7 +125,8 @@ export default function ThenVsNowPage() {
       <div className="pr-body g1-body tv-body">
         <BlogNav />
 
-        <section className="pr-hero">
+        <div className="g1-top">
+        <section className="pr-hero g1-top-text">
           <div className="pr-hero-inner">
             <span className="pr-eyebrow">
               <span className="dot" aria-hidden />
@@ -147,9 +149,14 @@ export default function ThenVsNowPage() {
           </div>
         </section>
 
-        <main className="pr-main">
+        <main className="pr-main g1-top-tool">
           <ThenVsNowClient />
         </main>
+
+        <aside className="g1-top-sample" aria-label="Example result">
+          <ThenVsNowSample />
+        </aside>
+        </div>
 
         <section className="pr-section" aria-labelledby="how">
           <div className="pr-section-inner">
