@@ -14,9 +14,9 @@ function memoryStorage() {
   return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
 }
 
-test("off by default: links keep the page they asked for", () => {
+test("off: links keep the page they asked for", () => {
   resetLandingAssignmentForTests();
-  const result = resolveLandingPage(ANALYSIS_APP_STORE_PAGE.id, landingAssignment({ storage: memoryStorage(), search: "" }));
+  const result = resolveLandingPage(ANALYSIS_APP_STORE_PAGE.id, landingAssignment({ storage: memoryStorage(), search: "", enabled: false }));
   assert.equal(result.pageId, ANALYSIS_APP_STORE_PAGE.id);
   assert.equal(result.assignment, null);
 });

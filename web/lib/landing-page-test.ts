@@ -29,7 +29,7 @@ export const LANDING_TEST_ID = "web_landing_page_v1";
  * publicly. Changing the arm list needs a new phase string, so visitors are
  * re-assigned cleanly instead of keeping an arm that no longer exists.
  */
-export const LANDING_TEST_ENABLED = false;
+export const LANDING_TEST_ENABLED = true;
 export const LANDING_TEST_PHASE = "ab_hero_vs_default_copy";
 
 export type LandingArm = {
@@ -40,7 +40,7 @@ export type LandingArm = {
 
 export const LANDING_TEST_ARMS: readonly LandingArm[] = [
   { arm: "a", name: "ai_body_fat_cpp", pageId: ANALYSIS_APP_STORE_PAGE.id },
-  // "Website — Default copy — 2026-12", submitted for review 2026-12-02.
+  // "Website — Default copy — 2026-12", approved 2026-12-02. Test started 2026-12-03.
   { arm: "b", name: "default_copy_cpp", pageId: "8b685296-6a8c-41fa-8717-35af445bb97c" },
   // Arm c ("body recomposition + health data" page) joins in a later phase.
 ];
