@@ -2,6 +2,67 @@
 
 > Maintained by the `seo-content-cycle` skill. **Read first, update last.**
 
+## December 4, 2026: Improve vs Future ends inconclusive; F5 reads unchanged
+
+**Improve vs Future (`tool_result_cta_v1`, `improve_vs_future_v4_stable_assignment`).**
+The twelve-week limit passed at 13:24:54 UTC today. The contract in
+`web/docs/cta-tracking.md` says to record the test as inconclusive and redesign it if the
+threshold is not met by then. It was not met. Registered measure: assigned, non-forced
+iOS/desktop visitors, one arm per `distinct_id` (15 cross-arm visitors excluded), with an
+experiment-tagged `web_download_clicked` after first assignment. Phase start through
+13:24:54 UTC:
+
+| Read | Improve | Future | Diff | Relative | z | p | 95% CI (pp) |
+|---|---|---|---|---|---|---|---|
+| All tools | 455/8,100 (5.62%) | 436/8,096 (5.39%) | +0.23 pp | +4.3% | 0.65 | 0.52 | −0.47 to +0.93 |
+| Excl. `/tools/body-visualizer/` | 404/7,154 (5.65%) | 356/7,093 (5.02%) | +0.63 pp | +12.5% | 1.67 | 0.095 | −0.11 to +1.37 |
+
+The data was cut at the December 2 per-tool pin as a check and gave the same figures:
+only 3 assignments per arm came after it, because settled tools no longer emit the phase.
+Re-cut through November 17, the query gives 397/6,974 vs 369/6,921, within about 1% of
+the November 18 audit. That confirms the query is consistent. **Verdict: inconclusive,
+no sitewide winner.** The non-visualizer gap has stayed near +0.7 pp since October 27
+without reaching significance. The redesign the contract asks for already exists: the
+December 2 per-tool resolution in `RESOLVED_TOOL_CTA_ANGLES`. This entry adds no allocation
+change. The December 2 close came before the twelve-week date and departs from the
+registered rule, as recorded in the [readout](2026-12-02-tool-cta-experiment-readout.md).
+
+**F5 page in the blog CTA experiment.** `ai-body-editor-apps-vs-real-analysis`, counting
+from the transformation fix at 2026-12-02T04:59:52Z. Directional only: 7 pageviews in
+PostHog over about 2.4 days.
+
+| Variant / platform | Assigned | Viewed | Clicked | Continued reading |
+|---|---|---|---|---|
+| editorial_inline / ios | 3 | 2 | 0 | 2 |
+| sticky_control / desktop | 1 | 0 | 0 | 0 |
+| sticky_control / android | 4 | 1 | 0 | 0 |
+
+Too small to judge. No rate is computed and the arms are not ranked. The pipeline is
+healthy sitewide over the same window: 1,201 assigned, 707 viewed and 18 clicked visitors.
+
+**F5 search re-look.** GSC, page-filtered. The latest available date is Dec 2.
+
+| Window | Clicks | Impressions | Avg position |
+|---|---|---|---|
+| Nov 5 – Dec 2 | 104 | 6,706 | 9.3 |
+| Oct 8 – Nov 4 | 210 | 15,258 | 7.9 |
+
+| Query | Prior (clk / imp / pos) | Trailing (clk / imp / pos) |
+|---|---|---|
+| ai body editor | 5 / 141 / 16.2 | 14 / 137 / 22.4 |
+| best body ai | 16 / 244 / 5.8 | 1 / 60 / 7.2 |
+| best ai body editor | 2 / 37 / 2.5 | 0 / 32 / 4.2 |
+| best ai for body editing | 2 / 23 / 2.3 | 0 / 12 / 3.2 |
+| best app for body editing | 2 / 41 / 6.5 | 0 / 16 / 8.2 |
+
+The trailing 28 days hold at 104 clicks, the same as Nov 2–29. Daily clicks ran 1–7 from
+Nov 20 to Dec 2 with no unexpected swing. Daily average position drifted from about 9.5 to
+11.8–12.6 over Nov 30–Dec 2. That is worth one more look but is too short to act on. The
+loss is still concentrated in the "best …" head terms. The kill decision stands: the
+December 2 `ai body editor` SERP was all vendor blogs, directories, Play listings and a
+YouTube demo, with no independent editorial result. Two days cannot have changed that.
+Both windows also carry two confounds: the Oct 27 rewrite and the Nov 10 core update.
+
 ## December 1, 2026: Keep the estimator rollout and verify desktop QR
 
 [Full review](2026-12-01.md). Final Google data through November 29: 76,471 clicks
