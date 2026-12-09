@@ -6,6 +6,10 @@ This file tracks keyword targets for blog posts and comparison articles. Items a
 
 When a post is published, replace `[ ]` with `[x]` and append ` — published YYYY-MM-DD as /blog/[slug]/`.
 
+## December 8 approved fixes
+
+- [x] F1 Hume Body Pod review refreshed for Pod 2.0, F2 abs timeline refreshed with renders and a weeks-by-body-fat answer, F3 desktop blog CTA tool handoff test (v4). Shipped Dec 8; read F3 on Dec 23. [Execution](content-audits/2026-12-08-execution.md).
+
 ## November 16 approved work
 
 - [x] Published `january-fitness-challenge`, the Thanksgiving example, the iOS Visualizer example test and the men’s waist destination test.
