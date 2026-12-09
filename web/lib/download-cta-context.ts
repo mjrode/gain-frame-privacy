@@ -1,7 +1,8 @@
 export type BlogCtaPresentation =
   | "legacy_inline"
   | "sticky_control"
-  | "editorial_inline";
+  | "editorial_inline"
+  | "tool_handoff_inline";
 
 const BLOG_CARD_NAMES: Record<BlogCtaPresentation, string> = {
   legacy_inline:
@@ -10,6 +11,8 @@ const BLOG_CARD_NAMES: Record<BlogCtaPresentation, string> = {
     "Sticky blog card — floating dock at the bottom of the screen (experiment control)",
   editorial_inline:
     "Editorial inline blog card — large blue/white panel inside the article (experiment challenger)",
+  tool_handoff_inline:
+    "Tool handoff blog card — blue/white panel inside the article linking to a free web tool (desktop challenger)",
 };
 
 const DOWNLOAD_CTA_NAMES: Record<string, string> = {

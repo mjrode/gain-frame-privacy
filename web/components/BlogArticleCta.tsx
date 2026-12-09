@@ -9,13 +9,14 @@ import { track } from "@/lib/analytics";
 import {
   BLOG_CTA_CONFIG,
   BLOG_CTA_OVERRIDES,
+  getBlogCtaToolHandoff,
   getBlogStickyCtaRollout,
   type BlogCtaIntent,
   type BlogStickyCtaRollout,
 } from "@/lib/blog-cta";
 import {
   BLOG_CTA_EXPERIMENT_ID,
-  BLOG_CTA_EXPERIMENT_PHASE,
+  blogCtaExperimentPhase,
   getBlogCtaAssignment,
   getBlogCtaAttribution,
   type BlogCtaAssignment,
@@ -71,7 +72,7 @@ function experimentProperties({
 }) {
   return {
     experiment_id: BLOG_CTA_EXPERIMENT_ID,
-    experiment_phase: BLOG_CTA_EXPERIMENT_PHASE,
+    experiment_phase: blogCtaExperimentPhase(platform),
     experiment_variant: assignment.variant,
     experiment_forced: assignment.forced,
     cta_angle: assignment.variant,
@@ -206,7 +207,11 @@ function ContextualCta({
   const config = BLOG_CTA_OVERRIDES[slug] ?? BLOG_CTA_CONFIG[intent];
   const source = `/blog/${slug}/`;
   const sticky = presentation === "sticky_control";
-  const editorial = presentation === "editorial_inline";
+  const toolHandoff =
+    presentation === "tool_handoff_inline" ? getBlogCtaToolHandoff(intent) : null;
+  if (presentation === "tool_handoff_inline" && !toolHandoff) return null;
+  const editorial =
+    presentation === "editorial_inline" || presentation === "tool_handoff_inline";
   const placement = sticky ? "sticky" : "inline";
   const cardName = blogCtaCardName(presentation);
   const preview = sticky && config.stickyPreview ? config.stickyPreview : config;
@@ -255,13 +260,14 @@ function ContextualCta({
       data-blog-cta-rollout={rollout}
       data-cta-card="blog_contextual"
       data-cta-card-name={cardName}
-      data-cta-card-label={config.label}
-      data-cta-card-headline={title}
-      data-cta-card-button={config.button}
-      data-cta-card-image={preview.image}
+      data-cta-card-label={toolHandoff?.label ?? config.label}
+      data-cta-card-headline={toolHandoff?.title ?? title}
+      data-cta-card-button={toolHandoff?.button ?? config.button}
+      data-cta-card-image={toolHandoff?.image ?? preview.image}
+      data-cta-destination={toolHandoff?.destination}
       data-experiment-id={assignment ? BLOG_CTA_EXPERIMENT_ID : undefined}
       data-experiment-phase={
-        assignment ? BLOG_CTA_EXPERIMENT_PHASE : undefined
+        assignment ? blogCtaExperimentPhase(platform) : undefined
       }
       data-experiment-variant={assignment?.variant}
       data-experiment-forced={
@@ -295,7 +301,7 @@ function ContextualCta({
             ...(assignment
               ? {
                   experiment_id: BLOG_CTA_EXPERIMENT_ID,
-                  experiment_phase: BLOG_CTA_EXPERIMENT_PHASE,
+                  experiment_phase: blogCtaExperimentPhase(platform),
                   experiment_variant: assignment.variant,
                   experiment_forced: assignment.forced,
                 }
@@ -304,7 +310,40 @@ function ContextualCta({
         }
       }}
     >
-      {sticky ? (
+      {toolHandoff ? (
+        <>
+          <div className="blog-contextual-cta-copy">
+            <div className="blog-contextual-cta-chapter" aria-hidden="true">
+              <span>Try it on your numbers</span>
+              <span>Free web tool</span>
+            </div>
+            <p className="blog-contextual-cta-label">{toolHandoff.label}</p>
+            <h3 id={`blog-cta-title-${slug}`}>{toolHandoff.title}</h3>
+            <p>{toolHandoff.copy}</p>
+            <div className="blog-contextual-cta-actions">
+              {/* ArticleJourneyTracker records this click so the tool's funnel
+                  events carry the article and blog_cta placement. */}
+              <a
+                className="blog-contextual-cta-button"
+                href={toolHandoff.destination}
+                data-article-next-step="blog_cta_tool_v1"
+                data-article-slug={slug}
+                data-journey-intent={toolHandoff.journeyIntent}
+                data-destination-kind="tool"
+                data-placement="blog_cta"
+              >
+                {toolHandoff.button}
+              </a>
+            </div>
+            <p className="blog-contextual-cta-proof">{toolHandoff.proof}</p>
+          </div>
+          <figure className="blog-contextual-cta-visual">
+            <img src={toolHandoff.image} alt={toolHandoff.imageAlt} loading="lazy" />
+            <figcaption>{toolHandoff.caption}</figcaption>
+          </figure>
+        </>
+      ) : null}
+      {!toolHandoff && sticky ? (
         <button
           className={styles.dismiss}
           type="button"
@@ -317,6 +356,7 @@ function ContextualCta({
           </svg>
         </button>
       ) : null}
+      {!toolHandoff ? (
       <div className={sticky ? styles.copy : "blog-contextual-cta-copy"}>
         {editorial ? (
           <div className="blog-contextual-cta-chapter" aria-hidden="true">
@@ -339,8 +379,9 @@ function ContextualCta({
           {config.proof ?? "4.9 ★ · 5,000 lifters"}
         </p>
       </div>
-      {sticky ? actions : null}
-      {editorial ? (
+      ) : null}
+      {!toolHandoff && sticky ? actions : null}
+      {toolHandoff ? null : editorial ? (
         <EditorialPreview image={config.image} imageAlt={config.imageAlt} />
       ) : (
         <figure className={sticky ? styles.preview : "blog-contextual-cta-visual"}>
@@ -432,7 +473,7 @@ export default function BlogArticleCta({
     }
 
     const slot = document.createElement("div");
-    slot.className = `blog-contextual-cta-slot${presentation === "editorial_inline" ? " blog-contextual-cta-slot--editorial" : ""}`;
+    slot.className = `blog-contextual-cta-slot${presentation === "editorial_inline" || presentation === "tool_handoff_inline" ? " blog-contextual-cta-slot--editorial" : ""}`;
     insertAfterFirstSection(article, slot);
     setPortalTarget(slot);
 
@@ -473,7 +514,7 @@ export default function BlogArticleCta({
       platform,
       rollout,
       experiment_id: BLOG_CTA_EXPERIMENT_ID,
-      experiment_phase: BLOG_CTA_EXPERIMENT_PHASE,
+      experiment_phase: blogCtaExperimentPhase(platform),
       experiment_variant: assignment.variant,
       experiment_forced: assignment.forced,
     });

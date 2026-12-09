@@ -129,7 +129,8 @@ test("approved device rollout overrides old random choices without overwriting A
     const values = new Map([[BLOG_CTA_EXPERIMENT_STORAGE_KEY, stored]]);
     const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };
     assert.deepEqual(getBlogCtaAssignment(storage, "", () => 0, "ios"), {variant: "editorial_inline", forced: false});
-    assert.deepEqual(getBlogCtaAssignment(storage, "", () => 1, "desktop"), {variant: "sticky_control", forced: false});
+    assert.deepEqual(getBlogCtaAssignment(storage, "", () => 1, "desktop"), {variant: "tool_handoff_inline", forced: false});
+    clearBlogCtaAssignmentMemory();
     assert.equal(values.get(BLOG_CTA_EXPERIMENT_STORAGE_KEY), stored);
     assert.equal(getBlogCtaAssignment(storage, "", () => 0, "android").variant, stored);
   }

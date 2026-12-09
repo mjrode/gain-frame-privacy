@@ -7,6 +7,66 @@ Prepared 2026-09-02; assignment repaired 2026-09-11; device rollout approved
 `blog_contextual_cta_v1`. The v2 randomized phase is closed by this release.
 The original v1 phase was retired because assignment crossover contaminated it.
 
+## December 8, 2026: desktop tool handoff test (v4, randomized)
+
+Approved December 8 as F3 of the [December 8 audit](../../seo-tools/content-audits/2026-12-08.md).
+Desktop sticky control recorded 1 click from 683 viewers after the December 2
+PostHog restore: a desktop reader cannot install an iPhone app from that card.
+The hypothesis is that sending desktop readers into the article's matched free
+web tool, where the result screen already carries the QR install ask, gets more
+of them to a result and more of them to the QR.
+
+- **Phase:** `desktop_tool_handoff_v4_stable_assignment`, under the same
+  `blog_contextual_cta_v1` experiment ID. Desktop events carry this phase;
+  iOS and Android events keep `ios_inline_desktop_sticky_v3_rollout`.
+- **Population:** desktop visitors on the unchanged fixed 79-post cohort.
+  iOS stays on editorial inline; Android keeps its saved v2 assignment.
+- **Allocation:** 50% `sticky_control`, 50% `tool_handoff_inline`, once per
+  visitor, persisted under
+  `gainframe:experiment:blog_contextual_cta_v1:desktop_tool_handoff_v4_stable_assignment`.
+  The v2 Android key is never read or written on desktop.
+- **Challenger:** the editorial inline panel (same slot, before the second
+  `h2`) with tool copy, a tool preview image and one button to the tool. No
+  App Store link or QR on the card itself. Destinations by intent:
+  body-fat, comparison and general go to `/tools/body-fat-from-photo/`;
+  progress goes to `/tools/progress-photo-compare/`; recomposition goes to
+  `/tools/body-visualizer/` (current and goal measurements). Copy lives in
+  `BLOG_CTA_TOOL_HANDOFF` in `lib/blog-cta.ts`.
+- **Attribution:** the button carries `data-article-next-step="blog_cta_tool_v1"`
+  and `data-placement="blog_cta"`. `ArticleJourneyTracker` records it, so tool
+  funnel events within 30 minutes carry `assisted_article`,
+  `assisted_placement=blog_cta` and `assisted_rollout=blog_cta_tool_v1`.
+  `blog_cta_experiment_clicked` still fires on the button click.
+- **QA:** `?gf_blog_cta_variant=tool_handoff_inline` or
+  `?gf_blog_cta_variant=sticky_control` (forced, excluded from the read).
+
+### Pre-registration
+
+- **Duration:** 14 full days from the verified release (see the
+  [December 8 execution receipt](../../seo-tools/content-audits/2026-12-08-execution.md)).
+  No early stop on a favourable read.
+- **Unit and denominator:** unique desktop `distinct_id` with
+  `blog_cta_experiment_assigned`, this phase, `experiment_forced=false`.
+- **Primary metric:** share of assigned visitors with a
+  `tool_funnel_result_shown` (any tool) in the same session after assignment.
+  This counts control visitors who reach a tool through in-body links too, so
+  it measures the arm, not the button.
+- **Secondary:** share of assigned visitors with `web_download_qr_shown` or an
+  App Store click (`web_download_clicked` / `outbound_app_store_click`) in the
+  same session after assignment. QR visibility is not a scan.
+- **Diagnostics:** material-exposure CTR (`blog_cta_experiment_clicked` over
+  `blog_cta_experiment_viewed`), continued reading as the reading guardrail,
+  and exact native arrivals reported separately and never called installs.
+- **Decision rule:** roll the tool handoff out to desktop if the primary metric
+  is higher with a two-sided two-proportion test p < 0.05 and the secondary is
+  not lower. If the primary is higher but the secondary is lower, hold and
+  review with the owner. Otherwise keep sticky control.
+- **Concurrent changes:** the Hume Body Pod review and abs timeline refreshes
+  ship in the same release; neither post is in the 79-post cohort. Body
+  Visualizer `visualizer_inline_result_v1` keeps its own assignment and its
+  December 16 gate; recomposition handoffs add desktop traffic to it, so read
+  that test with the blog CTA arm as a split.
+
 ## October 22, 2026: recomp hub editorial intervention
 
 The approved SEO repair rewrote `bulk-cut-or-recomp`, which belongs to the

@@ -6,8 +6,8 @@ export type ArticleAssistance = {
   journey_intent: "body-fat" | "progress" | "proportions";
   destination_kind: "tool" | "guide";
   destination_path: string;
-  placement: "after_answer" | "after_chart";
-  rollout: "measurement_v1";
+  placement: "after_answer" | "after_chart" | "blog_cta";
+  rollout: "measurement_v1" | "blog_cta_tool_v1";
   clicked_at_ms: number;
 };
 
@@ -26,8 +26,9 @@ export function parseArticleAssistance(value: unknown, now = Date.now()): Articl
     !/^\/(tools|blog)\/[a-z0-9-]{1,120}\/$/.test(item.destination_path) ||
     !item.destination_path.startsWith(item.destination_kind === "tool" ? "/tools/" : "/blog/") ||
     typeof item.placement !== "string" ||
-    !["after_answer", "after_chart"].includes(item.placement) ||
-    item.rollout !== "measurement_v1" ||
+    !["after_answer", "after_chart", "blog_cta"].includes(item.placement) ||
+    typeof item.rollout !== "string" ||
+    !["measurement_v1", "blog_cta_tool_v1"].includes(item.rollout) ||
     typeof item.clicked_at_ms !== "number" ||
     !Number.isFinite(item.clicked_at_ms) ||
     item.clicked_at_ms > now || now - item.clicked_at_ms >= ARTICLE_ASSISTANCE_TTL_MS
@@ -38,7 +39,7 @@ export function parseArticleAssistance(value: unknown, now = Date.now()): Articl
     destination_kind: item.destination_kind as ArticleAssistance["destination_kind"],
     destination_path: item.destination_path,
     placement: item.placement as ArticleAssistance["placement"],
-    rollout: "measurement_v1",
+    rollout: item.rollout as ArticleAssistance["rollout"],
     clicked_at_ms: item.clicked_at_ms,
   };
 }

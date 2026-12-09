@@ -862,6 +862,79 @@ export function getBlogStickyCtaRollout(
   return null;
 }
 
+export type BlogCtaToolHandoff = {
+  button: string;
+  caption: string;
+  copy: string;
+  destination: string;
+  image: string;
+  imageAlt: string;
+  journeyIntent: "body-fat" | "progress" | "proportions";
+  label: string;
+  proof: string;
+  title: string;
+};
+
+const ESTIMATOR_HANDOFF: BlogCtaToolHandoff = {
+  label: "Try it on your own photo",
+  title: "Estimate your body fat from one photo.",
+  copy:
+    "Upload one front photo and get a body-fat estimate in your browser, with a clear way to keep tracking the trend.",
+  button: "Open the free estimator",
+  destination: "/tools/body-fat-from-photo/",
+  image: "/tools/body-visualizer/front-side-example.webp",
+  imageAlt: "Front and side sample photos used for a photo body-fat estimate",
+  caption: "One photo. A starting number.",
+  proof: "Free in your browser. No account needed.",
+  journeyIntent: "body-fat",
+};
+
+/**
+ * Desktop v4 challenger destinations. Each tool's result screen already
+ * carries the QR install ask, so the handoff moves the App Store ask to the
+ * moment a desktop reader has a result rather than replacing it.
+ */
+export const BLOG_CTA_TOOL_HANDOFF: Record<
+  Exclude<BlogCtaIntent, "founder">,
+  BlogCtaToolHandoff
+> = {
+  "body-fat": ESTIMATOR_HANDOFF,
+  comparison: ESTIMATOR_HANDOFF,
+  general: ESTIMATOR_HANDOFF,
+  progress: {
+    label: "Line up two dates",
+    title: "Compare two progress photos side by side.",
+    copy:
+      "Drop in an old and a new photo, align them, and see the change at the same scale. It runs in your browser.",
+    button: "Open the free photo compare",
+    destination: "/tools/progress-photo-compare/",
+    image: "/assets/progress-photo-compare/sample-comparison.webp",
+    imageAlt: "Two progress photos aligned side by side for comparison",
+    caption: "Same pose. Same scale.",
+    proof: "Free in your browser. Photos stay on your device.",
+    journeyIntent: "progress",
+  },
+  recomposition: {
+    label: "Put numbers to the goal",
+    title: "See your current and goal body side by side.",
+    copy:
+      "Enter your current and goal measurements and the tool draws both outlines with the ratio changes between them.",
+    button: "Open the free visualizer",
+    destination: "/tools/body-visualizer/",
+    image: "/tools/body-visualizer/assets/atlas-v4/male-stage03-front.webp",
+    imageAlt: "Body visualizer illustration of a male body-size reference stage",
+    caption: "Your numbers. A visual target.",
+    proof: "Free in your browser. No account needed.",
+    journeyIntent: "proportions",
+  },
+};
+
+export function getBlogCtaToolHandoff(
+  intent: BlogCtaIntent,
+): BlogCtaToolHandoff | null {
+  return intent === "founder" ? null : BLOG_CTA_TOOL_HANDOFF[intent];
+}
+
 type BlogIntentInput = {
   category?: string;
   slug: string;

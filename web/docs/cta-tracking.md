@@ -84,6 +84,19 @@ since placement sensitivity may differ; the pooled read is primary.
 At roughly 375 eligible visitors a day the 1,600-per-arm bar needs about nine days, so the
 14-day gate is expected to bind first.
 
+## December 8, 2026: desktop blog CTA tool handoff (v4)
+
+Desktop visitors on the fixed 79-post cohort are now randomized 50/50 between
+`sticky_control` and `tool_handoff_inline`, phase
+`desktop_tool_handoff_v4_stable_assignment`. iOS and Android are unchanged and
+keep the v3 phase label. Read desktop blog CTA events by `experiment_phase`;
+do not pool them with v3. The challenger links to a web tool, so its
+`blog_cta_experiment_clicked` is a tool click, not an App Store click. Tool
+funnel events reached from it carry `assisted_placement=blog_cta` and
+`assisted_rollout=blog_cta_tool_v1`. The primary metric is tool-result reached
+per assigned visitor; the full contract is in
+[`blog-cta-experiment.md`](./blog-cta-experiment.md).
+
 ## December 2, 2026: the blog CTA gap is PostHog-side, not a website defect
 
 Diagnosis closed. **The website is sending all five blog CTA events correctly. PostHog

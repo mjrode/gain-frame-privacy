@@ -2,6 +2,42 @@
 
 > Maintained by the `seo-content-cycle` skill. **Read first, update last.**
 
+## December 8, 2026: the drop is the visualizer spike fading; three fixes proposed
+
+[Full audit](2026-12-08.md). GSC through Dec 6. **F1 to F3 approved Dec 8 and shipped the same day** ([receipt](2026-12-08-execution.md)).
+
+**Why traffic looks down.** 14-day clicks fell 40,278 to 34,935. **All of it** is
+`/tools/body-visualizer/` (−5,391); the rest of the site netted +48. `body visualizer` Trends
+spiked to 100 on Nov 10 from a ~30 baseline and was back to ~30 by Nov 23. Head-term rank held
+(3.6 to 3.9). The page-average position jump to 8–10 is long-tail query mix. Brand queries
+halved (462 to 263, social halo). Ex-visualizer the site has been **flat for six weeks** (15.8k
+to 16.1k to 16.1k per 14 days) while blog impressions keep growing faster than clicks.
+L28 vs P28 is still +15%.
+
+**CTAs.**
+- Estimator rollout holding (13.6% vs 8.6% path rate).
+- Gallery in-body CTA working early (1 to 25 clickers).
+- Visualizer inline interim (day ~6.6) shows iOS 13.26% vs 14.32% control and desktop 15.2%
+  vs 7.8%. Read at the Dec 16 gate only.
+- Blog desktop sticky: **1 click from 683 viewers**.
+- The iOS editorial arm logs clicks as `blog_cta_experiment_clicked`. The sticky event alone
+  reads zero.
+
+**Proposed:**
+- **F1** refresh `hume-body-pod-review` for Hume Pod 2.0 (6,600/mo, KD 7, +421% yearly,
+  December peak, page at 9.2).
+- **F2** refresh `how-long-to-see-abs` with gallery renders and an extractable weeks-by-body-fat
+  answer before January (6,600/mo, KD 5, page at 9.9).
+- **F3** desktop-only blog CTA test sending readers into the matched web tool.
+- **No new posts:** every lead has an owner.
+- Hold `put-two-photos-side-by-side-iphone`: the AI Overview answers it fully.
+
+**Shipped Dec 8:** F1 Hume review now covers Pod 2.0 (prices and plan checked live on
+humehealth.com Dec 8), F2 abs post has a weeks-by-starting-body-fat answer, a 2 to 3 month
+section and two female renders, F3 desktop phase `desktop_tool_handoff_v4_stable_assignment`
+is live. **Waiting:** no metadata touches on either post before ~Dec 18; read F3 at 14 full
+days from release (~Dec 22), F2 position before the January peak.
+
 ## December 1, 2026: Keep the estimator rollout and verify desktop QR
 
 [Full review](2026-12-01.md). Final Google data through November 29: 76,471 clicks
